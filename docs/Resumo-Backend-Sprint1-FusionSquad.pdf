@@ -1,0 +1,297 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 5440 >>
+stream
+0.01 0.52 0.78 rg
+45 742 505 52 re f
+1 1 1 rg
+BT /F2 16 Tf 58 768 Td (Fusion Squad \227 Monitoramento do CCO) Tj ET
+0.9 0.96 1 rg
+BT /F1 10.5 Tf 58 751 Td (Explica\347\343o Simplificada do Back-end e Status Atual do Projeto \(Sprint 1\)) Tj ET
+0.94 0.97 1 rg
+45 668 505 56 re f
+0.01 0.52 0.78 rg
+45 668 4 56 re f
+0.06 0.09 0.16 rg
+BT /F1 10 Tf 58 708 Td (VIS\303O GERAL: O nosso Back-end \(Node.js\) funciona como uma ponte inteligente entre o) Tj ET
+BT /F1 10 Tf 58 694 Td (sistema portu\341rio da COPI \(iPort Solutions\), o nosso Banco de Dados \(MySQL\) e o) Tj ET
+BT /F1 10 Tf 58 680 Td (painel visual do CCO \(Grafana\).) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 13 Tf 45 648 Td (1. O que o projeto faz atualmente?) Tj ET
+0.8 0.85 0.9 RG 1 w
+45 642 m 550 642 l S
+0.12 0.16 0.23 rg
+BT /F1 10 Tf 45 626 Td (Antes da nossa estrutura\347\343o, o projeto tinha apenas um arquivo inicial de teste. Agora) Tj ET
+BT /F1 10 Tf 45 612 Td (ele possui uma arquitetura completa em camadas e 3 grandes fun\347\365es prontas e testadas:) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 11 Tf 45 594 Td (1.1. Vigia se tudo est\341 funcionando \(Health Check\)) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 10 Tf 52 579 Td (\225) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 10 Tf 64 579 Td ([Servidor]: Ao acessar GET /teste ou GET /health, o servidor responde que est\341) Tj ET
+BT /F1 10 Tf 64 565 Td (ativo, operando e retorna o hor\341rio exato \(timestamp\).) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 10 Tf 52 549 Td (\225) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 10 Tf 64 549 Td ([Banco de Dados]: Ao acessar GET /health/db, o servidor testa a conex\343o com o) Tj ET
+BT /F1 10 Tf 64 535 Td (MySQL e informa se o banco est\341 conectado \(200 OK\) ou desligado \(503\), sem) Tj ET
+BT /F1 10 Tf 64 521 Td (derrubar o servidor.) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 11 Tf 45 505 Td (1.2. Pede a "chave de acesso" \(Token\) para a COPI \(iportAuthService.js\)) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 10 Tf 52 490 Td (\225) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 10 Tf 64 490 Td ([Separa\347\343o por Empresa]: A API de homologa\347\343o da COPI exige autentica\347\343o por Token) Tj ET
+BT /F1 10 Tf 64 476 Td (e separa os acessos por unidade: VM, COPISI e TIPA.) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 10 Tf 52 460 Td (\225) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 10 Tf 64 460 Td ([Seguran\347a de Credenciais]: O servidor l\352 usu\341rio e senha do arquivo secreto .env) Tj ET
+BT /F1 10 Tf 64 446 Td (\(que est\341 bloqueado no .gitignore para nunca ir ao GitHub\), conecta no endpoint de) Tj ET
+BT /F1 10 Tf 64 432 Td (login da COPI e obt\351m o Token.) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 10 Tf 52 416 Td (\225) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 10 Tf 64 416 Td ([Cache Inteligente]: O token obtido fica salvo temporariamente na mem\363ria at\351) Tj ET
+BT /F1 10 Tf 64 402 Td (perto de expirar, evitando fazer login repetido a cada consulta.) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 11 Tf 45 386 Td (1.3. Busca caminh\365es que entraram e sa\355ram do terminal \(movimentacaoService.js\)) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 10 Tf 45 371 Td (Quando pedimos ao servidor para consultar as movimenta\347\365es rodovi\341rias, ele executa 4) Tj ET
+BT /F1 10 Tf 45 357 Td (passos automaticamente:) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 10 Tf 52 339 Td (\225) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 10 Tf 64 339 Td (1\) Valida as regras da COPI: Verifica se as datas est\343o no formato "yyyy/MM/dd) Tj ET
+BT /F1 10 Tf 64 325 Td (HH:mm:ss", bloqueia buscas maiores que 48 horas e garante que Entrada \(Tipo 1\)) Tj ET
+BT /F1 10 Tf 64 311 Td (seja consultada apenas na unidade VM \(enquanto Sa\355da funciona em VM, COPISI e) Tj ET
+BT /F1 10 Tf 64 297 Td (TIPA\).) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 10 Tf 52 281 Td (\225) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 10 Tf 64 281 Td (2\) Consulta a API iPort: Envia a requisi\347\343o POST autenticada com o Bearer Token) Tj ET
+BT /F1 10 Tf 64 267 Td (para o ambiente de homologa\347\343o.) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 10 Tf 52 251 Td (\225) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 10 Tf 64 251 Td (3\) Esconde dados pessoais \(Sanitiza\347\343o\): Troca automaticamente o nome e o) Tj ET
+BT /F1 10 Tf 64 237 Td (documento \(CPF/CNH\) do motorista por ***SANITIZADO*** para proteger dados) Tj ET
+BT /F1 10 Tf 64 223 Td (sens\355veis.) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 10 Tf 52 207 Td (\225) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 10 Tf 64 207 Td (4\) Destaca os 6 campos essenciais da Sprint 1: Extrai de forma limpa: Ticket) Tj ET
+BT /F1 10 Tf 64 193 Td (\(identificador \372nico\), Placa do ve\355culo, Local \(ex: Box 03\), Data/Hora, Peso) Tj ET
+BT /F1 10 Tf 64 179 Td (movimentado \(kg\) e Status \(traduzindo 1 = Ativo, 2 = Alterado e 3 = Cancelado\).) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 13 Tf 45 157 Td (2. Como as pastas e arquivos ficaram organizados?) Tj ET
+0.8 0.85 0.9 RG 1 w
+45 151 m 550 151 l S
+0.01 0.52 0.78 rg
+45 118 505 21 re f
+0.82 0.86 0.90 RG 0.5 w
+45 118 505 21 re S
+268 139 m 268 118 l S
+1 1 1 rg
+BT /F2 9 Tf 50 126 Td (Arquivo / Pasta) Tj ET
+BT /F2 9 Tf 274 126 Td (O que faz no projeto \(Explica\347\343o Simples\)) Tj ET
+0.97 0.98 0.99 rg
+45 84 505 34 re f
+0.82 0.86 0.90 RG 0.5 w
+45 84 505 34 re S
+268 118 m 268 84 l S
+0.12 0.16 0.23 rg
+BT /F2 9 Tf 50 105 Td (backend/index.js) Tj ET
+BT /F1 9 Tf 274 105 Td (Ponto de partida que liga o servidor na porta) Tj ET
+BT /F1 9 Tf 274 92 Td (configurada \(padr\343o 3000\).) Tj ET
+0.5 0.55 0.62 rg
+BT /F1 8.5 Tf 45 28 Td (Fusion Squad \227 Monitoramento Operacional do CCO \(Sprint 1\)   |   P\341gina 1 de 2) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 5173 >>
+stream
+0.97 0.98 0.99 rg
+45 760 505 34 re f
+0.82 0.86 0.90 RG 0.5 w
+45 760 505 34 re S
+268 794 m 268 760 l S
+0.12 0.16 0.23 rg
+BT /F2 9 Tf 50 781 Td (backend/src/app.js) Tj ET
+BT /F1 9 Tf 274 781 Td (Configura o Express, libera conex\365es \(CORS\),) Tj ET
+BT /F1 9 Tf 274 768 Td (ativa JSON e carrega as rotas.) Tj ET
+0.97 0.98 0.99 rg
+45 726 505 34 re f
+0.82 0.86 0.90 RG 0.5 w
+45 726 505 34 re S
+268 760 m 268 726 l S
+0.12 0.16 0.23 rg
+BT /F2 9 Tf 50 747 Td (backend/src/config/env.js) Tj ET
+BT /F1 9 Tf 274 747 Td (Centraliza as vari\341veis do .env, URLs de) Tj ET
+BT /F1 9 Tf 274 734 Td (homologa\347\343o da COPI e unidades.) Tj ET
+0.97 0.98 0.99 rg
+45 692 505 34 re f
+0.82 0.86 0.90 RG 0.5 w
+45 692 505 34 re S
+268 726 m 268 692 l S
+0.12 0.16 0.23 rg
+BT /F2 9 Tf 50 713 Td (backend/src/config/database.js) Tj ET
+BT /F1 9 Tf 274 713 Td (Gerencia o pool de conex\365es com o banco MySQL) Tj ET
+BT /F1 9 Tf 274 700 Td (e testa a comunica\347\343o.) Tj ET
+0.97 0.98 0.99 rg
+45 658 505 34 re f
+0.82 0.86 0.90 RG 0.5 w
+45 658 505 34 re S
+268 692 m 268 658 l S
+0.12 0.16 0.23 rg
+BT /F2 9 Tf 50 679 Td (backend/src/services/iportAuthService.js) Tj ET
+BT /F1 9 Tf 274 679 Td (Faz login na COPI \(VM, COPISI e TIPA\) e guarda) Tj ET
+BT /F1 9 Tf 274 666 Td (o Token em cache.) Tj ET
+0.97 0.98 0.99 rg
+45 624 505 34 re f
+0.82 0.86 0.90 RG 0.5 w
+45 624 505 34 re S
+268 658 m 268 624 l S
+0.12 0.16 0.23 rg
+BT /F2 9 Tf 50 645 Td (backend/src/services/movimentacaoService.js) Tj ET
+BT /F1 9 Tf 274 645 Td (Valida janela de 48h, consulta Entrada/Sa\355da,) Tj ET
+BT /F1 9 Tf 274 632 Td (sanitiza motorista e extrai campos.) Tj ET
+0.97 0.98 0.99 rg
+45 590 505 34 re f
+0.82 0.86 0.90 RG 0.5 w
+45 590 505 34 re S
+268 624 m 268 590 l S
+0.12 0.16 0.23 rg
+BT /F2 9 Tf 50 611 Td (backend/src/controllers/) Tj ET
+BT /F1 9 Tf 274 611 Td (Recebe os pedidos das rotas e devolve as) Tj ET
+BT /F1 9 Tf 274 598 Td (respostas em JSON.) Tj ET
+0.97 0.98 0.99 rg
+45 556 505 34 re f
+0.82 0.86 0.90 RG 0.5 w
+45 556 505 34 re S
+268 590 m 268 556 l S
+0.12 0.16 0.23 rg
+BT /F2 9 Tf 50 577 Td (backend/src/routes/index.js) Tj ET
+BT /F1 9 Tf 274 577 Td (Card\341pio com todos os endere\347os \(endpoints\)) Tj ET
+BT /F1 9 Tf 274 564 Td (que o servidor aceita.) Tj ET
+0.97 0.98 0.99 rg
+45 522 505 34 re f
+0.82 0.86 0.90 RG 0.5 w
+45 522 505 34 re S
+268 556 m 268 522 l S
+0.12 0.16 0.23 rg
+BT /F2 9 Tf 50 543 Td (backend/tests/health.test.js) Tj ET
+BT /F1 9 Tf 274 543 Td (Su\355te com 8 testes automatizados \(npm test\)) Tj ET
+BT /F1 9 Tf 274 530 Td (que validam todas as regras.) Tj ET
+0.97 0.98 0.99 rg
+45 488 505 34 re f
+0.82 0.86 0.90 RG 0.5 w
+45 488 505 34 re S
+268 522 m 268 488 l S
+0.12 0.16 0.23 rg
+BT /F2 9 Tf 50 509 Td (docs/exemplo-resposta-...json) Tj ET
+BT /F1 9 Tf 274 509 Td (Exemplo oficial de resposta JSON da API com) Tj ET
+BT /F1 9 Tf 274 496 Td (dados pessoais sanitizados.) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 13 Tf 45 478 Td (3. Endpoints \(Rotas\) prontos no nosso Back-end) Tj ET
+0.8 0.85 0.9 RG 1 w
+45 472 m 550 472 l S
+0.01 0.52 0.78 rg
+45 439 505 21 re f
+0.82 0.86 0.90 RG 0.5 w
+45 439 505 21 re S
+268 460 m 268 439 l S
+1 1 1 rg
+BT /F2 9 Tf 50 447 Td (M\351todo e Endere\347o) Tj ET
+BT /F2 9 Tf 274 447 Td (Para que serve) Tj ET
+0.97 0.98 0.99 rg
+45 418 505 21 re f
+0.82 0.86 0.90 RG 0.5 w
+45 418 505 21 re S
+268 439 m 268 418 l S
+0.12 0.16 0.23 rg
+BT /F2 9 Tf 50 426 Td (GET /teste  ou  GET /health) Tj ET
+BT /F1 9 Tf 274 426 Td (Confirma que o servidor Node.js est\341 no ar.) Tj ET
+0.97 0.98 0.99 rg
+45 384 505 34 re f
+0.82 0.86 0.90 RG 0.5 w
+45 384 505 34 re S
+268 418 m 268 384 l S
+0.12 0.16 0.23 rg
+BT /F2 9 Tf 50 405 Td (GET /health/db) Tj ET
+BT /F1 9 Tf 274 405 Td (Testa se o banco de dados MySQL est\341) Tj ET
+BT /F1 9 Tf 274 392 Td (conectado.) Tj ET
+0.97 0.98 0.99 rg
+45 350 505 34 re f
+0.82 0.86 0.90 RG 0.5 w
+45 350 505 34 re S
+268 384 m 268 350 l S
+0.12 0.16 0.23 rg
+BT /F2 9 Tf 50 371 Td (POST /api/auth/token) Tj ET
+BT /F1 9 Tf 274 371 Td (Testa a gera\347\343o de Token na COPI para uma) Tj ET
+BT /F1 9 Tf 274 358 Td (unidade \(VM, COPISI ou TIPA\).) Tj ET
+0.97 0.98 0.99 rg
+45 316 505 34 re f
+0.82 0.86 0.90 RG 0.5 w
+45 316 505 34 re S
+268 350 m 268 316 l S
+0.12 0.16 0.23 rg
+BT /F2 9 Tf 50 337 Td (POST /api/movimentacoes/entradas) Tj ET
+BT /F1 9 Tf 274 337 Td (Busca caminh\365es que ENTRARAM no terminal \(Tipo) Tj ET
+BT /F1 9 Tf 274 324 Td (1, exclusivo unidade VM\).) Tj ET
+0.97 0.98 0.99 rg
+45 282 505 34 re f
+0.82 0.86 0.90 RG 0.5 w
+45 282 505 34 re S
+268 316 m 268 282 l S
+0.12 0.16 0.23 rg
+BT /F2 9 Tf 50 303 Td (POST /api/movimentacoes/saidas) Tj ET
+BT /F1 9 Tf 274 303 Td (Busca caminh\365es que SA\315RAM do terminal \(Tipo) Tj ET
+BT /F1 9 Tf 274 290 Td (2, unidades VM, COPISI ou TIPA\).) Tj ET
+0.97 0.98 0.99 rg
+45 248 505 34 re f
+0.82 0.86 0.90 RG 0.5 w
+45 248 505 34 re S
+268 282 m 268 248 l S
+0.12 0.16 0.23 rg
+BT /F2 9 Tf 50 269 Td (POST /api/movimentacoes/consulta) Tj ET
+BT /F1 9 Tf 274 269 Td (Consulta geral informando DataHoraInicial,) Tj ET
+BT /F1 9 Tf 274 256 Td (DataHoraFinal, TipoMovimentacao e unidade.) Tj ET
+0.5 0.55 0.62 rg
+BT /F1 8.5 Tf 45 28 Td (Fusion Squad \227 Monitoramento Operacional do CCO \(Sprint 1\)   |   P\341gina 2 de 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000005812 00000 n 
+0000005948 00000 n 
+0000011173 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+11309
+%%EOF
