@@ -1,0 +1,32 @@
+{
+  "CodigoMensagemRetorno": 1,
+  "MensagemRetorno": "Consulta realizada com sucesso.",
+  "Movimentacao": [
+    {
+      "Ticket": "MOV-2026-00001",
+      "CnpjEmpresa": "00000000000100",
+      "NomeEmpresa": "Empresa Exemplo S.A.",
+      "TipoMovimentacao": "Entrada",
+      "PlacaVeiculo": "ABC1D23",
+      "TipoDocumentoMotorista": "CNH",
+      "NumeroDocumentoMotorista": "***SANITIZADO***",
+      "NomeMotorista": "MOTORISTA SANITIZADO",
+      "CnpjTransportadora": "11111111000111",
+      "NomeTransportadora": "Transportadora Exemplo Ltda.",
+      "CnpjCliente": "22222222000122",
+      "NomeCliente": "Cliente Exemplo S.A.",
+      "Referencia": "REF-2026-0001",
+      "TipoDocumentoLote": "DI",
+      "NumeroDocumentoLote": "2600012345",
+      "Local": "Box 03",
+      "DataMovimentacao": "2026/04/01 08:30:00",
+      "PesoMovimentado": 15000.0,
+      "TipoDocumentoAgendamento": "",
+      "NumeroDocumentoAgendamento": "",
+      "Observacao": "",
+      "DataStatus": "2026/04/01 08:30:00",
+      "Status": 1
+    }
+  ]
+}
+
