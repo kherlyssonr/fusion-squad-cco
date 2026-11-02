@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node index.js",
     "dev": "node --watch index.js",
-    "test": "node --test tests/health.test.js"
+    "test": "node --test tests/health.test.js",
+    "test:auth": "node scripts/testar-auth-iport.js"
   },
   "keywords": [],
   "author": "",
