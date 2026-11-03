@@ -64,12 +64,12 @@ Na **Sprint 1**, concluímos toda a base técnica e documental: arquitetura Node
 
 ### 🟦 Card 3: `[Banco / Dados] Criar Views SQL e cálculos dos KPIs do MVP`
 - **Responsável sugerido:** Sibelly + Back-end
-- **O que é para fazer?** Criar *Views* no banco `fusion_cco` e rota de resumo no Back-end para entregar os indicadores prontos para o Grafana.
+- **O que é para fazer?** Criar *Views* e tabela de parâmetros operacionais no banco `fusion_cco` para calcular todos os indicadores obrigatórios confirmados pela COPI (incluindo `Produtividade t/h`, `Viagens por Placa` e `Volume Manifestado x Realizado`).
 - **Critérios de aceite:**
-  - [ ] Criar View `vw_veiculos_no_giro` (veículos com `Entrada` ativa sem `Saída` concluída + tempo de permanência em minutos).
-  - [ ] Aplicar classificação de alerta na View (*Normal*, *Atenção* e *Crítico* conforme tempo no terminal).
-  - [ ] Criar View `vw_kpis_operacionais` (volume movimentado em toneladas, total de veículos atendidos e produtividade/hora).
-  - [ ] Criar View `vw_movimentacao_por_local` (agrupamento de veículos e peso por `Box`/`Local`).
+  - [ ] Criar View `vw_veiculos_no_giro` e contagem de **viagens (giros) realizadas por cada `PlacaVeiculo`**.
+  - [ ] Calcular **Produtividade (`t/h`)** no MySQL (já que a COPI confirmou nas Perguntas 7 e 8 que não vem pronta na API).
+  - [ ] Criar controle de **Volume Manifestado x Volume Realizado** com flag de **Alerta Crítico** quando `Realizado >= Manifestado` (Pergunta 15).
+  - [ ] Criar View `vw_movimentacao_por_local` (agrupamento de veículos e volume por `Box`/`Local`) e alertas de sobrepeso/tempo.
   - [ ] Garantir que registros com `Status = 3 (Cancelado)` sejam desconsiderados dos KPIs.
 
 ---

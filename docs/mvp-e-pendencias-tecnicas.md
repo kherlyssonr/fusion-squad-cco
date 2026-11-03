@@ -10,12 +10,17 @@ Conforme alinhamento com a COPI e definição do *Desafio 02 — Acompanhamento 
 
 1. **Interface Principal:** Painel visual construído no **Grafana** (desenvolvido em ambiente local/homologação da equipe antes de qualquer migração para a instância da EMAP).
 2. **Arquitetura Integrada:** `API iPort (Homologação) → Back-end Node.js → Banco MySQL → Grafana`.
-3. **Indicadores (KPIs) do MVP:**
-   - **Veículos no Giro:** Quantidade e lista de veículos em operação no terminal (identificados principalmente pela `PlacaVeiculo` e `Ticket`).
-   - **Produtividade:** Ritmo operacional de atendimento e movimentação por período/local.
-   - **Comparação com Prancha / Meta:** Indicador comparando o realizado versus a meta operacional (prancha).
-   - **Volumes Movimentados:** Totalização de carga movimentada (`PesoMovimentado` em kg/toneladas) por entrada/saída e por `Local` (Box).
-   - **Alertas Operacionais:** Destaque visual (*Normal / Atenção / Crítico*) para identificar filas, atrasos no giro e possíveis gargalos.
+3. **Indicadores Obrigatórios (KPIs) Confirmados pela COPI (Pergunta 15 do Q&A):**
+   - **Quantidade de veículos no giro:** Veículos em operação no terminal e contagem de viagens (giros) realizadas por cada placa (`PlacaVeiculo`).
+   - **Produtividade (`t/h`):** Calculada no banco/back-end (já que a COPI confirmou na Pergunta 7 que não vem pronta na API) a partir do volume movimentado por hora.
+   - **Comparação da produtividade real versus prancha/meta:** Desempenho atual em `t/h` comparado com a prancha operacional.
+   - **Volume realizado em tempo real:** Soma contínua do `PesoMovimentado` (convertido para toneladas).
+   - **Volume manifestado x Volume realizado:** Comparação contínua entre o volume planejado/autorizado (manifestado por lote/DI/BL/referência) e o volume já movimentado.
+   - **Alertas e situações fora do esperado:**
+     1. **Alerta Crítico de Volume:** Disparado automaticamente quando o `Volume Realizado >= Volume Manifestado` (para interromper a operação antes de movimentar carga acima do autorizado).
+     2. **Alerta de Desempenho:** Quando a produtividade (`t/h`) estiver abaixo da prancha/meta.
+     3. **Alerta de Sobrepeso / Tempo Excessivo no Giro.**
+4. **Perfil de Uso do Painel (Pergunta 14 do Q&A):** O CCO utilizará o Grafana exclusivamente para **visualização, filtro e acompanhamento de alertas em tempo real** (sem necessidade de telas de cadastro ou edição manual pelo operador).
 
 ---
 
