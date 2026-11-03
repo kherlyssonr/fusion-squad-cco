@@ -15,4 +15,9 @@ router.post('/api/movimentacoes/consulta', movimentacaoController.consultarMovim
 router.post('/api/movimentacoes/entradas', movimentacaoController.consultarEntradas);
 router.post('/api/movimentacoes/saidas', movimentacaoController.consultarSaidas);
 
+// Rotas da Sprint 2 — Sincronização e Persistência no MySQL
+router.post('/api/movimentacoes/sincronizar', movimentacaoController.sincronizar);
+router.get('/api/movimentacoes', movimentacaoController.listarSalvas);
+router.get('/api/movimentacoes/sync-logs', movimentacaoController.listarLogsSync);
+
 module.exports = router;

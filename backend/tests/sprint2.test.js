@@ -6,6 +6,11 @@ const {
     mapearParaLinhaBanco,
     salvarLoteMovimentacoes,
 } = require('../src/repositories/movimentacaoRepository');
+const {
+    gerarLoteHomologacaoSimulado,
+    sincronizarMovimentacoes,
+    obterHistoricoSync,
+} = require('../src/services/syncService');
 
 // Simula uma tabela MySQL em memória para validar idempotência, Status 2 (Alterado) e Status 3 (Cancelado)
 const criarBancoMySQLSimulado = () => {
@@ -91,7 +96,6 @@ describe('Sprint 2 — Etapa 1: Persistência de Movimentações no MySQL (Card 
         assert.equal(linha.data_movimentacao, '2026-04-01 08:30:00');
         assert.equal(linha.peso_movimentado, 15000);
         assert.equal(linha.status, 1);
-        // Garante que dados do motorista não existem no objeto que vai para o MySQL
         assert.equal('NomeMotorista' in linha, false);
         assert.equal('nome_motorista' in linha, false);
         assert.equal('NumeroDocumentoMotorista' in linha, false);
@@ -113,20 +117,17 @@ describe('Sprint 2 — Etapa 1: Persistência de Movimentações no MySQL (Card 
             },
         ];
 
-        // 1ª execução: deve inserir 1 registro
         const res1 = await salvarLoteMovimentacoes(loteInicial, 'VM', dbMock);
         assert.equal(res1.inseridos, 1);
         assert.equal(res1.atualizados, 0);
         assert.equal(dbMock.tabela.size, 1);
 
-        // 2ª execução com exatamente o mesmo registro: não deve duplicar nem alterar
         const res2 = await salvarLoteMovimentacoes(loteInicial, 'VM', dbMock);
         assert.equal(res2.inseridos, 0);
         assert.equal(res2.atualizados, 0);
         assert.equal(res2.inalterados, 1);
         assert.equal(dbMock.tabela.size, 1);
 
-        // 3ª execução: registro chega com Status = 2 (Alterado) e novo PesoMovimentado
         const loteAlterado = [
             {
                 ...loteInicial[0],
@@ -141,7 +142,6 @@ describe('Sprint 2 — Etapa 1: Persistência de Movimentações no MySQL (Card 
         assert.equal(dbMock.tabela.get('MOV-2026-00010__Entrada').status, 2);
         assert.equal(dbMock.tabela.get('MOV-2026-00010__Entrada').peso_movimentado, 16500);
 
-        // 4ª execução: registro chega com Status = 3 (Cancelado)
         const loteCancelado = [
             {
                 ...loteAlterado[0],
@@ -156,3 +156,44 @@ describe('Sprint 2 — Etapa 1: Persistência de Movimentações no MySQL (Card 
     });
 });
 
+describe('Sprint 2 — Etapa 2: Rota e Serviço de Sincronização (Card 2)', () => {
+    it('Deve gerar lote de homologação contendo múltiplos giros por placa, veículos no giro, alterados e cancelados', () => {
+        const lote = gerarLoteHomologacaoSimulado();
+        assert.equal(lote.length, 10);
+
+        const viagensABC1D23 = lote.filter((i) => i.PlacaVeiculo === 'ABC1D23');
+        assert.equal(viagensABC1D23.length, 4); // 2 Entradas + 2 Saídas (2 giros completos da mesma placa)
+
+        const alterados = lote.filter((i) => i.Status === 2);
+        const cancelados = lote.filter((i) => i.Status === 3);
+        assert.ok(alterados.length >= 1);
+        assert.ok(cancelados.length >= 1);
+    });
+
+    it('Deve sincronizar lote simulado no MySQL e registrar log de execução', async () => {
+        const dbMock = criarBancoMySQLSimulado();
+
+        const resultado = await sincronizarMovimentacoes(
+            { unidade: 'VM', modoSimulado: true },
+            dbMock
+        );
+
+        assert.equal(resultado.status, 'ok');
+        assert.equal(resultado.sincronizacao.origemDados, 'contingencia_simulada');
+        assert.equal(resultado.sincronizacao.totalRecebido, 10);
+        assert.equal(resultado.sincronizacao.inseridos, 10);
+        assert.equal(dbMock.tabela.size, 10);
+
+        // Rodar novamente deve registrar 10 inalterados e 0 duplicados
+        const resultadoRepetido = await sincronizarMovimentacoes(
+            { unidade: 'VM', modoSimulado: true },
+            dbMock
+        );
+        assert.equal(resultadoRepetido.sincronizacao.inseridos, 0);
+        assert.equal(resultadoRepetido.sincronizacao.inalterados, 10);
+
+        const logs = obterHistoricoSync();
+        assert.ok(logs.length >= 2);
+        assert.equal(logs[0].status, 'sucesso');
+    });
+});
