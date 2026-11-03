@@ -10,9 +10,41 @@ module.exports = {
         password: process.env.DB_PASSWORD || '',
         database: process.env.DB_NAME || 'fusion_cco',
     },
-    copi: {
-        apiUrl: process.env.COPI_API_URL || '',
-        apiToken: process.env.COPI_API_TOKEN || '',
+    iport: {
+        authUrl:
+            process.env.IPORT_AUTH_URL ||
+            'https://hml-autenticacao.copiporto.com.br/identity/connect/token',
+        endpoints: {
+            movimentacaoRodoviaria:
+                process.env.IPORT_API_RODOVIARIA_URL ||
+                'https://hml-api.copiporto.com.br/IntegracaoMovimentacaoRodoviaria',
+            transferenciaBoxes:
+                process.env.IPORT_API_BOXES_URL ||
+                'https://hml-api.copiporto.com.br/IntegracaoTransferenciaBoxes',
+            bateladas:
+                process.env.IPORT_API_BATELADAS_URL ||
+                'https://hml-api.copiporto.com.br/IntegracaoBateladas',
+        },
+        oauth: {
+            grantType: process.env.IPORT_GRANT_TYPE || 'password',
+            clientId: process.env.IPORT_CLIENT_ID || '',
+            clientSecret: process.env.IPORT_CLIENT_SECRET || '',
+            scope: process.env.IPORT_SCOPE || '',
+        },
+        staticToken: process.env.IPORT_STATIC_TOKEN || '',
+        unidades: {
+            VM: {
+                username: process.env.IPORT_VM_USERNAME || '',
+                password: process.env.IPORT_VM_PASSWORD || '',
+            },
+            COPISI: {
+                username: process.env.IPORT_COPISI_USERNAME || '',
+                password: process.env.IPORT_COPISI_PASSWORD || '',
+            },
+            TIPA: {
+                username: process.env.IPORT_TIPA_USERNAME || '',
+                password: process.env.IPORT_TIPA_PASSWORD || '',
+            },
+        },
     },
 };
-

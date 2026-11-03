@@ -1,0 +1,443 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 6466 >>
+stream
+0.01 0.52 0.78 rg
+45 734 505 60 re f
+1 1 1 rg
+BT /F2 15.5 Tf 58 770 Td (FUSION SQUAD \227 SPRINT 2) Tj ET
+0.9 0.96 1 rg
+BT /F2 10.5 Tf 58 754 Td (Integra\347\343o Ponta a Ponta, Persist\352ncia MySQL e Primeiros Pain\351is Reais do MVP) Tj ET
+0.82 0.92 1 rg
+BT /F1 9.2 Tf 58 740 Td (Desafio 02 \227 Acompanhamento em tempo real do giro de ve\355culos \(Documento de Alinhamento e Trello\)) Tj ET
+0.94 0.97 1 rg
+45 609.5 505 110.5 re f
+0.01 0.52 0.78 rg
+45 609.5 4 110.5 re f
+0.06 0.09 0.16 rg
+BT /F2 9.5 Tf 56 705 Td (Sprint Goal: Conectar o fluxo completo \(API iPort -> Node.js -> MySQL -> Grafana\),) Tj ET
+BT /F1 9.5 Tf 56 691.5 Td (persistindo as movimenta\347\365es sem duplicidade, tratando registros) Tj ET
+BT /F1 9.5 Tf 56 678 Td (alterados/cancelados e exibindo os primeiros indicadores reais do MVP no Grafana.) Tj ET
+BT /F1 9.5 Tf 56 664.5 Td (Dura\347\343o sugerida: 1 semana   |   Foco principal: Persist\352ncia MySQL + Rotina Sync + Views KPIs + Painel Grafana Conectado) Tj ET
+BT /F2 9.5 Tf 56 651 Td (Resultado esperado: Banco MySQL alimentado automaticamente pelo Node.js e dashboard) Tj ET
+BT /F1 9.5 Tf 56 637.5 Td (do Grafana lendo dados reais/homologa\347\343o direto do MySQL.) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 12.2 Tf 45 595.5 Td (1. Contexto da Sprint 2) Tj ET
+0.8 0.85 0.9 RG 1 w
+45 589.5 m 550 589.5 l S
+0.12 0.16 0.23 rg
+BT /F1 9.5 Tf 45 575.5 Td (Na Sprint 1, conclu\355mos a base do projeto: arquitetura Node.js em camadas, servi\347o de) Tj ET
+BT /F1 9.5 Tf 45 562.5 Td (autentica\347\343o OAuth2 por unidade \(VM, COPISI e TIPA\), consumo e valida\347\343o da API de) Tj ET
+BT /F1 9.5 Tf 45 549.5 Td (Movimenta\347\343o Rodovi\341ria \(trava de 48h e sanitiza\347\343o LGPD\), banco MySQL \(fusion_cco\)) Tj ET
+BT /F1 9.5 Tf 45 536.5 Td (modelado com os campos reais, mapeamento de KPIs, checklist de QA e capacita\347\343o no) Tj ET
+BT /F1 9.5 Tf 45 523.5 Td (Grafana.) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 10.2 Tf 45 506.5 Td (O que entra como prioridade nesta Sprint 2:) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 9.5 Tf 52 493 Td (\225) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.5 Tf 64 493 Td (Juntar as pontas da arquitetura: API iPort -> Node.js -> MySQL -> Grafana.) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 9.5 Tf 52 478 Td (\225) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.5 Tf 64 478 Td (Salvar automaticamente as movimenta\347\365es no MySQL tratando Ticket duplicado, Status) Tj ET
+BT /F1 9.5 Tf 64 465 Td (= 2 \(Alterado\) e Status = 3 \(Cancelado\).) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 9.5 Tf 52 450 Td (\225) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.5 Tf 64 450 Td (Criar Views SQL e endpoints de indicadores \(Ve\355culos no Giro, Produtividade,) Tj ET
+BT /F1 9.5 Tf 64 437 Td (Volumes por Box e Alertas\).) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 9.5 Tf 52 422 Td (\225) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.5 Tf 64 422 Td (Conectar o Grafana diretamente ao MySQL \(fusion_cco\) e substituir os dados) Tj ET
+BT /F1 9.5 Tf 64 409 Td (est\341ticos pelas consultas do banco.) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 9.5 Tf 52 394 Td (\225) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.5 Tf 64 394 Td (Garantir conting\352ncia \(modo simulado realista no MySQL\) caso a COPI ainda esteja) Tj ET
+BT /F1 9.5 Tf 64 381 Td (enviando o client_id do token.) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 12.2 Tf 45 362 Td (2. Distribui\347\343o por \301rea na Sprint 2) Tj ET
+0.8 0.85 0.9 RG 1 w
+45 356 m 550 356 l S
+0.01 0.52 0.78 rg
+45 325.5 505 20.5 re f
+0.82 0.86 0.90 RG 0.5 w
+45 325.5 505 20.5 re S
+145 346 m 145 325.5 l S
+285 346 m 285 325.5 l S
+1 1 1 rg
+BT /F2 8.8 Tf 50 333 Td (\301rea) Tj ET
+BT /F2 8.8 Tf 150 333 Td (Respons\341vel\(is\)) Tj ET
+BT /F2 8.8 Tf 290 333 Td (Foco Principal na Sprint 2) Tj ET
+0.97 0.98 0.99 rg
+45 292.5 505 33 re f
+0.82 0.86 0.90 RG 0.5 w
+45 292.5 505 33 re S
+145 325.5 m 145 292.5 l S
+285 325.5 m 285 292.5 l S
+0.12 0.16 0.23 rg
+BT /F2 8.8 Tf 50 312.5 Td (Back-end) Tj ET
+BT /F1 8.8 Tf 150 312.5 Td (Tallison, Natan, Paulo) Tj ET
+BT /F1 8.8 Tf 150 300 Td (Adriel) Tj ET
+BT /F1 8.8 Tf 290 312.5 Td (Persist\352ncia no MySQL \(upsert por Ticket\),) Tj ET
+BT /F1 8.8 Tf 290 300 Td (rota de sincroniza\347\343o e API de KPIs.) Tj ET
+0.97 0.98 0.99 rg
+45 259.5 505 33 re f
+0.82 0.86 0.90 RG 0.5 w
+45 259.5 505 33 re S
+145 292.5 m 145 259.5 l S
+285 292.5 m 285 259.5 l S
+0.12 0.16 0.23 rg
+BT /F2 8.8 Tf 50 279.5 Td (Dados / Banco) Tj ET
+BT /F1 8.8 Tf 150 279.5 Td (Sibelly + Back-end) Tj ET
+BT /F1 8.8 Tf 290 279.5 Td (Views SQL para c\341lculo de Giro,) Tj ET
+BT /F1 8.8 Tf 290 267 Td (Produtividade, Volumes e regras de Alerta.) Tj ET
+0.97 0.98 0.99 rg
+45 226.5 505 33 re f
+0.82 0.86 0.90 RG 0.5 w
+45 226.5 505 33 re S
+145 259.5 m 145 226.5 l S
+285 259.5 m 285 226.5 l S
+0.12 0.16 0.23 rg
+BT /F2 8.8 Tf 50 246.5 Td (Front / Grafana) Tj ET
+BT /F1 8.8 Tf 150 246.5 Td (Jo\343o Victor, Ana Clara,) Tj ET
+BT /F1 8.8 Tf 150 234 Td (Oscar Jr.) Tj ET
+BT /F1 8.8 Tf 290 246.5 Td (Conectar Grafana ao MySQL e montar os) Tj ET
+BT /F1 8.8 Tf 290 234 Td (pain\351is principais do MVP.) Tj ET
+0.97 0.98 0.99 rg
+45 193.5 505 33 re f
+0.82 0.86 0.90 RG 0.5 w
+45 193.5 505 33 re S
+145 226.5 m 145 193.5 l S
+285 226.5 m 285 193.5 l S
+0.12 0.16 0.23 rg
+BT /F2 8.8 Tf 50 213.5 Td (QA) Tj ET
+BT /F1 8.8 Tf 150 213.5 Td (Lucas Daniel) Tj ET
+BT /F1 8.8 Tf 290 213.5 Td (Testar idempot\352ncia no banco, atualiza\347\343o de) Tj ET
+BT /F1 8.8 Tf 290 201 Td (Status \(2 e 3\) e fidelidade dos KPIs.) Tj ET
+0.97 0.98 0.99 rg
+45 160.5 505 33 re f
+0.82 0.86 0.90 RG 0.5 w
+45 160.5 505 33 re S
+145 193.5 m 145 160.5 l S
+285 193.5 m 285 160.5 l S
+0.12 0.16 0.23 rg
+BT /F2 8.8 Tf 50 180.5 Td (PO) Tj ET
+BT /F1 8.8 Tf 150 180.5 Td (Kherlysson R.) Tj ET
+BT /F1 8.8 Tf 290 180.5 Td (Alinhar com a COPI o envio do client_id) Tj ET
+BT /F1 8.8 Tf 290 168 Td (\(Manual de Token\) e metas de Prancha/SLA.) Tj ET
+0.97 0.98 0.99 rg
+45 115 505 45.5 re f
+0.82 0.86 0.90 RG 0.5 w
+45 115 505 45.5 re S
+145 160.5 m 145 115 l S
+285 160.5 m 285 115 l S
+0.12 0.16 0.23 rg
+BT /F2 8.8 Tf 50 147.5 Td (Scrum Master) Tj ET
+BT /F1 8.8 Tf 150 147.5 Td (Oscar Jr.) Tj ET
+BT /F1 8.8 Tf 290 147.5 Td (Acompanhar andamento dos cards no Trello,) Tj ET
+BT /F1 8.8 Tf 290 135 Td (depend\352ncias entre Back/Banco/Front e) Tj ET
+BT /F1 8.8 Tf 290 122.5 Td (prazos.) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 12.2 Tf 45 107 Td (3. Cards Selecionados para a Sprint 2 \(Para o Trello\)) Tj ET
+0.8 0.85 0.9 RG 1 w
+45 101 m 550 101 l S
+0.5 0.55 0.62 rg
+BT /F1 8.5 Tf 45 28 Td (Fusion Squad \227 Planejamento Oficial da Sprint 2 \(Trello & Equipe\)   |   P\341gina 1 de 4) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 5807 >>
+stream
+0.98 0.99 1 rg
+45 528.8 505 261.20000000000005 re f
+0.78 0.84 0.90 RG 0.8 w
+45 528.8 505 261.20000000000005 re S
+0.01 0.52 0.78 rg
+45 528.8 4 261.20000000000005 re f
+0.01 0.40 0.65 rg
+BT /F2 10.2 Tf 55 775 Td ([Back-end] Persistir movimenta\347\365es da API iPort no MySQL) Tj ET
+0.35 0.42 0.50 rg
+BT /F2 9 Tf 55 761.5 Td (Respons\341vel sugerido: Tallison, Natan e Paulo Adriel) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.2 Tf 55 748 Td (O que \351 para fazer? Criar a camada de reposit\363rio/persist\352ncia em Node.js para) Tj ET
+BT /F1 9.2 Tf 55 735.2 Td (salvar a lista de movimenta\347\365es \(Entrada e Sa\355da\) na tabela) Tj ET
+BT /F1 9.2 Tf 55 722.4000000000001 Td (movimentacoes_rodoviarias do MySQL, tratando duplicidades e atualiza\347\365es de) Tj ET
+BT /F1 9.2 Tf 55 709.6000000000001 Td (status.) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 9.2 Tf 55 696.8000000000002 Td (Crit\351rios de aceite:) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.1 Tf 63 684.0000000000002 Td ([ ] Converter DataMovimentacao e DataStatus do formato da API \(yyyy/MM/dd) Tj ET
+BT /F1 9.1 Tf 63 671.5000000000002 Td (HH:mm:ss\) para DATETIME do MySQL.) Tj ET
+BT /F1 9.1 Tf 63 659.0000000000002 Td ([ ] Implementar grava\347\343o com INSERT ... ON DUPLICATE KEY UPDATE usando a chave) Tj ET
+BT /F1 9.1 Tf 63 646.5000000000002 Td (\372nica \(ticket, tipo_movimentacao\).) Tj ET
+BT /F1 9.1 Tf 63 634.0000000000002 Td ([ ] Garantir que o reprocessamento do mesmo lote n\343o duplique registros no) Tj ET
+BT /F1 9.1 Tf 63 621.5000000000002 Td (banco.) Tj ET
+BT /F1 9.1 Tf 63 609.0000000000002 Td ([ ] Atualizar corretamente registros que retornarem com Status = 2 \(Alterado\) ou) Tj ET
+BT /F1 9.1 Tf 63 596.5000000000002 Td (Status = 3 \(Cancelado\).) Tj ET
+BT /F1 9.1 Tf 63 584.0000000000002 Td ([ ] Retornar contadores claros da opera\347\343o \(total recebido, novos inseridos,) Tj ET
+BT /F1 9.1 Tf 63 571.5000000000002 Td (atualizados\).) Tj ET
+0.55 0.28 0.02 rg
+BT /F2 8.9 Tf 55 559.0000000000002 Td (Observa\347\343o: Nunca persistir NomeMotorista ou NumeroDocumentoMotorista no MySQL) Tj ET
+BT /F2 8.9 Tf 55 546.5000000000002 Td (\(regra LGPD definida na Sprint 1\).) Tj ET
+0.98 0.99 1 rg
+45 322.5999999999999 505 197.20000000000002 re f
+0.78 0.84 0.90 RG 0.8 w
+45 322.5999999999999 505 197.20000000000002 re S
+0.01 0.52 0.78 rg
+45 322.5999999999999 4 197.20000000000002 re f
+0.01 0.40 0.65 rg
+BT /F2 10.2 Tf 55 504.79999999999995 Td ([Back-end] Criar rota de Sincroniza\347\343o \(Sync\) e carga de homologa\347\343o) Tj ET
+0.35 0.42 0.50 rg
+BT /F2 9 Tf 55 491.29999999999995 Td (Respons\341vel sugerido: Back-end) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.2 Tf 55 477.79999999999995 Td (O que \351 para fazer? Criar o endpoint e servi\347o que consulta a API da COPI e grava) Tj ET
+BT /F1 9.2 Tf 55 464.99999999999994 Td (automaticamente os resultados no MySQL, incluindo modo de conting\352ncia \(seed) Tj ET
+BT /F1 9.2 Tf 55 452.19999999999993 Td (din\342mico realista\) enquanto o client_id da COPI estiver pendente.) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 9.2 Tf 55 439.3999999999999 Td (Crit\351rios de aceite:) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.1 Tf 63 426.5999999999999 Td ([ ] Criar rota POST /api/movimentacoes/sincronizar integrando busca na API +) Tj ET
+BT /F1 9.1 Tf 63 414.0999999999999 Td (grava\347\343o no MySQL.) Tj ET
+BT /F1 9.1 Tf 63 401.5999999999999 Td ([ ] Permitir sincroniza\347\343o por unidade \(VM para Entrada/Sa\355da; COPISI e TIPA) Tj ET
+BT /F1 9.1 Tf 63 389.0999999999999 Td (para Sa\355da\).) Tj ET
+BT /F1 9.1 Tf 63 376.5999999999999 Td ([ ] Incluir op\347\343o de carga simulada realista no banco para que o Front/Grafana) Tj ET
+BT /F1 9.1 Tf 63 364.0999999999999 Td (possa desenvolver os pain\351is sem bloqueio.) Tj ET
+BT /F1 9.1 Tf 63 351.5999999999999 Td ([ ] Registrar log de execu\347\343o \(hor\341rio, unidade, quantidade sincronizada e) Tj ET
+BT /F1 9.1 Tf 63 339.0999999999999 Td (status\).) Tj ET
+0.98 0.99 1 rg
+45 103.59999999999991 505 210 re f
+0.78 0.84 0.90 RG 0.8 w
+45 103.59999999999991 505 210 re S
+0.01 0.52 0.78 rg
+45 103.59999999999991 4 210 re f
+0.01 0.40 0.65 rg
+BT /F2 10.2 Tf 55 298.5999999999999 Td ([Banco / Dados] Criar Views SQL e c\341lculos dos KPIs do MVP) Tj ET
+0.35 0.42 0.50 rg
+BT /F2 9 Tf 55 285.0999999999999 Td (Respons\341vel sugerido: Sibelly + Back-end) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.2 Tf 55 271.5999999999999 Td (O que \351 para fazer? Criar Views no banco fusion_cco e rota de resumo no Back-end) Tj ET
+BT /F1 9.2 Tf 55 258.7999999999999 Td (para entregar os indicadores mastigados para o Grafana.) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 9.2 Tf 55 245.9999999999999 Td (Crit\351rios de aceite:) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.1 Tf 63 233.19999999999987 Td ([ ] Criar View vw_veiculos_no_giro \(ve\355culos com Entrada ativa sem Sa\355da) Tj ET
+BT /F1 9.1 Tf 63 220.69999999999987 Td (conclu\355da + tempo de perman\352ncia em minutos\).) Tj ET
+BT /F1 9.1 Tf 63 208.19999999999987 Td ([ ] Aplicar classifica\347\343o de alerta na View \(Normal, Aten\347\343o e Cr\355tico conforme) Tj ET
+BT /F1 9.1 Tf 63 195.69999999999987 Td (tempo no terminal\).) Tj ET
+BT /F1 9.1 Tf 63 183.19999999999987 Td ([ ] Criar View vw_kpis_operacionais \(volume movimentado em toneladas, total de) Tj ET
+BT /F1 9.1 Tf 63 170.69999999999987 Td (ve\355culos atendidos e produtividade/hora\).) Tj ET
+BT /F1 9.1 Tf 63 158.19999999999987 Td ([ ] Criar View vw_movimentacao_por_local \(agrupamento de ve\355culos e peso por) Tj ET
+BT /F1 9.1 Tf 63 145.69999999999987 Td (Box/Local\).) Tj ET
+BT /F1 9.1 Tf 63 133.19999999999987 Td ([ ] Garantir que registros com Status = 3 \(Cancelado\) sejam desconsiderados dos) Tj ET
+BT /F1 9.1 Tf 63 120.69999999999987 Td (KPIs.) Tj ET
+0.5 0.55 0.62 rg
+BT /F1 8.5 Tf 45 28 Td (Fusion Squad \227 Planejamento Oficial da Sprint 2 \(Trello & Equipe\)   |   P\341gina 2 de 4) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 7260 >>
+stream
+0.98 0.99 1 rg
+45 592.8 505 197.20000000000002 re f
+0.78 0.84 0.90 RG 0.8 w
+45 592.8 505 197.20000000000002 re S
+0.01 0.52 0.78 rg
+45 592.8 4 197.20000000000002 re f
+0.01 0.40 0.65 rg
+BT /F2 10.2 Tf 55 775 Td ([Front/Grafana] Conectar Grafana ao MySQL e construir Pain\351is do MVP) Tj ET
+0.35 0.42 0.50 rg
+BT /F2 9 Tf 55 761.5 Td (Respons\341vel sugerido: Jo\343o Victor, Ana Clara e Oscar Jr.) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.2 Tf 55 748 Td (O que \351 para fazer? Configurar o Data Source MySQL no Grafana apontando para o) Tj ET
+BT /F1 9.2 Tf 55 735.2 Td (banco fusion_cco e evoluir a mini demo para ler dados direto das tabelas/Views do) Tj ET
+BT /F1 9.2 Tf 55 722.4000000000001 Td (banco.) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 9.2 Tf 55 709.6000000000001 Td (Crit\351rios de aceite:) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.1 Tf 63 696.8000000000002 Td ([ ] Configurar e testar conex\343o do Data Source MySQL no Grafana local.) Tj ET
+BT /F1 9.1 Tf 63 684.3000000000002 Td ([ ] Construir Card de Ve\355culos no Giro e Card de Alertas lendo do banco MySQL.) Tj ET
+BT /F1 9.1 Tf 63 671.8000000000002 Td ([ ] Construir Gr\341fico de Barras de Ve\355culos e Volumes por Local \(Box\).) Tj ET
+BT /F1 9.1 Tf 63 659.3000000000002 Td ([ ] Construir Gauge de Produtividade / Compara\347\343o com Meta \(Prancha\).) Tj ET
+BT /F1 9.1 Tf 63 646.8000000000002 Td ([ ] Construir Tabela em tempo real \(Placa, Ticket, Local, Tempo no Giro e Status) Tj ET
+BT /F1 9.1 Tf 63 634.3000000000002 Td (colorido: Normal / Aten\347\343o / Cr\355tico\).) Tj ET
+BT /F1 9.1 Tf 63 621.8000000000002 Td ([ ] Exportar o JSON do dashboard atualizado para a pasta grafana/ do) Tj ET
+BT /F1 9.1 Tf 63 609.3000000000002 Td (reposit\363rio.) Tj ET
+0.98 0.99 1 rg
+45 386.5999999999999 505 197.20000000000002 re f
+0.78 0.84 0.90 RG 0.8 w
+45 386.5999999999999 505 197.20000000000002 re S
+0.01 0.52 0.78 rg
+45 386.5999999999999 4 197.20000000000002 re f
+0.01 0.40 0.65 rg
+BT /F2 10.2 Tf 55 568.8 Td ([QA] Validar persist\352ncia, idempot\352ncia e regras de Status no MySQL) Tj ET
+0.35 0.42 0.50 rg
+BT /F2 9 Tf 55 555.3 Td (Respons\341vel sugerido: Lucas Daniel) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.2 Tf 55 541.8 Td (O que \351 para fazer? Executar os cen\341rios de teste \(CT-01 a CT-08\) validando a) Tj ET
+BT /F1 9.2 Tf 55 529 Td (grava\347\343o no banco e o reflexo correto nos indicadores.) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 9.2 Tf 55 516.2 Td (Crit\351rios de aceite:) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.1 Tf 63 503.40000000000003 Td ([ ] Validar que enviar o mesmo lote duas vezes n\343o gera linhas duplicadas no) Tj ET
+BT /F1 9.1 Tf 63 490.90000000000003 Td (MySQL.) Tj ET
+BT /F1 9.1 Tf 63 478.40000000000003 Td ([ ] Validar que ao registrar a Sa\355da de um Ticket/Placa, o ve\355culo sai) Tj ET
+BT /F1 9.1 Tf 63 465.90000000000003 Td (imediatamente da View de Ve\355culos no Giro.) Tj ET
+BT /F1 9.1 Tf 63 453.40000000000003 Td ([ ] Validar que ao atualizar um registro para Status = 2 \(Alterado\), o novo) Tj ET
+BT /F1 9.1 Tf 63 440.90000000000003 Td (peso/local reflete no banco.) Tj ET
+BT /F1 9.1 Tf 63 428.40000000000003 Td ([ ] Validar que ao atualizar um registro para Status = 3 \(Cancelado\), ele deixa) Tj ET
+BT /F1 9.1 Tf 63 415.90000000000003 Td (de somar nos KPIs.) Tj ET
+BT /F1 9.1 Tf 63 403.40000000000003 Td ([ ] Registrar evid\352ncias dos testes executados.) Tj ET
+0.98 0.99 1 rg
+45 218.7999999999999 505 158.8 re f
+0.78 0.84 0.90 RG 0.8 w
+45 218.7999999999999 505 158.8 re S
+0.01 0.52 0.78 rg
+45 218.7999999999999 4 158.8 re f
+0.01 0.40 0.65 rg
+BT /F2 10.2 Tf 55 362.5999999999999 Td ([PO] Acompanhar desbloqueio de Token \(client_id\) e par\342metros com a COPI) Tj ET
+0.35 0.42 0.50 rg
+BT /F2 9 Tf 55 349.0999999999999 Td (Respons\341vel sugerido: Kherlysson R.) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.2 Tf 55 335.5999999999999 Td (O que \351 para fazer? Alinhar com o ponto focal da COPI as pend\352ncias externas) Tj ET
+BT /F1 9.2 Tf 55 322.7999999999999 Td (mapeadas na Sprint 1 para destravar o consumo 100% real em homologa\347\343o.) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 9.2 Tf 55 309.9999999999999 Td (Crit\351rios de aceite:) Tj ET
+0.12 0.16 0.23 rg
+BT /F1 9.1 Tf 63 297.1999999999999 Td ([ ] Solicitar \340 COPI o Manual de Solicita\347\343o de Token \(par\342metros client_id /) Tj ET
+BT /F1 9.1 Tf 63 284.6999999999999 Td (client_secret do IdentityServer\).) Tj ET
+BT /F1 9.1 Tf 63 272.1999999999999 Td ([ ] Confirmar com a COPI os valores de refer\352ncia de Prancha \(meta de) Tj ET
+BT /F1 9.1 Tf 63 259.6999999999999 Td (produtividade\) e tempos de SLA \(Aten\347\343o/Cr\355tico\).) Tj ET
+BT /F1 9.1 Tf 63 247.19999999999987 Td ([ ] Confirmar regra de acompanhamento de Entrada para as unidades COPISI e TIPA.) Tj ET
+BT /F1 9.1 Tf 63 234.69999999999987 Td ([ ] Atualizar documenta\347\343o do projeto assim que a COPI responder.) Tj ET
+0.01 0.52 0.78 rg
+BT /F2 12.2 Tf 45 205.7999999999999 Td (4. Sprint Review e Definition of Done da Sprint 2) Tj ET
+0.8 0.85 0.9 RG 1 w
+45 199.7999999999999 m 550 199.7999999999999 l S
+0.01 0.52 0.78 rg
+45 169.2999999999999 505 20.5 re f
+0.82 0.86 0.90 RG 0.5 w
+45 169.2999999999999 505 20.5 re S
+145 189.7999999999999 m 145 169.2999999999999 l S
+285 189.7999999999999 m 285 169.2999999999999 l S
+1 1 1 rg
+BT /F2 8.8 Tf 50 176.7999999999999 Td (\301rea) Tj ET
+BT /F2 8.8 Tf 150 176.7999999999999 Td (Entrega Pr\341tica na Review) Tj ET
+BT /F2 8.8 Tf 290 176.7999999999999 Td (Crit\351rio de Pronto \(DoD\)) Tj ET
+0.97 0.98 0.99 rg
+45 136.2999999999999 505 33 re f
+0.82 0.86 0.90 RG 0.5 w
+45 136.2999999999999 505 33 re S
+145 169.2999999999999 m 145 136.2999999999999 l S
+285 169.2999999999999 m 285 136.2999999999999 l S
+0.12 0.16 0.23 rg
+BT /F2 8.8 Tf 50 156.2999999999999 Td (Back-end) Tj ET
+BT /F1 8.8 Tf 150 156.2999999999999 Td (Rota de sincroniza\347\343o) Tj ET
+BT /F1 8.8 Tf 150 143.7999999999999 Td (gravando no MySQL.) Tj ET
+BT /F1 8.8 Tf 290 156.2999999999999 Td (Testes passando e upsert por Ticket) Tj ET
+BT /F1 8.8 Tf 290 143.7999999999999 Td (funcionando.) Tj ET
+0.97 0.98 0.99 rg
+45 103.2999999999999 505 33 re f
+0.82 0.86 0.90 RG 0.5 w
+45 103.2999999999999 505 33 re S
+145 136.2999999999999 m 145 103.2999999999999 l S
+285 136.2999999999999 m 285 103.2999999999999 l S
+0.12 0.16 0.23 rg
+BT /F2 8.8 Tf 50 123.2999999999999 Td (Banco / Dados) Tj ET
+BT /F1 8.8 Tf 150 123.2999999999999 Td (Views SQL criadas e) Tj ET
+BT /F1 8.8 Tf 150 110.7999999999999 Td (retornando os KPIs.) Tj ET
+BT /F1 8.8 Tf 290 123.2999999999999 Td (Cancelados \(Status 3\) filtrados e giro) Tj ET
+BT /F1 8.8 Tf 290 110.7999999999999 Td (calculado.) Tj ET
+0.97 0.98 0.99 rg
+45 70.2999999999999 505 33 re f
+0.82 0.86 0.90 RG 0.5 w
+45 70.2999999999999 505 33 re S
+145 103.2999999999999 m 145 70.2999999999999 l S
+285 103.2999999999999 m 285 70.2999999999999 l S
+0.12 0.16 0.23 rg
+BT /F2 8.8 Tf 50 90.2999999999999 Td (Front / Grafana) Tj ET
+BT /F1 8.8 Tf 150 90.2999999999999 Td (Dashboard do CCO lendo) Tj ET
+BT /F1 8.8 Tf 150 77.7999999999999 Td (direto do MySQL.) Tj ET
+BT /F1 8.8 Tf 290 90.2999999999999 Td (5 pain\351is do MVP funcionando com dados do) Tj ET
+BT /F1 8.8 Tf 290 77.7999999999999 Td (banco.) Tj ET
+0.5 0.55 0.62 rg
+BT /F1 8.5 Tf 45 28 Td (Fusion Squad \227 Planejamento Oficial da Sprint 2 \(Trello & Equipe\)   |   P\341gina 3 de 4) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 990 >>
+stream
+0.97 0.98 0.99 rg
+45 761 505 33 re f
+0.82 0.86 0.90 RG 0.5 w
+45 761 505 33 re S
+145 794 m 145 761 l S
+285 794 m 285 761 l S
+0.12 0.16 0.23 rg
+BT /F2 8.8 Tf 50 781 Td (QA) Tj ET
+BT /F1 8.8 Tf 150 781 Td (Relat\363rio de testes de) Tj ET
+BT /F1 8.8 Tf 150 768.5 Td (integra\347\343o banco/API.) Tj ET
+BT /F1 8.8 Tf 290 781 Td (Cen\341rios de duplicidade, altera\347\343o e) Tj ET
+BT /F1 8.8 Tf 290 768.5 Td (cancelamento validados.) Tj ET
+0.97 0.98 0.99 rg
+45 728 505 33 re f
+0.82 0.86 0.90 RG 0.5 w
+45 728 505 33 re S
+145 761 m 145 728 l S
+285 761 m 285 728 l S
+0.12 0.16 0.23 rg
+BT /F2 8.8 Tf 50 748 Td (PO / SM) Tj ET
+BT /F1 8.8 Tf 150 748 Td (Status das respostas da) Tj ET
+BT /F1 8.8 Tf 150 735.5 Td (COPI e Trello em dia.) Tj ET
+BT /F1 8.8 Tf 290 748 Td (Bloqueios externos acompanhados e) Tj ET
+BT /F1 8.8 Tf 290 735.5 Td (documentados.) Tj ET
+0.5 0.55 0.62 rg
+BT /F1 8.5 Tf 45 28 Td (Fusion Squad \227 Planejamento Oficial da Sprint 2 \(Trello & Equipe\)   |   P\341gina 4 de 4) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000135 00000 n 
+0000000232 00000 n 
+0000000334 00000 n 
+0000006852 00000 n 
+0000006988 00000 n 
+0000012847 00000 n 
+0000012983 00000 n 
+0000020295 00000 n 
+0000020432 00000 n 
+0000021474 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+21612
+%%EOF
