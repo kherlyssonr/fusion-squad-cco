@@ -11,6 +11,7 @@ const {
     sincronizarMovimentacoes,
     obterHistoricoSync,
 } = require('../src/services/syncService');
+const { calcularKpisOperacionais } = require('../src/services/kpiService');
 
 // Simula uma tabela MySQL em memória para validar idempotência, Status 2 (Alterado) e Status 3 (Cancelado)
 const criarBancoMySQLSimulado = () => {
@@ -162,7 +163,7 @@ describe('Sprint 2 — Etapa 2: Rota e Serviço de Sincronização (Card 2)', ()
         assert.equal(lote.length, 10);
 
         const viagensABC1D23 = lote.filter((i) => i.PlacaVeiculo === 'ABC1D23');
-        assert.equal(viagensABC1D23.length, 4); // 2 Entradas + 2 Saídas (2 giros completos da mesma placa)
+        assert.equal(viagensABC1D23.length, 4);
 
         const alterados = lote.filter((i) => i.Status === 2);
         const cancelados = lote.filter((i) => i.Status === 3);
@@ -184,7 +185,6 @@ describe('Sprint 2 — Etapa 2: Rota e Serviço de Sincronização (Card 2)', ()
         assert.equal(resultado.sincronizacao.inseridos, 10);
         assert.equal(dbMock.tabela.size, 10);
 
-        // Rodar novamente deve registrar 10 inalterados e 0 duplicados
         const resultadoRepetido = await sincronizarMovimentacoes(
             { unidade: 'VM', modoSimulado: true },
             dbMock
@@ -195,5 +195,71 @@ describe('Sprint 2 — Etapa 2: Rota e Serviço de Sincronização (Card 2)', ()
         const logs = obterHistoricoSync();
         assert.ok(logs.length >= 2);
         assert.equal(logs[0].status, 'sucesso');
+    });
+});
+
+describe('Sprint 2 — Etapa 3 e QA: Cálculos dos 6 KPIs do MVP, Viagens por Placa e Alerta de Volume (Cards 3 e 5)', () => {
+    it('Deve calcular veículos no giro, viagens por placa, volumes e ignorar cancelados (Status = 3)', () => {
+        const lote = gerarLoteHomologacaoSimulado();
+        const painel = calcularKpisOperacionais(
+            lote,
+            { volumeManifestadoTon: 150, metaPranchaTonHora: 30 },
+            '2026-04-02 10:45:00'
+        );
+
+        // 3 veículos no giro (CCO3A11, CCO4B22, CCO5C33); o cancelado CAN9X99 (Status=3) é ignorado!
+        assert.equal(painel.kpis.quantidadeVeiculosNoGiro, 3);
+        assert.equal(painel.kpis.viagensConcluidas, 3);
+
+        // Volume realizado = 38.2t + 39.1t + 41.5t = 118.8t
+        assert.equal(painel.kpis.volumeRealizadoTon, 118.8);
+        assert.equal(painel.kpis.alertaControleVolume, 'NORMAL');
+
+        // Placa ABC1D23 deve contabilizar 2 viagens concluídas e 77.3 toneladas
+        const abc = painel.viagensPorVeiculo.find((v) => v.placa === 'ABC1D23');
+        assert.ok(abc);
+        assert.equal(abc.viagensConcluidas, 2);
+        assert.equal(abc.volumeRealizadoTon, 77.3);
+
+        // Veículo CCO5C33 tem 46800 kg (> 45000 kg) -> Crítico (Sobrepeso)
+        const cco5 = painel.veiculosNoGiro.find((v) => v.placa === 'CCO5C33');
+        assert.equal(cco5.nivelAlerta, 'Crítico (Sobrepeso)');
+    });
+
+    it('Deve disparar ALERTA CRÍTICO quando o Volume Realizado atingir ou ultrapassar o Volume Manifestado (Pergunta 15 Q&A)', () => {
+        const lote = gerarLoteHomologacaoSimulado();
+        // Volume realizado no lote é 118.8t; definindo Volume Manifestado em 110t:
+        const painel = calcularKpisOperacionais(
+            lote,
+            { volumeManifestadoTon: 110, metaPranchaTonHora: 30 },
+            '2026-04-02 10:45:00'
+        );
+
+        assert.equal(
+            painel.kpis.alertaControleVolume,
+            'CRÍTICO: VOLUME MANIFESTADO ATINGIDO/ULTRAPASSADO'
+        );
+        const alertaVol = painel.alertasAtivos.find((a) => a.tipo === 'CONTROLE_VOLUME');
+        assert.ok(alertaVol);
+        assert.equal(alertaVol.severidade, 'Crítico');
+    });
+
+    it('Deve retirar veículo da lista de giro imediatamente quando sua Saída for registrada', () => {
+        const lote = gerarLoteHomologacaoSimulado();
+        // Registra a saída do veículo CCO3A11 (Ticket MOV-2026-00109)
+        lote.push({
+            Ticket: 'MOV-2026-00109',
+            TipoMovimentacao: 'Saída',
+            PlacaVeiculo: 'CCO3A11',
+            Local: 'Box 01',
+            DataMovimentacao: '2026/04/02 11:00:00',
+            PesoMovimentado: 36000.0,
+            DataStatus: '2026/04/02 11:00:00',
+            Status: 1,
+        });
+
+        const painel = calcularKpisOperacionais(lote, {}, '2026-04-02 11:05:00');
+        assert.equal(painel.kpis.quantidadeVeiculosNoGiro, 2); // Caiu de 3 para 2!
+        assert.equal(painel.kpis.viagensConcluidas, 4); // Subiu de 3 para 4!
     });
 });
