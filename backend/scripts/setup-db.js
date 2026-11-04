@@ -25,15 +25,20 @@ const executarSetupBanco = async () => {
         console.log('✅ 1. Conectado ao servidor MySQL com sucesso!');
 
         const schemaPath = path.resolve(__dirname, '../../database/schema.sql');
+        const viewsPath = path.resolve(__dirname, '../../database/views_kpis.sql');
         const seedPath = path.resolve(__dirname, '../../database/seed_teste.sql');
 
         const schemaSql = fs.readFileSync(schemaPath, 'utf8');
         await connection.query(schemaSql);
         console.log('✅ 2. Script database/schema.sql executado (banco e tabela criados)!');
 
+        const viewsSql = fs.readFileSync(viewsPath, 'utf8');
+        await connection.query(viewsSql);
+        console.log('✅ 3. Script database/views_kpis.sql executado (tabela de parâmetros e 4 Views de KPIs criadas)!');
+
         const seedSql = fs.readFileSync(seedPath, 'utf8');
         const [results] = await connection.query(seedSql);
-        console.log('✅ 3. Script database/seed_teste.sql executado (inserção manual testada)!\n');
+        console.log('✅ 4. Script database/seed_teste.sql executado (inserção manual testada)!\n');
 
         // O último statement do seed_teste.sql é o SELECT de validação
         const rows = Array.isArray(results) ? results[results.length - 1] : results;

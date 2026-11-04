@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node index.js",
     "dev": "node --watch index.js",
-    "test": "node --test tests/health.test.js",
+    "test": "node --test tests/health.test.js tests/sprint2.test.js",
     "test:auth": "node scripts/testar-auth-iport.js",
     "db:setup": "node scripts/setup-db.js"
   },
