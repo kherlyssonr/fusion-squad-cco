@@ -12,145 +12,120 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 4785 >>
+<< /Length 5615 >>
 stream
 0.01 0.52 0.78 rg
 45 734 505 60 re f
 1 1 1 rg
-BT /F2 15 Tf 58 770 Td (FUSION SQUAD \227 Alinhamento T\351cnico com a COPI) Tj ET
+BT /F2 15 Tf 58 770 Td (FUSION SQUAD \227 Pauta de Alinhamento Final com a COPI) Tj ET
 0.9 0.96 1 rg
-BT /F2 10.2 Tf 58 754 Td (Pontos Pendentes para Desbloqueio da Integra\347\343o em Homologa\347\343o e Parametriza\347\343o de KPIs) Tj ET
+BT /F2 10.2 Tf 58 754 Td (Valida\347\343o de Endpoint de Dados \(DNS\), Par\342metros Operacionais e Regras de Neg\363cio) Tj ET
 0.82 0.92 1 rg
-BT /F1 9 Tf 58 740 Td (Desafio 02 \227 Acompanhamento em tempo real do giro de ve\355culos \(iPort -> Node.js -> MySQL -> Grafana\)) Tj ET
+BT /F1 9 Tf 58 740 Td (Desafio 02 \227 Acompanhamento em tempo real do giro de ve\355culos \(Atualizado em 12/11/2026\)) Tj ET
 0.94 0.97 1 rg
-45 638.5 505 81.5 re f
-0.01 0.52 0.78 rg
-45 638.5 4 81.5 re f
+45 652 505 68 re f
+0.08 0.52 0.22 rg
+45 652 4 68 re f
 0.06 0.09 0.16 rg
-BT /F1 9.5 Tf 58 705 Td (STATUS ATUAL DO PROJETO: A equipe Fusion Squad j\341 concluiu o desenvolvimento da) Tj ET
-BT /F1 9.5 Tf 58 691.5 Td (estrutura de Back-end \(Node.js\), a modelagem e as Views anal\355ticas no Banco de Dados) Tj ET
-BT /F1 9.5 Tf 58 678 Td (\(MySQL\) e o painel do MVP no Grafana. Para conectarmos os dados reais de homologa\347\343o) Tj ET
-BT /F1 9.5 Tf 58 664.5 Td (e calibrarmos os limites exatos dos alertas operacionais, precisamos confirmar os 5) Tj ET
-BT /F1 9.5 Tf 58 651 Td (pontos t\351cnicos abaixo junto \340 equipe da COPI / iPort.) Tj ET
+BT /F1 9.5 Tf 58 705 Td (STATUS ATUAL: A autentica\347\343o OAuth2 \(via Manual de Solicita\347\343o de Token\) j\341 foi) Tj ET
+BT /F1 9.5 Tf 58 691.5 Td (implementada e validada com sucesso \(HTTP 200 OK\) nas 3 unidades: VM, COPISI e TIPA!) Tj ET
+BT /F1 9.5 Tf 58 678 Td (O Back-end Node.js, o Banco de Dados MySQL 8.0 e o Dashboard no Grafana tamb\351m j\341) Tj ET
+BT /F1 9.5 Tf 58 664.5 Td (est\343o prontos. Restam apenas as 4 confirma\347\365es abaixo para a entrega final.) Tj ET
 0.01 0.52 0.78 rg
-BT /F2 12 Tf 45 624.5 Td (Pend\352ncias T\351cnicas para Alinhamento com a COPI) Tj ET
+BT /F2 12 Tf 45 638 Td (Pontos de Alinhamento para a Reta Final) Tj ET
 0.8 0.85 0.9 RG 1 w
-45 618.5 m 550 618.5 l S
+45 632 m 550 632 l S
 0.98 0.99 1 rg
-45 415.5 505 189 re f
+45 442 505 176 re f
 0.78 0.84 0.90 RG 0.8 w
-45 415.5 505 189 re S
+45 442 505 176 re S
 0.80 0.15 0.15 rg
-45 415.5 5 189 re f
+45 442 5 176 re f
 0.80 0.15 0.15 rg
-BT /F2 10.2 Tf 56 588.5 Td (1. [PRIORIDADE CR\315TICA \227 AUTENTICA\307\303O API] Envio do "Manual de Solicita\347\343o de Token" \(Par\342metros OAuth2\)) Tj ET
+BT /F2 10.2 Tf 56 602 Td (1. [PRIORIDADE ALTA \227 ENDPOINT DE DADOS \(DNS\)] Resolu\347\343o DNS de hml-api.copiporto.com.br e Janela de Datas para Teste) Tj ET
 0.20 0.25 0.32 rg
-BT /F1 9.2 Tf 56 573.5 Td (Contexto T\351cnico: Realizamos os testes de conex\343o no endpoint) Tj ET
-BT /F1 9.2 Tf 56 560.7 Td (https://hml-autenticacao.copiporto.com.br/identity/connect/token utilizando os) Tj ET
-BT /F1 9.2 Tf 56 547.9000000000001 Td (usu\341rios e senhas fornecidos para as unidades COPISI, VM e TIPA. O servidor) Tj ET
-BT /F1 9.2 Tf 56 535.1000000000001 Td (respondeu "HTTP 400: invalid_client", pois no protocolo OAuth2 \(IdentityServer\) \351) Tj ET
-BT /F1 9.2 Tf 56 522.3000000000002 Td (necess\341rio enviar tamb\351m a identifica\347\343o da aplica\347\343o cliente.) Tj ET
+BT /F1 9.2 Tf 56 587 Td (Contexto T\351cnico: Com o Bearer Token gerado em hml-autenticacao.copiporto.com.br,) Tj ET
+BT /F1 9.2 Tf 56 574.2 Td (realizamos a chamada POST para) Tj ET
+BT /F1 9.2 Tf 56 561.4000000000001 Td (https://hml-api.copiporto.com.br/IntegracaoMovimentacaoRodoviaria. Contudo, o) Tj ET
+BT /F1 9.2 Tf 56 548.6000000000001 Td (dom\355nio hml-api.copiporto.com.br retorna erro de DNS n\343o encontrado \(ENOTFOUND\).) Tj ET
 0.06 0.09 0.16 rg
-BT /F2 9.3 Tf 56 507.50000000000017 Td (O que precisamos confirmar / receber da COPI:) Tj ET
+BT /F2 9.3 Tf 56 533.8000000000002 Td (O que precisamos alinhar / confirmar com a COPI:) Tj ET
 0.08 0.12 0.18 rg
-BT /F1 9.2 Tf 64 494.50000000000017 Td (\225 Disponibilizar o documento "Manual de Solicita\347\343o de Token" \(citado na p\341gina) Tj ET
-BT /F1 9.2 Tf 64 481.70000000000016 Td (4 da documenta\347\343o da API de Movimenta\347\343o Rodovi\341ria v1.0\).) Tj ET
-BT /F1 9.2 Tf 64 468.90000000000015 Td (\225 Ou informar quais s\343o os valores de client_id, client_secret, grant_type e) Tj ET
-BT /F1 9.2 Tf 64 456.10000000000014 Td (scope \(ou exemplo de requisi\347\343o cURL / Postman\) exigidos pelo endpoint) Tj ET
-BT /F1 9.2 Tf 64 443.3000000000001 Td (/identity/connect/token.) Tj ET
+BT /F1 9.2 Tf 64 520.8000000000002 Td (\225 Confirmar se o dom\355nio hml-api.copiporto.com.br ser\341 publicado no DNS p\372blico,) Tj ET
+BT /F1 9.2 Tf 64 508.00000000000017 Td (se h\341 outro endere\347o/IP de homologa\347\343o ativo ou se exige VPN.) Tj ET
+BT /F1 9.2 Tf 64 495.20000000000016 Td (\225 Informar qual janela de datas \(DataHoraInicial e DataHoraFinal, respeitando o) Tj ET
+BT /F1 9.2 Tf 64 482.40000000000015 Td (limite de 48h\) possui registros cadastrados na homologa\347\343o para realizarmos os) Tj ET
+BT /F1 9.2 Tf 64 469.60000000000014 Td (testes finais.) Tj ET
 0.98 0.99 1 rg
-45 203.5 505 202 re f
+45 256 505 176 re f
 0.78 0.84 0.90 RG 0.8 w
-45 203.5 505 202 re S
+45 256 505 176 re S
 0.85 0.42 0.02 rg
-45 203.5 5 202 re f
+45 256 5 176 re f
 0.85 0.42 0.02 rg
-BT /F2 10.2 Tf 56 389.5 Td (2. [PRIORIDADE ALTA \227 SOBREPESO E METAS] Crit\351rio de Sobrepeso \(Toneladas\) e Origem do Volume Manifestado / Prancha) Tj ET
+BT /F2 10.2 Tf 56 416 Td (2. [PRIORIDADE ALTA \227 SOBREPESO E METAS] Limite de Sobrepeso \(Toneladas\), Volume Manifestado e Prancha \(Norma EMAP Cap. 9\)) Tj ET
 0.20 0.25 0.32 rg
-BT /F1 9.2 Tf 56 374.5 Td (Contexto T\351cnico: Nas respostas do Q&A \(Itens 1 e 15\), foi confirmado que o painel) Tj ET
-BT /F1 9.2 Tf 56 361.7 Td (deve sinalizar ve\355culos com sobrepeso e disparar um alerta cr\355tico autom\341tico caso) Tj ET
-BT /F1 9.2 Tf 56 348.9 Td (o Volume Realizado atinja ou ultrapasse o Volume Manifestado, al\351m de comparar a) Tj ET
-BT /F1 9.2 Tf 56 336.09999999999997 Td (Produtividade \(t/h\) com a Prancha. Contudo, a API de Movimenta\347\343o Rodovi\341ria) Tj ET
-BT /F1 9.2 Tf 56 323.29999999999995 Td (retorna apenas o PesoMovimentado de cada viagem.) Tj ET
+BT /F1 9.2 Tf 56 401 Td (Contexto T\351cnico: No nosso banco de dados criamos a tabela parametros_operacao) Tj ET
+BT /F1 9.2 Tf 56 388.2 Td (para armazenar as metas de Prancha \(t/h, conforme Norma EMAP Cap. 9\), o Volume) Tj ET
+BT /F1 9.2 Tf 56 375.4 Td (Manifestado \(t\) e o limite de Sobrepeso \(hoje parametrizado em 45 toneladas\).) Tj ET
 0.06 0.09 0.16 rg
-BT /F2 9.3 Tf 56 308.49999999999994 Td (O que precisamos confirmar / receber da COPI:) Tj ET
+BT /F2 9.3 Tf 56 360.59999999999997 Td (O que precisamos alinhar / confirmar com a COPI:) Tj ET
 0.08 0.12 0.18 rg
-BT /F1 9.2 Tf 64 295.49999999999994 Td (\225 Qual \351 o limite de peso em toneladas/kg \(ou faixa pela norma/tipo de ve\355culo\)) Tj ET
-BT /F1 9.2 Tf 64 282.69999999999993 Td (adotado pela COPI na balan\347a para classificar um caminh\343o como "Com Sobrepeso") Tj ET
-BT /F1 9.2 Tf 64 269.8999999999999 Td (no painel?) Tj ET
-BT /F1 9.2 Tf 64 257.0999999999999 Td (\225 Como devemos obter o "Volume Manifestado" \(total planejado/autorizado da) Tj ET
-BT /F1 9.2 Tf 64 244.2999999999999 Td (opera\347\343o\) e a "Meta de Prancha \(t/h\)"? Existe outra API/tabela para consulta ou) Tj ET
-BT /F1 9.2 Tf 64 231.4999999999999 Td (esses valores devem ser configurados por opera\347\343o no nosso banco?) Tj ET
+BT /F1 9.2 Tf 64 347.59999999999997 Td (\225 Qual \351 o limite em toneladas/kg utilizado pelo CCO na balan\347a para disparar o) Tj ET
+BT /F1 9.2 Tf 64 334.79999999999995 Td (alerta de Sobrepeso? O campo PesoMovimentado na sa\355da j\341 \351 o Peso L\355quido ou o) Tj ET
+BT /F1 9.2 Tf 64 321.99999999999994 Td (Peso Bruto \(PBT\)?) Tj ET
+BT /F1 9.2 Tf 64 309.19999999999993 Td (\225 Validar se a parametriza\347\343o de Volume Manifestado e Prancha no banco atende ao) Tj ET
+BT /F1 9.2 Tf 64 296.3999999999999 Td (fluxo do CCO para o alerta cr\355tico autom\341tico \(Volume Realizado >= Volume) Tj ET
+BT /F1 9.2 Tf 64 283.5999999999999 Td (Manifestado\).) Tj ET
+0.98 0.99 1 rg
+45 83 505 163 re f
+0.78 0.84 0.90 RG 0.8 w
+45 83 505 163 re S
+0.01 0.52 0.78 rg
+45 83 5 163 re f
+0.01 0.52 0.78 rg
+BT /F2 10.2 Tf 56 230 Td (3. [PRIORIDADE M\311DIA \227 FLUXO ENTRE UNIDADES] V\355nculo de Ticket \(Entrada vs. Sa\355da\) e Opera\347\343o nas Unidades VM, COPISI e TIPA) Tj ET
+0.20 0.25 0.32 rg
+BT /F1 9.2 Tf 56 215 Td (Contexto T\351cnico: Na documenta\347\343o da API \(p\341gina 3\), consta que a consulta de) Tj ET
+BT /F1 9.2 Tf 56 202.2 Td (Entrada \(TipoMovimentacao = 1\) est\341 dispon\355vel somente para a unidade VM, enquanto) Tj ET
+BT /F1 9.2 Tf 56 189.39999999999998 Td (a Sa\355da \(TipoMovimentacao = 2\) est\341 dispon\355vel para COPISI, VM e TIPA.) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 9.3 Tf 56 174.59999999999997 Td (O que precisamos alinhar / confirmar com a COPI:) Tj ET
+0.08 0.12 0.18 rg
+BT /F1 9.2 Tf 64 161.59999999999997 Td (\225 Confirmar se na unidade VM o n\372mero do Ticket de Entrada \351 sempre id\352ntico ao) Tj ET
+BT /F1 9.2 Tf 64 148.79999999999995 Td (n\372mero do Ticket de Sa\355da da mesma viagem.) Tj ET
+BT /F1 9.2 Tf 64 135.99999999999994 Td (\225 Confirmar se na demonstra\347\343o final o c\341lculo de ve\355culos em giro deve focar na) Tj ET
+BT /F1 9.2 Tf 64 123.19999999999995 Td (unidade VM ou se o ve\355culo d\341 entrada pela VM e pode registrar sa\355da por) Tj ET
+BT /F1 9.2 Tf 64 110.39999999999995 Td (COPISI/TIPA.) Tj ET
 0.5 0.55 0.62 rg
-BT /F1 8.5 Tf 45 28 Td (Fusion Squad \227 Solicita\347\343o de Alinhamento T\351cnico para a COPI   |   P\341gina 1 de 2) Tj ET
+BT /F1 8.5 Tf 45 28 Td (Fusion Squad \227 Pauta de Alinhamento T\351cnico com a COPI \(Atualizado em 12/11/2026\)   |   P\341gina 1 de 2) Tj ET
 endstream
 endobj
 6 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
 endobj
 7 0 obj
-<< /Length 4058 >>
+<< /Length 1241 >>
 stream
 0.98 0.99 1 rg
-45 614 505 176 re f
+45 666 505 124 re f
 0.78 0.84 0.90 RG 0.8 w
-45 614 505 176 re S
-0.85 0.42 0.02 rg
-45 614 5 176 re f
-0.85 0.42 0.02 rg
-BT /F2 10.2 Tf 56 774 Td (3. [PRIORIDADE ALTA \227 REGRAS DO GIRO] Concilia\347\343o de Entrada e Sa\355da \(Ticket vs Placa\) e Unidades COPISI / TIPA) Tj ET
-0.20 0.25 0.32 rg
-BT /F1 9.2 Tf 56 759 Td (Contexto T\351cnico: Na p\341gina 3 da documenta\347\343o da API de Movimenta\347\343o Rodovi\341ria) Tj ET
-BT /F1 9.2 Tf 56 746.2 Td (consta que a consulta de Entrada \(TipoMovimentacao = 1\) est\341 dispon\355vel "Somente) Tj ET
-BT /F1 9.2 Tf 56 733.4000000000001 Td (Unidade VM", enquanto a Sa\355da \(TipoMovimentacao = 2\) est\341 dispon\355vel para) Tj ET
-BT /F1 9.2 Tf 56 720.6000000000001 Td ("Unidades COPISI, VM e TIPA".) Tj ET
-0.06 0.09 0.16 rg
-BT /F2 9.3 Tf 56 705.8000000000002 Td (O que precisamos confirmar / receber da COPI:) Tj ET
-0.08 0.12 0.18 rg
-BT /F1 9.2 Tf 64 692.8000000000002 Td (\225 Na unidade VM, quando um caminh\343o registra Entrada e depois registra Sa\355da, o) Tj ET
-BT /F1 9.2 Tf 64 680.0000000000002 Td (n\372mero do "Ticket" permanece exatamente o mesmo nos dois eventos?) Tj ET
-BT /F1 9.2 Tf 64 667.2000000000003 Td (\225 Para as unidades COPISI e TIPA, como o CCO acompanha os ve\355culos que est\343o) Tj ET
-BT /F1 9.2 Tf 64 654.4000000000003 Td (atualmente dentro do terminal \(em giro\) se a API Rodovi\341ria disponibiliza apenas) Tj ET
-BT /F1 9.2 Tf 64 641.6000000000004 Td (os registros de Sa\355da para essas duas unidades?) Tj ET
-0.98 0.99 1 rg
-45 467 505 137 re f
-0.78 0.84 0.90 RG 0.8 w
-45 467 505 137 re S
-0.01 0.52 0.78 rg
-45 467 5 137 re f
-0.01 0.52 0.78 rg
-BT /F2 10.2 Tf 56 588 Td (4. [PRIORIDADE M\311DIA \227 SLA DE ALERTAS] Tempos de Refer\352ncia para Status Normal, Aten\347\343o e Cr\355tico no Giro) Tj ET
-0.20 0.25 0.32 rg
-BT /F1 9.2 Tf 56 573 Td (Contexto T\351cnico: Nosso painel no Grafana j\341 calcula automaticamente o tempo de) Tj ET
-BT /F1 9.2 Tf 56 560.2 Td (perman\352ncia \(em minutos\) de cada caminh\343o dentro do terminal e aplica cores de) Tj ET
-BT /F1 9.2 Tf 56 547.4000000000001 Td (criticidade \(Verde = Normal, Amarelo = Aten\347\343o, Vermelho = Cr\355tico\).) Tj ET
-0.06 0.09 0.16 rg
-BT /F2 9.3 Tf 56 532.6000000000001 Td (O que precisamos confirmar / receber da COPI:) Tj ET
-0.08 0.12 0.18 rg
-BT /F1 9.2 Tf 64 519.6000000000001 Td (\225 Quais s\343o os tempos limites em minutos utilizados pelo CCO da COPI para) Tj ET
-BT /F1 9.2 Tf 64 506.8000000000001 Td (classificar a perman\352ncia de um ve\355culo no giro como "Aten\347\343o" \(ex.: > 60 min\) e) Tj ET
-BT /F1 9.2 Tf 64 494.0000000000001 Td ("Cr\355tico" \(ex.: > 120 min\)?) Tj ET
-0.98 0.99 1 rg
-45 307 505 150 re f
-0.78 0.84 0.90 RG 0.8 w
-45 307 505 150 re S
+45 666 505 124 re S
 0.25 0.45 0.35 rg
-45 307 5 150 re f
+45 666 5 124 re f
 0.25 0.45 0.35 rg
-BT /F2 10.2 Tf 56 441 Td (5. [PRIORIDADE COMPLEMENTAR \227 OUTRAS APIS] Escopo e Documenta\347\343o das APIs de Transfer\352ncia entre Boxes e Bateladas) Tj ET
+BT /F2 10.2 Tf 56 774 Td (4. [PRIORIDADE M\311DIA \227 SLA DE TEMPO NO GIRO] Tempos de Refer\352ncia \(em minutos\) para Status Normal, Aten\347\343o e Cr\355tico) Tj ET
 0.20 0.25 0.32 rg
-BT /F1 9.2 Tf 56 426 Td (Contexto T\351cnico: Junto com as credenciais de homologa\347\343o, recebemos os endpoints) Tj ET
-BT /F1 9.2 Tf 56 413.2 Td ("/IntegracaoTransferenciaBoxes" e "/IntegracaoBateladas", mas at\351 o momento) Tj ET
-BT /F1 9.2 Tf 56 400.4 Td (recebemos apenas o PDF de especifica\347\343o da API de Movimenta\347\343o Rodovi\341ria.) Tj ET
+BT /F1 9.2 Tf 56 759 Td (Contexto T\351cnico: No painel do Grafana aplicamos cores autom\341ticas para o tempo de) Tj ET
+BT /F1 9.2 Tf 56 746.2 Td (perman\352ncia do caminh\343o no terminal \(Verde = Normal, Amarelo = Aten\347\343o a partir de) Tj ET
+BT /F1 9.2 Tf 56 733.4000000000001 Td (60 min, Vermelho = Cr\355tico a partir de 120 min\).) Tj ET
 0.06 0.09 0.16 rg
-BT /F2 9.3 Tf 56 385.59999999999997 Td (O que precisamos confirmar / receber da COPI:) Tj ET
+BT /F2 9.3 Tf 56 718.6000000000001 Td (O que precisamos alinhar / confirmar com a COPI:) Tj ET
 0.08 0.12 0.18 rg
-BT /F1 9.2 Tf 64 372.59999999999997 Td (\225 Confirmar se as interfaces de Transfer\352ncia entre Boxes e Bateladas ser\343o) Tj ET
-BT /F1 9.2 Tf 64 359.79999999999995 Td (utilizadas no escopo do MVP atual.) Tj ET
-BT /F1 9.2 Tf 64 346.99999999999994 Td (\225 Em caso positivo, disponibilizar a documenta\347\343o t\351cnica \(payload de requisi\347\343o) Tj ET
-BT /F1 9.2 Tf 64 334.19999999999993 Td (e campos de resposta\) dessas duas interfaces.) Tj ET
+BT /F1 9.2 Tf 64 705.6000000000001 Td (\225 Confirmar se os tempos de 60 min \(Aten\347\343o\) e 120 min \(Cr\355tico\) est\343o alinhados) Tj ET
+BT /F1 9.2 Tf 64 692.8000000000002 Td (com a opera\347\343o real do CCO ou se devemos ajustar para outros valores em minutos.) Tj ET
 0.5 0.55 0.62 rg
-BT /F1 8.5 Tf 45 28 Td (Fusion Squad \227 Solicita\347\343o de Alinhamento T\351cnico para a COPI   |   P\341gina 2 de 2) Tj ET
+BT /F1 8.5 Tf 45 28 Td (Fusion Squad \227 Pauta de Alinhamento T\351cnico com a COPI \(Atualizado em 12/11/2026\)   |   P\341gina 2 de 2) Tj ET
 endstream
 endobj
 8 0 obj
@@ -164,11 +139,11 @@ xref
 0000000121 00000 n 
 0000000218 00000 n 
 0000000320 00000 n 
-0000005157 00000 n 
-0000005293 00000 n 
-0000009403 00000 n 
+0000005987 00000 n 
+0000006123 00000 n 
+0000007416 00000 n 
 trailer
 << /Size 9 /Root 1 0 R >>
 startxref
-9539
+7552
 %%EOF

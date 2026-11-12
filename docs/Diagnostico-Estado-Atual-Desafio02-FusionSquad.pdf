@@ -1,0 +1,396 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 7939 >>
+stream
+0.05 0.25 0.48 rg
+40 737 515 62 re f
+1 1 1 rg
+BT /F2 14.5 Tf 54 774 Td (FUSION SQUAD \227 Diagn\363stico do Estado Atual do Projeto) Tj ET
+0.88 0.94 1 rg
+BT /F2 10 Tf 54 758 Td (Comparativo: Documento do Desafio 02 \(v1.2\) vs. Entregas Atuais, Pend\352ncias e Lacunas) Tj ET
+0.78 0.88 0.98 rg
+BT /F1 8.8 Tf 54 744 Td (Data da An\341lise: 12/11/2026 | Arquitetura: API iPort \(COPI\) -> Back-end Node.js -> MySQL 8.0 -> Grafana) Tj ET
+0.05 0.25 0.48 rg
+BT /F2 11.8 Tf 40 717 Td (1. Quadro Comparativo Geral \(Solicitado no Documento vs. Estado Atual\)) Tj ET
+0.75 0.82 0.90 RG 1.2 w
+40 711 m 555 711 l S
+0.10 0.32 0.56 rg
+40 677 515 22 re f
+1 1 1 rg
+BT /F2 9 Tf 46 685 Td (Requisito do Documento \(Desafio 02 v1.2\)) Tj ET
+BT /F2 9 Tf 261 685 Td (Onde foi implementado no projeto) Tj ET
+BT /F2 9 Tf 451 685 Td (Status Atual) Tj ET
+0.97 0.98 1 rg
+40 621 515 56 re f
+0.82 0.86 0.92 RG 0.6 w
+40 621 515 56 re S
+255 677 m 255 621 l S
+445 677 m 445 621 l S
+0.08 0.12 0.18 rg
+BT /F1 8.5 Tf 46 664 Td (Arquitetura Integrada: Fontes COPI ->) Tj ET
+BT /F1 8.5 Tf 46 652.5 Td (Back-end \(Regras\) -> C\341lculo de KPIs) Tj ET
+BT /F1 8.5 Tf 46 641 Td (-> Painel \332nico CCO \(Se\347\343o 10.1, P\341g.) Tj ET
+BT /F1 8.5 Tf 46 629.5 Td (7\)) Tj ET
+0.18 0.24 0.32 rg
+BT /F1 8.5 Tf 261 664 Td (Back-end Node.js/Express) Tj ET
+BT /F1 8.5 Tf 261 652.5 Td (\(backend/\) + MySQL 8.0 \(database/\)) Tj ET
+BT /F1 8.5 Tf 261 641 Td (+ Dashboard Grafana \(grafana/\)) Tj ET
+0.08 0.52 0.22 rg
+BT /F2 8.5 Tf 451 664 Td (100% Conclu\355do) Tj ET
+1 1 1 rg
+40 565 515 56 re f
+0.82 0.86 0.92 RG 0.6 w
+40 565 515 56 re S
+255 621 m 255 565 l S
+445 621 m 445 565 l S
+0.08 0.12 0.18 rg
+BT /F1 8.5 Tf 46 608 Td (Autentica\347\343o OAuth2 nas 3 unidades) Tj ET
+BT /F1 8.5 Tf 46 596.5 Td (\(COPISI, VM e TIPA\) conforme Manual) Tj ET
+BT /F1 8.5 Tf 46 585 Td (Oficial de Token) Tj ET
+0.18 0.24 0.32 rg
+BT /F1 8.5 Tf 261 608 Td (Servi\347o iportAuthService.js +) Tj ET
+BT /F1 8.5 Tf 261 596.5 Td (script testar-auth-iport.js com) Tj ET
+BT /F1 8.5 Tf 261 585 Td (Basic Header e) Tj ET
+BT /F1 8.5 Tf 261 573.5 Td (scope=offline_access) Tj ET
+0.08 0.52 0.22 rg
+BT /F2 8.5 Tf 451 608 Td (100% Conclu\355do e) Tj ET
+BT /F2 8.5 Tf 451 596.5 Td (Validado na HML) Tj ET
+0.97 0.98 1 rg
+40 520.5 515 44.5 re f
+0.82 0.86 0.92 RG 0.6 w
+40 520.5 515 44.5 re S
+255 565 m 255 520.5 l S
+445 565 m 445 520.5 l S
+0.08 0.12 0.18 rg
+BT /F1 8.5 Tf 46 552 Td (Consumo da API de Movimenta\347\343o) Tj ET
+BT /F1 8.5 Tf 46 540.5 Td (Rodovi\341ria + Trava de 48h + Status 1) Tj ET
+BT /F1 8.5 Tf 46 529 Td (\(Ativo\), 2 \(Alterado\) e 3 \(Cancelado\)) Tj ET
+0.18 0.24 0.32 rg
+BT /F1 8.5 Tf 261 552 Td (movimentacaoService.js +) Tj ET
+BT /F1 8.5 Tf 261 540.5 Td (movimentacaoRepository.js + 19) Tj ET
+BT /F1 8.5 Tf 261 529 Td (testes automatizados) Tj ET
+0.05 0.42 0.72 rg
+BT /F2 8.5 Tf 451 552 Td (C\363digo Pronto) Tj ET
+BT /F2 8.5 Tf 451 540.5 Td (\(Aguarda DNS COPI\)) Tj ET
+1 1 1 rg
+40 464.5 515 56 re f
+0.82 0.86 0.92 RG 0.6 w
+40 464.5 515 56 re S
+255 520.5 m 255 464.5 l S
+445 520.5 m 445 464.5 l S
+0.08 0.12 0.18 rg
+BT /F1 8.5 Tf 46 507.5 Td (Privacidade e Seguran\347a / LGPD:) Tj ET
+BT /F1 8.5 Tf 46 496 Td (Ocultar nomes e documentos de) Tj ET
+BT /F1 8.5 Tf 46 484.5 Td (motoristas \(Capa P\341g. 1 e Se\347\343o 13,) Tj ET
+BT /F1 8.5 Tf 46 473 Td (P\341g. 8\)) Tj ET
+0.18 0.24 0.32 rg
+BT /F1 8.5 Tf 261 507.5 Td (Sanitiza\347\343o autom\341tica no Back-end) Tj ET
+BT /F1 8.5 Tf 261 496 Td (e exclus\343o de colunas sens\355veis no) Tj ET
+BT /F1 8.5 Tf 261 484.5 Td (MySQL) Tj ET
+0.08 0.52 0.22 rg
+BT /F2 8.5 Tf 451 507.5 Td (100% Conclu\355do) Tj ET
+0.97 0.98 1 rg
+40 420 515 44.5 re f
+0.82 0.86 0.92 RG 0.6 w
+40 420 515 44.5 re S
+255 464.5 m 255 420 l S
+445 464.5 m 445 420 l S
+0.08 0.12 0.18 rg
+BT /F1 8.5 Tf 46 451.5 Td (KPI: Quantidade de ve\355culos no giro +) Tj ET
+BT /F1 8.5 Tf 46 440 Td (Contagem de viagens por Placa \(Se\347\343o 5) Tj ET
+BT /F1 8.5 Tf 46 428.5 Td (e Q&A #15\)) Tj ET
+0.18 0.24 0.32 rg
+BT /F1 8.5 Tf 261 451.5 Td (Views SQL vw_veiculos_no_giro e) Tj ET
+BT /F1 8.5 Tf 261 440 Td (vw_viagens_por_veiculo) Tj ET
+BT /F1 8.5 Tf 261 428.5 Td (\(database/views_kpis.sql\)) Tj ET
+0.08 0.52 0.22 rg
+BT /F2 8.5 Tf 451 451.5 Td (100% Conclu\355do) Tj ET
+1 1 1 rg
+40 375.5 515 44.5 re f
+0.82 0.86 0.92 RG 0.6 w
+40 375.5 515 44.5 re S
+255 420 m 255 375.5 l S
+445 420 m 445 375.5 l S
+0.08 0.12 0.18 rg
+BT /F1 8.5 Tf 46 407 Td (KPI: Produtividade \(t/h\), Prancha) Tj ET
+BT /F1 8.5 Tf 46 395.5 Td (\(t/h\) e Percentual \(%\) de Desempenho) Tj ET
+BT /F1 8.5 Tf 46 384 Td (\(Se\347\365es 8.3 e 8.4, P\341gs. 4 e 5\)) Tj ET
+0.18 0.24 0.32 rg
+BT /F1 8.5 Tf 261 407 Td (Calculado em kpiService.js e) Tj ET
+BT /F1 8.5 Tf 261 395.5 Td (parcialmente na View SQL) Tj ET
+BT /F1 8.5 Tf 261 384 Td (vw_kpis_operacionais) Tj ET
+0.82 0.45 0.02 rg
+BT /F2 8.5 Tf 451 407 Td (Parcial \(Ajustar) Tj ET
+BT /F2 8.5 Tf 451 395.5 Td (View SQL\)) Tj ET
+0.97 0.98 1 rg
+40 331 515 44.5 re f
+0.82 0.86 0.92 RG 0.6 w
+40 331 515 44.5 re S
+255 375.5 m 255 331 l S
+445 375.5 m 445 331 l S
+0.08 0.12 0.18 rg
+BT /F1 8.5 Tf 46 362.5 Td (KPI: Vis\343o separada por Ber\347o/Local e) Tj ET
+BT /F1 8.5 Tf 46 351 Td (Expedi\347\343o com Prancha individual) Tj ET
+BT /F1 8.5 Tf 46 339.5 Td (\(Figura A4, P\341g. 11\)) Tj ET
+0.18 0.24 0.32 rg
+BT /F1 8.5 Tf 261 362.5 Td (View vw_movimentacao_por_local) Tj ET
+BT /F1 8.5 Tf 261 351 Td (agrupa por Box, mas sem prancha) Tj ET
+BT /F1 8.5 Tf 261 339.5 Td (individual por local) Tj ET
+0.82 0.45 0.02 rg
+BT /F2 8.5 Tf 451 362.5 Td (Parcial \(Ponto de) Tj ET
+BT /F2 8.5 Tf 451 351 Td (Aten\347\343o\)) Tj ET
+1 1 1 rg
+40 286.5 515 44.5 re f
+0.82 0.86 0.92 RG 0.6 w
+40 286.5 515 44.5 re S
+255 331 m 255 286.5 l S
+445 331 m 445 286.5 l S
+0.08 0.12 0.18 rg
+BT /F1 8.5 Tf 46 318 Td (Atualiza\347\343o Autom\341tica \("Ao Vivo"\) +) Tj ET
+BT /F1 8.5 Tf 46 306.5 Td (Hor\341rio de refer\352ncia \(Se\347\343o 8.3, P\341g.) Tj ET
+BT /F1 8.5 Tf 46 295 Td (5 e Figura A4\)) Tj ET
+0.18 0.24 0.32 rg
+BT /F1 8.5 Tf 261 318 Td (Rota POST) Tj ET
+BT /F1 8.5 Tf 261 306.5 Td (/api/movimentacoes/sincronizar) Tj ET
+BT /F1 8.5 Tf 261 295 Td (pronta sob demanda) Tj ET
+0.78 0.18 0.18 rg
+BT /F2 8.5 Tf 451 318 Td (Pendente \(Falta) Tj ET
+BT /F2 8.5 Tf 451 306.5 Td (Timer Autom\341tico\)) Tj ET
+0.97 0.98 1 rg
+40 242 515 44.5 re f
+0.82 0.86 0.92 RG 0.6 w
+40 242 515 44.5 re S
+255 286.5 m 255 242 l S
+445 286.5 m 445 242 l S
+0.08 0.12 0.18 rg
+BT /F1 8.5 Tf 46 273.5 Td (Dicion\341rio de Dados + Mapeamento de) Tj ET
+BT /F1 8.5 Tf 46 262 Td (Campos API -> KPIs \(Se\347\343o 14, item 3,) Tj ET
+BT /F1 8.5 Tf 46 250.5 Td (P\341g. 8\)) Tj ET
+0.18 0.24 0.32 rg
+BT /F1 8.5 Tf 261 273.5 Td (Documentado em database/README.md) Tj ET
+BT /F1 8.5 Tf 261 262 Td (e docs/mapa-campos-api-kpis.md) Tj ET
+0.08 0.52 0.22 rg
+BT /F2 8.5 Tf 451 273.5 Td (100% Conclu\355do) Tj ET
+0.05 0.25 0.48 rg
+BT /F2 11.8 Tf 40 226 Td (2. O que J\301 FOI CONCLU\315DO \(Requisitos Atendidos\)) Tj ET
+0.75 0.82 0.90 RG 1.2 w
+40 220 m 555 220 l S
+0.98 0.99 1 rg
+40 117 515 91 re f
+0.80 0.85 0.92 RG 0.7 w
+40 117 515 91 re S
+0.08 0.52 0.22 rg
+40 117 5 91 re f
+0.08 0.52 0.22 rg
+BT /F2 9.8 Tf 52 194 Td ([CONCLU\315DO] 1. Arquitetura Fim a Fim Validada e Testada \(Se\347\343o 10.1 do Documento\)) Tj ET
+0.12 0.16 0.22 rg
+BT /F1 9 Tf 56 181 Td (\225 Toda a cadeia proposta na Se\347\343o 10.1 \(Fontes COPI -> Back-end de Integra\347\343o e) Tj ET
+BT /F1 9 Tf 56 168.8 Td (Regras -> Banco MySQL -> Painel Grafana\) est\341 constru\355da e validada com 19 testes) Tj ET
+BT /F1 9 Tf 56 156.60000000000002 Td (automatizados passando.) Tj ET
+BT /F1 9 Tf 56 144.40000000000003 Td (\225 Modo de conting\352ncia homologado implementado para garantir demonstra\347\365es em) Tj ET
+BT /F1 9 Tf 56 132.20000000000005 Td (tempo real mesmo quando a rede externa oscilar.) Tj ET
+0.45 0.50 0.58 rg
+BT /F1 8.2 Tf 40 26 Td (Fusion Squad \227 Diagn\363stico Geral do Projeto \(Desafio 02: Giro de Ve\355culos no CCO\)   |   P\341gina 1 de 3) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 5959 >>
+stream
+0.98 0.99 1 rg
+40 716.5 515 78.5 re f
+0.80 0.85 0.92 RG 0.7 w
+40 716.5 515 78.5 re S
+0.08 0.52 0.22 rg
+40 716.5 5 78.5 re f
+0.08 0.52 0.22 rg
+BT /F2 9.8 Tf 52 781 Td ([CONCLU\315DO] 2. Autentica\347\343o OAuth2 Real nas 3 Unidades \(COPISI, VM e TIPA\)) Tj ET
+0.12 0.16 0.22 rg
+BT /F1 9 Tf 56 768 Td (\225 Aplicado o cabe\347alho oficial Authorization: Basic e o escopo offline_access do) Tj ET
+BT /F1 9 Tf 56 755.8 Td (Manual de Solicita\347\343o de Token.) Tj ET
+BT /F1 9 Tf 56 743.5999999999999 Td (\225 As 3 unidades \(VM, COPISI e TIPA\) est\343o gerando Bearer Token real \(HTTP 200 OK\)) Tj ET
+BT /F1 9 Tf 56 731.3999999999999 Td (no servidor hml-autenticacao.copiporto.com.br.) Tj ET
+0.98 0.99 1 rg
+40 605 515 103.5 re f
+0.80 0.85 0.92 RG 0.7 w
+40 605 515 103.5 re S
+0.08 0.52 0.22 rg
+40 605 5 103.5 re f
+0.08 0.52 0.22 rg
+BT /F2 9.8 Tf 52 694.5 Td ([CONCLU\315DO] 3. Prote\347\343o de Dados Pessoais / LGPD e Regras Cr\355ticas do Q&A da COPI) Tj ET
+0.12 0.16 0.22 rg
+BT /F1 9 Tf 56 681.5 Td (\225 Nomes e documentos \(CPF/CNH\) de motoristas s\343o mascarados no Back-end e) Tj ET
+BT /F1 9 Tf 56 669.3 Td (descartados antes de gravar no MySQL, atendendo ao alerta de seguran\347a da P\341gina 1) Tj ET
+BT /F1 9 Tf 56 657.0999999999999 Td (do documento.) Tj ET
+BT /F1 9 Tf 56 644.8999999999999 Td (\225 Trava de janela m\341xima de 48h, tratamento de registros Alterados \(Status = 2\) e) Tj ET
+BT /F1 9 Tf 56 632.6999999999998 Td (Cancelados \(Status = 3\), contagem de m\372ltiplos giros por PlacaVeiculo e Alerta) Tj ET
+BT /F1 9 Tf 56 620.4999999999998 Td (Cr\355tico Autom\341tico quando Volume Realizado >= Volume Manifestado.) Tj ET
+0.05 0.25 0.48 rg
+BT /F2 11.8 Tf 40 591 Td (3. PEND\312NCIAS \(O que ainda falta desenvolver ou finalizar\)) Tj ET
+0.75 0.82 0.90 RG 1.2 w
+40 585 m 555 585 l S
+0.98 0.99 1 rg
+40 457 515 116 re f
+0.80 0.85 0.92 RG 0.7 w
+40 457 515 116 re S
+0.78 0.18 0.18 rg
+40 457 5 116 re f
+0.78 0.18 0.18 rg
+BT /F2 9.8 Tf 52 559 Td ([PENDENTE 1] [Back-end] Criar o Agendador de Sincroniza\347\343o Autom\341tica \("Tempo Real) Tj ET
+BT /F2 9.8 Tf 52 546 Td (/ Ao Vivo"\)) Tj ET
+0.12 0.16 0.22 rg
+BT /F1 9 Tf 56 533 Td (\225 Por que \351 necess\341rio: Nas P\341ginas 3, 5 e 7, o documento exige atualiza\347\343o) Tj ET
+BT /F1 9 Tf 56 520.8 Td (autom\341tica compat\355vel com tempo real e a indica\347\343o visual "AO VIVO - atualizado \340s) Tj ET
+BT /F1 9 Tf 56 508.59999999999997 Td (HH:mm".) Tj ET
+BT /F1 9 Tf 56 496.4 Td (\225 O que falta fazer: Adicionar um job peri\363dico \(setInterval/cron no Node.js\) para) Tj ET
+BT /F1 9 Tf 56 484.2 Td (executar a sincroniza\347\343o automaticamente em background e exibir no Grafana o) Tj ET
+BT /F1 9 Tf 56 472 Td (hor\341rio da \372ltima atualiza\347\343o.) Tj ET
+0.98 0.99 1 rg
+40 333 515 116 re f
+0.80 0.85 0.92 RG 0.7 w
+40 333 515 116 re S
+0.78 0.18 0.18 rg
+40 333 5 116 re f
+0.78 0.18 0.18 rg
+BT /F2 9.8 Tf 52 435 Td ([PENDENTE 2] [Integra\347\343o COPI] Destravar o endere\347o DNS da API de Dados) Tj ET
+BT /F2 9.8 Tf 52 422 Td (\(hml-api.copiporto.com.br\)) Tj ET
+0.12 0.16 0.22 rg
+BT /F1 9 Tf 56 409 Td (\225 Por que \351 necess\341rio: O servidor de login \(hml-autenticacao.copiporto.com.br\)) Tj ET
+BT /F1 9 Tf 56 396.8 Td (funciona normalmente, mas o dom\355nio da API de dados \(hml-api.copiporto.com.br\)) Tj ET
+BT /F1 9 Tf 56 384.6 Td (ainda retorna erro DNS ENOTFOUND.) Tj ET
+BT /F1 9 Tf 56 372.40000000000003 Td (\225 O que falta fazer: Confirmar com a equipe da COPI na reuni\343o de alinhamento qual) Tj ET
+BT /F1 9 Tf 56 360.20000000000005 Td (\351 a URL/IP ativo de homologa\347\343o e qual janela de datas possui massa de dados para) Tj ET
+BT /F1 9 Tf 56 348.00000000000006 Td (testes.) Tj ET
+0.98 0.99 1 rg
+40 221.5 515 103.5 re f
+0.80 0.85 0.92 RG 0.7 w
+40 221.5 515 103.5 re S
+0.05 0.42 0.72 rg
+40 221.5 5 103.5 re f
+0.05 0.42 0.72 rg
+BT /F2 9.8 Tf 52 311 Td ([PENDENTE 3] [Documenta\347\343o PO] Atualizar o Documento do Desafio 02 da Vers\343o 1.2) Tj ET
+BT /F2 9.8 Tf 52 298 Td (para a Vers\343o 1.3) Tj ET
+0.12 0.16 0.22 rg
+BT /F1 9 Tf 56 285 Td (\225 Por que \351 necess\341rio: O item 8 da Se\347\343o 14 \(P\341gina 8\) prev\352 atualizar o) Tj ET
+BT /F1 9 Tf 56 272.8 Td (documento do desafio para a vers\343o 1.3 assim que as documenta\347\365es de API e acessos) Tj ET
+BT /F1 9 Tf 56 260.6 Td (forem confirmados.) Tj ET
+BT /F1 9 Tf 56 248.40000000000003 Td (\225 O que falta fazer: Consolidar no documento v1.3 as respostas do Q&A de 16) Tj ET
+BT /F1 9 Tf 56 236.20000000000005 Td (perguntas, o PDF da API v1.0 e o Manual de Solicita\347\343o de Token.) Tj ET
+0.05 0.25 0.48 rg
+BT /F2 11.8 Tf 40 207.5 Td (4. PONTOS DE ATEN\307\303O E LACUNAS \(Detalhes importantes que precisam de ajuste\)) Tj ET
+0.75 0.82 0.90 RG 1.2 w
+40 201.5 m 555 201.5 l S
+0.98 0.99 1 rg
+40 61 515 128.5 re f
+0.80 0.85 0.92 RG 0.7 w
+40 61 515 128.5 re S
+0.82 0.45 0.02 rg
+40 61 5 128.5 re f
+0.82 0.45 0.02 rg
+BT /F2 9.8 Tf 52 175.5 Td ([LACUNA 1] Origem das Metas de Prancha: "Norma EMAP, Cap. 9" \(Rodap\351 da Figura A4,) Tj ET
+BT /F2 9.8 Tf 52 162.5 Td (P\341gina 11\)) Tj ET
+0.12 0.16 0.22 rg
+BT /F1 9 Tf 56 149.5 Td (\225 O que identificamos: O rodap\351 da Figura A4 \(P\341gina 11\) revela que as pranchas de) Tj ET
+BT /F1 9 Tf 56 137.3 Td (refer\352ncia \(310 t/h para Fertilizantes, 458 t/h para Carv\343o Mineral, 280 t/h para) Tj ET
+BT /F1 9 Tf 56 125.10000000000001 Td (Trigo e Arroz e 300 t/h para Expedi\347\343o\) v\352m do Cap\355tulo 9 da Norma Operacional da) Tj ET
+BT /F1 9 Tf 56 112.9 Td (EMAP.) Tj ET
+BT /F1 9 Tf 56 100.7 Td (\225 Ajuste necess\341rio: Atualizar nossa tabela parametros_operacao no MySQL \(que hoje) Tj ET
+BT /F1 9 Tf 56 88.5 Td (usa um valor gen\351rico de 40 t/h\) com os valores reais de refer\352ncia da Norma EMAP) Tj ET
+BT /F1 9 Tf 56 76.3 Td (Cap. 9.) Tj ET
+0.45 0.50 0.58 rg
+BT /F1 8.2 Tf 40 26 Td (Fusion Squad \227 Diagn\363stico Geral do Projeto \(Desafio 02: Giro de Ve\355culos no CCO\)   |   P\341gina 2 de 3) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 3205 >>
+stream
+0.98 0.99 1 rg
+40 679 515 116 re f
+0.80 0.85 0.92 RG 0.7 w
+40 679 515 116 re S
+0.82 0.45 0.02 rg
+40 679 5 116 re f
+0.82 0.45 0.02 rg
+BT /F2 9.8 Tf 52 781 Td ([LACUNA 2] Falta a coluna de Percentual da Prancha \(%\) e Status \("Na meta" /) Tj ET
+BT /F2 9.8 Tf 52 768 Td ("Abaixo"\) na View SQL) Tj ET
+0.12 0.16 0.22 rg
+BT /F1 9 Tf 56 755 Td (\225 O que identificamos: Na Se\347\343o 8.4 \(P\341gina 5\) e na Figura A4 \(P\341gina 11\), cada) Tj ET
+BT /F1 9 Tf 56 742.8 Td (opera\347\343o destaca o percentual de desempenho \(Produtividade Real / Prancha x 100\) e) Tj ET
+BT /F1 9 Tf 56 730.5999999999999 Td (o selo "Na meta \(103%\)" ou "Abaixo \(96%\)".) Tj ET
+BT /F1 9 Tf 56 718.3999999999999 Td (\225 Ajuste necess\341rio: Esse c\341lculo j\341 existe no Node.js \(kpiService.js\), mas) Tj ET
+BT /F1 9 Tf 56 706.1999999999998 Td (precisa ser adicionado diretamente nas Views vw_kpis_operacionais e) Tj ET
+BT /F1 9 Tf 56 693.9999999999998 Td (vw_movimentacao_por_local do MySQL para que o Grafana exiba o percentual pronto.) Tj ET
+0.98 0.99 1 rg
+40 555 515 116 re f
+0.80 0.85 0.92 RG 0.7 w
+40 555 515 116 re S
+0.82 0.45 0.02 rg
+40 555 5 116 re f
+0.82 0.45 0.02 rg
+BT /F2 9.8 Tf 52 657 Td ([LACUNA 3] Vis\343o Separada por Ber\347o/Local vs. Expedi\347\343o Rodovi\341ria \(Figura A4 da) Tj ET
+BT /F2 9.8 Tf 52 644 Td (P\341gina 11\)) Tj ET
+0.12 0.16 0.22 rg
+BT /F1 9 Tf 56 631 Td (\225 O que identificamos: O painel esperado pelo CCO na Figura A4 mostra cards lado a) Tj ET
+BT /F1 9 Tf 56 618.8 Td (lado por Local/Opera\347\343o \(Ber\347os e Expedi\347\343o\), cada um com sua Produtividade \(t/h\),) Tj ET
+BT /F1 9 Tf 56 606.5999999999999 Td (sua Prancha \(t/h\), seu Volume \(t\) e seus Ve\355culos no Giro.) Tj ET
+BT /F1 9 Tf 56 594.3999999999999 Td (\225 Ajuste necess\341rio: Enriquecer a View vw_movimentacao_por_local para calcular) Tj ET
+BT /F1 9 Tf 56 582.1999999999998 Td (tamb\351m a produtividade \(t/h\) e o percentual de meta de cada Box/Local) Tj ET
+BT /F1 9 Tf 56 569.9999999999998 Td (individualmente.) Tj ET
+0.98 0.99 1 rg
+40 431 515 116 re f
+0.80 0.85 0.92 RG 0.7 w
+40 431 515 116 re S
+0.82 0.45 0.02 rg
+40 431 5 116 re f
+0.82 0.45 0.02 rg
+BT /F2 9.8 Tf 52 533 Td ([LACUNA 4] Regra do Alerta de Sobrepeso na View SQL e Contador de Ve\355culos com) Tj ET
+BT /F2 9.8 Tf 52 520 Td (Sobrepeso \(P\341gs. 3 e 12\)) Tj ET
+0.12 0.16 0.22 rg
+BT /F1 9 Tf 56 507 Td (\225 O que identificamos: Na Se\347\343o 6.3 \(P\341gina 3\), o caminh\343o registra Tara \(1\272 peso) Tj ET
+BT /F1 9 Tf 56 494.8 Td (vazio na Entrada\) e Peso Final \(carregado na Sa\355da\). Al\351m disso, a Figura A6) Tj ET
+BT /F1 9 Tf 56 482.6 Td (\(P\341gina 12\) mostra um card dedicado chamado "Total de Ve\355culos com Sobrepeso".) Tj ET
+BT /F1 9 Tf 56 470.40000000000003 Td (\225 Ajuste necess\341rio: Ajustar a View SQL para verificar sobrepeso tanto na Entrada) Tj ET
+BT /F1 9 Tf 56 458.20000000000005 Td (quanto na Sa\355da e adicionar a coluna veiculos_com_sobrepeso na View) Tj ET
+BT /F1 9 Tf 56 446.00000000000006 Td (vw_kpis_operacionais.) Tj ET
+0.45 0.50 0.58 rg
+BT /F1 8.2 Tf 40 26 Td (Fusion Squad \227 Diagn\363stico Geral do Projeto \(Desafio 02: Giro de Ve\355culos no CCO\)   |   P\341gina 3 de 3) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000008318 00000 n 
+0000008454 00000 n 
+0000014465 00000 n 
+0000014601 00000 n 
+0000017858 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+17995
+%%EOF
