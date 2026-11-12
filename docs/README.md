@@ -16,10 +16,11 @@ Esta pasta centraliza toda a documentação técnica, mapeamento de dados, check
 
 ---
 
-## 2. Relatórios Executivos e Diagnósticos (PDF)
+## 2. Relatórios Executivos e Planejamento de Sprints (PDF)
 
 | Arquivo PDF | Finalidade |
 | :--- | :--- |
+| **[Planejamento-Sprint3-FusionSquad.pdf](./Planejamento-Sprint3-FusionSquad.pdf)** | **Planejamento da Sprint 3 (Reta Final — 12/11/2026):** Transforma as 4 melhorias seguras e 100% aditivas em cards detalhados por integrante (Dados/MySQL, Back-end, QA e Front/Grafana/PO). |
 | **[Diagnostico-Estado-Atual-Desafio02-FusionSquad.pdf](./Diagnostico-Estado-Atual-Desafio02-FusionSquad.pdf)** | **Diagnóstico Geral Atualizado (12/11/2026):** Quadro comparativo entre o Documento do Desafio 02 (v1.2) e o estado atual do projeto, listando itens concluídos, pendências e lacunas de ajuste fino. |
 | **[Pendencias-Tecnicas-para-COPI-FusionSquad.pdf](./Pendencias-Tecnicas-para-COPI-FusionSquad.pdf)** | **Pauta de Alinhamento com a COPI (Atualizado pós-Token):** Pontos técnicos e operacionais para a reunião de alinhamento com a COPI (liberação do DNS `hml-api.copiporto.com.br`, limites de sobrepeso/SLA e fluxo entre unidades). |
 | **[Relatorio-Entregas-Sprint2-FusionSquad.pdf](./Relatorio-Entregas-Sprint2-FusionSquad.pdf)** | Relatório consolidado das entregas técnicas da Sprint 2 (Persistência MySQL, Sincronização, KPIs e Dashboard Grafana). |
