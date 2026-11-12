@@ -1,14 +1,21 @@
 # Fluxo de Autenticação — Ambiente de Homologação iPort (COPI)
 
-Documento referente ao card **`[Back-end] Validar autenticação no ambiente de homologação iPort`** da **Sprint 1**.
+Documento referente ao card **`[Back-end] Validar autenticação no ambiente de homologação iPort`**, atualizado conforme o **Manual de Solicitação de Token oficial da iPort Solutions**.
 
 ---
 
-## 1. Visão Geral do Protocolo
+## 1. Visão Geral do Protocolo (Conforme Manual Oficial iPort)
 A API de Integração da COPI/iPort utiliza autenticação baseada em **Bearer Token (OAuth2 / IdentityServer)**.
 - **URL de Homologação (Token):** `https://hml-autenticacao.copiporto.com.br/identity/connect/token`
 - **Método HTTP:** `POST`
-- **Formato de Envio:** `application/x-www-form-urlencoded`
+- **Headers Obrigatórios:**
+  - `Authorization`: `Basic aVBvcnRTb2x1dGlvbnNfQXBpX1BhZHJhbzpzZWNyZXQ=`
+  - `Content-Type`: `application/x-www-form-urlencoded`
+- **Request Body (`x-www-form-urlencoded`):**
+  - `grant_type`: `password`
+  - `username`: `<Identificador do usuário da empresa>`
+  - `password`: `<Senha do usuário da empresa>`
+  - `scope`: `offline_access`
 
 ### Escopo de Acesso por Empresa (Regra Crítica)
 Conforme a página 4 da documentação oficial (*COPI - API Integração de Movimentação Rodoviária - v1.0*):
@@ -21,24 +28,25 @@ Conforme a página 4 da documentação oficial (*COPI - API Integração de Movi
 
 ## 2. Armazenamento Seguro de Credenciais (`.env`)
 Nenhuma credencial ou token é salvo no código-fonte ou enviado ao GitHub.
-As variáveis ficam no arquivo local `backend/.env` (ignorado pelo `.gitignore`), baseadas no template `backend/.env.example`:
+As variáveis ficam no arquivo local `backend/.env` (ignorado pelo `.gitignore`), baseadas no template `backend/.env.example`.
+
+> **Atenção:** Sempre envolva as senhas entre **aspas duplas (`"..."`)** no arquivo `.env`, pois senhas que contêm o caractere `#` (como a da unidade `VM`) são interpretadas como comentário pelo `dotenv` se estiverem sem aspas.
 
 ```env
 IPORT_AUTH_URL=https://hml-autenticacao.copiporto.com.br/identity/connect/token
 IPORT_GRANT_TYPE=password
-IPORT_CLIENT_ID=
-IPORT_CLIENT_SECRET=
-IPORT_SCOPE=
+IPORT_BASIC_AUTH=aVBvcnRTb2x1dGlvbnNfQXBpX1BhZHJhbzpzZWNyZXQ=
+IPORT_SCOPE=offline_access
 
-# Credenciais por Unidade
-IPORT_VM_USERNAME=seu_usuario_vm
-IPORT_VM_PASSWORD=sua_senha_vm
+# Credenciais por Unidade (sempre usar aspas duplas nas senhas)
+IPORT_VM_USERNAME="seu_usuario_vm"
+IPORT_VM_PASSWORD="sua_senha_vm"
 
-IPORT_COPISI_USERNAME=seu_usuario_copisi
-IPORT_COPISI_PASSWORD=sua_senha_copisi
+IPORT_COPISI_USERNAME="seu_usuario_copisi"
+IPORT_COPISI_PASSWORD="sua_senha_copisi"
 
-IPORT_TIPA_USERNAME=seu_usuario_tipa
-IPORT_TIPA_PASSWORD=sua_senha_tipa
+IPORT_TIPA_USERNAME="seu_usuario_tipa"
+IPORT_TIPA_PASSWORD="sua_senha_tipa"
 ```
 
 ---
@@ -56,9 +64,9 @@ sequenceDiagram
         A-->>C: Retorna accessToken do cache em memória
     else Sem token ou expirado
         A->>A: Lê IPORT_<UNIDADE>_USERNAME e PASSWORD do .env
-        A->>I: POST /identity/connect/token (x-www-form-urlencoded)
+        A->>I: POST /identity/connect/token (Header Basic + grant_type=password + scope=offline_access)
         alt Credenciais válidas (HTTP 200)
-            I-->>A: { access_token, expires_in, token_type: "Bearer" }
+            I-->>A: { access_token, expires_in: 3600, token_type: "Bearer", refresh_token }
             A->>A: Salva token em cache por unidade até expirar
             A-->>C: Retorna accessToken
         else Erro de autenticação (HTTP 400 / 401)
@@ -73,10 +81,10 @@ sequenceDiagram
 ## 4. Como Executar o Teste de Autenticação
 
 ### Opção 1: Via Script de Terminal (Recomendado)
-1. Preencha as credenciais de homologação no arquivo `backend/.env`.
-2. Execute no terminal dentro da pasta `backend/`:
+1. Preencha as credenciais no arquivo `backend/.env` (com as senhas entre aspas duplas).
+2. Execute no terminal:
    ```bash
-   npm run test:auth
+   npm run test:auth --prefix backend
    ```
 3. O script testará cada unidade configurada e exibirá o resultado sem expor a senha ou o token completo no terminal.
 
@@ -91,11 +99,10 @@ Com o servidor rodando (`npm run dev`), faça uma requisição `POST` para `http
 
 ---
 
-## 5. Registro de Testes, Erros e Bloqueios Encontrados
-*(Seção atualizada automaticamente durante a execução dos testes no ambiente de homologação)*
+## 5. Registro de Testes no Ambiente de Homologação
 
 | Data | Unidade Testada | Resultado | Detalhes / Observações Técnicas |
 | :--- | :--- | :--- | :--- |
 | 02/11/2026 | Estrutura / Validação Local | ✅ Sucesso | Serviço `iportAuthService.js` e script `npm run test:auth` validados. |
-| 02/11/2026 | `VM`, `COPISI`, `TIPA` | ⚠️ Bloqueio (`HTTP 400: invalid_client`) | O servidor `hml-autenticacao.copiporto.com.br` está acessível e respondeu `HTTP 400: {"error": "invalid_client"}`. Isso confirma que a comunicação de rede com a homologação está funcionando, porém o IdentityServer exige o `client_id` / `client_secret` / `scope` especificados no **Manual de Solicitação de Token** (citado na pág. 4 da doc da API) além do `username` e `password` da empresa. |
-
+| 02/11/2026 | `VM`, `COPISI`, `TIPA` | ⚠️ Bloqueio (`HTTP 400: invalid_client`) | Faltava o cabeçalho `Authorization: Basic` do Manual de Solicitação de Token. |
+| 11/11/2026 | `VM`, `COPISI` e `TIPA` | ✅ **SUCESSO (`HTTP 200 OK` nas 3 unidades)** | Após aplicar o cabeçalho `Basic aVBvcnRTb2x1dGlvbnNfQXBpX1BhZHJhbzpzZWNyZXQ=`, `scope=offline_access` e envolver a senha com `#` entre aspas no `.env`, todas as 3 unidades (`VM`, `COPISI` e `TIPA`) autenticaram e retornaram `Bearer Token` válido (`expires_in: 3600`). |
