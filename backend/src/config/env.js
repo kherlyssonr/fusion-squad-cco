@@ -27,9 +27,12 @@ module.exports = {
         },
         oauth: {
             grantType: process.env.IPORT_GRANT_TYPE || 'password',
-            clientId: process.env.IPORT_CLIENT_ID || '',
-            clientSecret: process.env.IPORT_CLIENT_SECRET || '',
-            scope: process.env.IPORT_SCOPE || '',
+            basicAuth:
+                process.env.IPORT_BASIC_AUTH ||
+                'aVBvcnRTb2x1dGlvbnNfQXBpX1BhZHJhbzpzZWNyZXQ=',
+            clientId: process.env.IPORT_CLIENT_ID || 'iPortSolutions_Api_Padrao',
+            clientSecret: process.env.IPORT_CLIENT_SECRET || 'secret',
+            scope: process.env.IPORT_SCOPE || 'offline_access',
         },
         staticToken: process.env.IPORT_STATIC_TOKEN || '',
         unidades: {

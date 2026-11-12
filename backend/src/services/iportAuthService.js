@@ -53,13 +53,15 @@ const requisitarTokenIdentity = async (formParams, extraHeaders = {}) => {
 };
 
 /**
- * Solicita um token de acesso no endpoint de autenticação da COPI/iPort.
- * Suporta tanto client_credentials (onde Username/Password da unidade atuam como client_id/client_secret)
- * quanto password grant (caso client_id seja informado no .env).
+ * Solicita um token de acesso no endpoint de autenticação da COPI/iPort
+ * seguindo o Manual de Solicitação de Token oficial:
+ *   - Header Authorization: Basic aVBvcnRTb2x1dGlvbnNfQXBpX1BhZHJhbzpzZWNyZXQ=
+ *   - Header Content-Type: application/x-www-form-urlencoded
+ *   - Body: grant_type=password & username=... & password=... & scope=offline_access
  *
  * @param {string} unidade - 'VM' | 'COPISI' | 'TIPA'
  * @param {boolean} forceRefresh - Se true, ignora o cache e solicita novo token
- * @returns {Promise<{ accessToken: string, tokenType: string, expiresIn: number | null, unidade: string, fromCache: boolean, authMode?: string }>}
+ * @returns {Promise<{ accessToken: string, refreshToken: string | null, tokenType: string, expiresIn: number | null, unidade: string, fromCache: boolean, authMode?: string }>}
  */
 const obterToken = async (unidade = 'VM', forceRefresh = false) => {
     const chaveUnidade = String(unidade).toUpperCase();
@@ -68,6 +70,7 @@ const obterToken = async (unidade = 'VM', forceRefresh = false) => {
     if (env.iport.staticToken && !forceRefresh) {
         return {
             accessToken: env.iport.staticToken,
+            refreshToken: null,
             tokenType: 'Bearer',
             expiresIn: null,
             unidade: chaveUnidade,
@@ -81,6 +84,7 @@ const obterToken = async (unidade = 'VM', forceRefresh = false) => {
     if (!forceRefresh && cached && cached.expiresAt > Date.now() + 30000) {
         return {
             accessToken: cached.accessToken,
+            refreshToken: cached.refreshToken || null,
             tokenType: cached.tokenType,
             expiresIn: Math.round((cached.expiresAt - Date.now()) / 1000),
             unidade: chaveUnidade,
@@ -90,43 +94,36 @@ const obterToken = async (unidade = 'VM', forceRefresh = false) => {
     }
 
     const { username, password } = getCredenciaisUnidade(chaveUnidade);
-    const basicAuth = Buffer.from(`${username}:${password}`).toString('base64');
+    const basicHeaderValue = env.iport.oauth.basicAuth.startsWith('Basic ')
+        ? env.iport.oauth.basicAuth
+        : `Basic ${env.iport.oauth.basicAuth}`;
 
-    // Estratégias de autenticação IdentityServer (/identity/connect/token)
+    // Estratégia principal conforme Manual de Solicitação de Token da iPort Solutions
     const estrategias = [
         {
-            nome: 'client_credentials (body)',
+            nome: 'manual_iport (Basic Header + password grant + offline_access)',
             build: () => {
                 const p = new URLSearchParams();
-                p.append('grant_type', 'client_credentials');
-                p.append('client_id', env.iport.oauth.clientId || username);
-                p.append('client_secret', env.iport.oauth.clientSecret || password);
-                if (env.iport.oauth.scope) p.append('scope', env.iport.oauth.scope);
-                return { params: p, headers: {} };
-            },
-        },
-        {
-            nome: 'client_credentials (Basic Auth)',
-            build: () => {
-                const p = new URLSearchParams();
-                p.append('grant_type', 'client_credentials');
-                if (env.iport.oauth.scope) p.append('scope', env.iport.oauth.scope);
+                p.append('grant_type', env.iport.oauth.grantType || 'password');
+                p.append('username', username);
+                p.append('password', password);
+                p.append('scope', env.iport.oauth.scope || 'offline_access');
                 return {
                     params: p,
-                    headers: { Authorization: `Basic ${basicAuth}` },
+                    headers: { Authorization: basicHeaderValue },
                 };
             },
         },
         {
-            nome: 'password (com client_id)',
+            nome: 'password (client_id no body)',
             build: () => {
                 const p = new URLSearchParams();
                 p.append('grant_type', 'password');
                 p.append('username', username);
                 p.append('password', password);
-                if (env.iport.oauth.clientId) p.append('client_id', env.iport.oauth.clientId);
-                if (env.iport.oauth.clientSecret) p.append('client_secret', env.iport.oauth.clientSecret);
-                if (env.iport.oauth.scope) p.append('scope', env.iport.oauth.scope);
+                p.append('client_id', env.iport.oauth.clientId || 'iPortSolutions_Api_Padrao');
+                p.append('client_secret', env.iport.oauth.clientSecret || 'secret');
+                p.append('scope', env.iport.oauth.scope || 'offline_access');
                 return { params: p, headers: {} };
             },
         },
@@ -143,9 +140,11 @@ const obterToken = async (unidade = 'VM', forceRefresh = false) => {
             if (accessToken) {
                 const expiresIn = Number(res.data.expires_in) || 3600;
                 const tokenType = res.data.token_type || 'Bearer';
+                const refreshToken = res.data.refresh_token || null;
 
                 tokenCache[chaveUnidade] = {
                     accessToken,
+                    refreshToken,
                     tokenType,
                     expiresAt: Date.now() + expiresIn * 1000,
                     authMode: estrategia.nome,
@@ -153,6 +152,7 @@ const obterToken = async (unidade = 'VM', forceRefresh = false) => {
 
                 return {
                     accessToken,
+                    refreshToken,
                     tokenType,
                     expiresIn,
                     unidade: chaveUnidade,
