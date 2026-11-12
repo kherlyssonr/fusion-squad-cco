@@ -47,9 +47,12 @@ const executarTesteApiRodoviaria = async () => {
             }
             console.log('');
         } catch (err) {
+            const causa = err.cause
+                ? `${err.cause.code || ''} ${err.cause.hostname || ''} ${err.cause.message || ''}`.trim()
+                : '';
             console.error(
                 `❌ [${item.unidade} - Tipo ${item.TipoMovimentacao}] Erro: ${err.message}`,
-                err.cause ? `(Causa: ${err.cause.code || err.cause.message})` : ''
+                causa ? `(Detalhe de rede: ${causa})` : ''
             );
             console.log('');
         }
