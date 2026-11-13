@@ -12,234 +12,156 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 6081 >>
+<< /Length 7476 >>
 stream
 0.05 0.28 0.52 rg
-40 737 515 62 re f
+40 764 515 52 re f
 1 1 1 rg
-BT /F2 14.5 Tf 54 774 Td (FUSION SQUAD \227 Planejamento da Sprint 3 \(Reta Final\)) Tj ET
+BT /F2 13.2 Tf 54 796 Td (FUSION SQUAD \227 Tarefas Finais da Equipe \(Sprint 3\)) Tj ET
 0.88 0.95 1 rg
-BT /F2 10 Tf 54 758 Td (4 Melhorias Incrementais e Seguras para Alinhamento 100% com o Painel do CCO / COPI) Tj ET
+BT /F2 9.3 Tf 54 782 Td (Divis\343o Simples e Pr\341tica para Fechamento do Projeto e Apresenta\347\343o Final) Tj ET
 0.78 0.88 0.98 rg
-BT /F1 8.8 Tf 54 744 Td (Data: 12/11/2026 | Regra de Ouro: Evolu\347\343o 100% Aditiva \(Sem quebrar rotas, tabelas ou pain\351is j\341 prontos\)) Tj ET
+BT /F1 8.2 Tf 54 770 Td (Desafio 02 \227 Monitoramento em Tempo Real do Giro de Ve\355culos \(CCO / COPI\)) Tj ET
 0.94 0.97 1 rg
-40 643 515 80 re f
+40 707 515 51 re f
 0.08 0.52 0.22 rg
-40 643 4.5 80 re f
+40 707 4.5 51 re f
 0.08 0.45 0.18 rg
-BT /F2 9.8 Tf 54 708 Td (REGRA DE OURO DESTA SPRINT \(ZERO RISCO DE REGRESS\303O\):) Tj ET
+BT /F2 9 Tf 52 746 Td (DIVIS\303O INTELIGENTE \(SEM RISCO DE QUEBRAR O C\323DIGO\):) Tj ET
 0.10 0.14 0.20 rg
-BT /F1 9.1 Tf 54 694 Td (Como o Back-end, o Banco de Dados MySQL \(fusion_cco\) e o Dashboard no Grafana j\341) Tj ET
-BT /F1 9.1 Tf 54 681 Td (est\343o integrados e funcionando, NENHUMA tabela, rota ou coluna existente ter\341 seu) Tj ET
-BT /F1 9.1 Tf 54 668 Td (nome alterado ou removido. Todas as 4 melhorias abaixo s\343o 100% aditivas \(novas) Tj ET
-BT /F1 9.1 Tf 54 655 Td (colunas inseridas apenas no final das Views SQL e novos recursos opcionais\).) Tj ET
-0.05 0.28 0.52 rg
-BT /F2 11.8 Tf 40 629 Td (1. Cards de Desenvolvimento da Sprint 3 \(Para o Trello da Equipe\)) Tj ET
-0.75 0.82 0.90 RG 1.2 w
-40 623 m 555 623 l S
+BT /F1 8.6 Tf 52 735 Td (A parte complexa de programa\347\343o \(c\363digo pesado de Back-end, timer autom\341tico e Views SQL) Tj ET
+BT /F1 8.6 Tf 52 724 Td (do MySQL\) ficar\341 centralizada na lideran\347a t\351cnica. As tarefas abaixo foram) Tj ET
+BT /F1 8.6 Tf 52 713 Td (simplificadas para que cada \341rea contribua sem risco de quebrar o sistema.) Tj ET
 0.98 0.99 1 rg
-40 320.40000000000003 515 290.59999999999997 re f
+40 550.2 515 151.79999999999998 re f
 0.78 0.84 0.92 RG 0.8 w
-40 320.40000000000003 515 290.59999999999997 re S
+40 550.2 515 151.79999999999998 re S
 0.05 0.42 0.72 rg
-40 320.40000000000003 5 290.59999999999997 re f
+40 550.2 5 151.79999999999998 re f
 0.05 0.42 0.72 rg
-BT /F2 10.2 Tf 52 596 Td (CARD 1 \227 [DADOS & BANCO MYSQL] Evolu\347\343o Aditiva das Views SQL e) Tj ET
-BT /F2 10.2 Tf 52 582.5 Td (Pranchas da Norma EMAP \(Cap. 9\)) Tj ET
-0.30 0.36 0.45 rg
-BT /F2 8.7 Tf 52 569 Td (Respons\341veis: Sibelly \(Dados\) + Apoio Back-end   |   Arquivos-alvo:) Tj ET
-BT /F2 8.7 Tf 52 557 Td (database/views_kpis.sql, database/README.md) Tj ET
-0.10 0.14 0.22 rg
-BT /F1 9 Tf 52 545 Td (Objetivo: Incluir nas Views do MySQL os indicadores visuais da Figura A4 e A6 do) Tj ET
-BT /F1 9 Tf 52 532.8 Td (Documento do Desafio 02 \(Percentual da Prancha pela Norma EMAP Cap. 9, Status Na) Tj ET
-BT /F1 9 Tf 52 520.5999999999999 Td (Meta/Abaixo, Contador de Sobrepeso e Hor\341rio Ao Vivo\).) Tj ET
+BT /F2 9.5 Tf 52 690 Td (CARD 1 [DADOS \227 TAREFA SIMPLES] \227 Tabela de Metas da Norma EMAP e) Tj ET
+BT /F2 9.5 Tf 52 678.8 Td (Explica\347\343o dos Indicadores) Tj ET
+0.28 0.34 0.42 rg
+BT /F2 8.3 Tf 52 667.5999999999999 Td (Quem faz: Sibelly \(An\341lise de Dados\)   |   Onde mexer: Arquivo de texto) Tj ET
+BT /F2 8.3 Tf 52 656.9999999999999 Td (docs/mapa-campos-api-kpis.md \(ou Word/Slide\)) Tj ET
 0.05 0.28 0.52 rg
-BT /F2 9 Tf 52 506.3999999999999 Td (Tarefas de Desenvolvimento \(Checklist Trello\):) Tj ET
+BT /F2 8.5 Tf 52 646.3999999999999 Td (Passo a passo simples:) Tj ET
 0.12 0.16 0.24 rg
-BT /F1 8.9 Tf 60 493.8999999999999 Td (1. Cadastrar na tabela parametros_operacao as refer\352ncias de prancha da Norma) Tj ET
-BT /F1 8.9 Tf 60 481.69999999999993 Td (EMAP - Cap. 9 \(ex.: 300 t/h Expedi\347\343o, 310 t/h Fertilizantes, 458 t/h Carv\343o) Tj ET
-BT /F1 8.9 Tf 60 469.49999999999994 Td (Mineral, 280 t/h Trigo/Arroz\).) Tj ET
-BT /F1 8.9 Tf 60 457.29999999999995 Td (2. Adicionar ao final da View vw_kpis_operacionais \(sem alterar nenhuma coluna) Tj ET
-BT /F1 8.9 Tf 60 445.09999999999997 Td (existente\) as colunas: percentual_prancha, status_prancha \("Na meta" ou) Tj ET
-BT /F1 8.9 Tf 60 432.9 Td ("Abaixo"\), veiculos_com_sobrepeso e ultima_atualizacao.) Tj ET
-BT /F1 8.9 Tf 60 420.7 Td (3. Adicionar ao final da View vw_movimentacao_por_local o c\341lculo de) Tj ET
-BT /F1 8.9 Tf 60 408.5 Td (produtividade_ton_hora, meta_prancha_ton_hora e percentual_prancha) Tj ET
-BT /F1 8.9 Tf 60 396.3 Td (individualizado por Local/Box.) Tj ET
-BT /F1 8.9 Tf 60 384.1 Td (4. Documentar as novas colunas no dicion\341rio de dados \(database/README.md\).) Tj ET
+BT /F1 8.5 Tf 58 635.8999999999999 Td (\225 Anotar os valores de Prancha da Norma EMAP que aparecem na Figura A4 do documento) Tj ET
+BT /F1 8.5 Tf 58 625.4999999999999 Td (do desafio \(Fertilizantes: 310 t/h, Carv\343o: 458 t/h, Trigo/Arroz: 280 t/h e) Tj ET
+BT /F1 8.5 Tf 58 615.0999999999999 Td (Expedi\347\343o: 300 t/h\).) Tj ET
+BT /F1 8.5 Tf 58 604.6999999999999 Td (\225 Escrever um resumo curto explicando o significado das 3 cores de alerta do painel) Tj ET
+BT /F1 8.5 Tf 58 594.3 Td (\(Verde = Normal, Amarelo = Aten\347\343o e Vermelho = Cr\355tico\) para usarmos na) Tj ET
+BT /F1 8.5 Tf 58 583.9 Td (apresenta\347\343o.) Tj ET
 0.08 0.48 0.20 rg
-BT /F2 8.8 Tf 52 369.90000000000003 Td (Crit\351rio de Aceite \(Sem quebrar o que j\341 funciona\): Todos os pain\351is atuais do) Tj ET
-BT /F2 8.8 Tf 52 357.90000000000003 Td (Grafana continuam funcionando sem precisar editar queries antigas, e as novas) Tj ET
-BT /F2 8.8 Tf 52 345.90000000000003 Td (colunas aparecem no SELECT das Views.) Tj ET
+BT /F2 8.4 Tf 52 572.5 Td (Entrega esperada: Tabela com as metas da Norma EMAP e explica\347\343o das cores revisada para) Tj ET
+BT /F2 8.4 Tf 52 562.1 Td (os slides.) Tj ET
 0.98 0.99 1 rg
-40 70.20000000000005 515 240.2 re f
+40 393.4000000000001 515 151.79999999999998 re f
 0.78 0.84 0.92 RG 0.8 w
-40 70.20000000000005 515 240.2 re S
-0.08 0.52 0.22 rg
-40 70.20000000000005 5 240.2 re f
-0.08 0.52 0.22 rg
-BT /F2 10.2 Tf 52 295.40000000000003 Td (CARD 2 \227 [BACK-END NODE.JS] Agendador de Sincroniza\347\343o Autom\341tica em) Tj ET
-BT /F2 10.2 Tf 52 281.90000000000003 Td (Background \("Modo Ao Vivo"\)) Tj ET
-0.30 0.36 0.45 rg
-BT /F2 8.7 Tf 52 268.40000000000003 Td (Respons\341veis: Tallison, Natan, Paulo Adriel \(Back-end\)   |   Arquivos-alvo:) Tj ET
-BT /F2 8.7 Tf 52 256.40000000000003 Td (backend/src/services/syncService.js, backend/src/config/env.js, backend/index.js) Tj ET
-0.10 0.14 0.22 rg
-BT /F1 9 Tf 52 244.40000000000003 Td (Objetivo: Atender ao requisito de atualiza\347\343o autom\341tica em tempo real \("AO VIVO"\)) Tj ET
-BT /F1 9 Tf 52 232.20000000000005 Td (sem exigir chamadas manuais no Postman.) Tj ET
+40 393.4000000000001 515 151.79999999999998 re S
+0.48 0.20 0.65 rg
+40 393.4000000000001 5 151.79999999999998 re f
+0.48 0.20 0.65 rg
+BT /F2 9.5 Tf 52 533.2 Td (CARD 2 [FRONT / GRAFANA \227 TAREFA VISUAL] \227 Organiza\347\343o Visual dos Cards,) Tj ET
+BT /F2 9.5 Tf 52 522 Td (Cores e Prints do Painel no Grafana) Tj ET
+0.28 0.34 0.42 rg
+BT /F2 8.3 Tf 52 510.8 Td (Quem faz: Jo\343o Victor, Ana Clara e Oscar Jr. \(Front/Grafana\)   |   Onde mexer: Tela do) Tj ET
+BT /F2 8.3 Tf 52 500.2 Td (Grafana no navegador \(sem mexer no c\363digo SQL\)) Tj ET
 0.05 0.28 0.52 rg
-BT /F2 9 Tf 52 218.00000000000006 Td (Tarefas de Desenvolvimento \(Checklist Trello\):) Tj ET
+BT /F2 8.5 Tf 52 489.59999999999997 Td (Passo a passo simples:) Tj ET
 0.12 0.16 0.24 rg
-BT /F1 8.9 Tf 60 205.50000000000006 Td (1. Adicionar no env.js e .env.example as vari\341veis opcionais AUTO_SYNC_ENABLED) Tj ET
-BT /F1 8.9 Tf 60 193.30000000000007 Td (\(padr\343o false\) e AUTO_SYNC_INTERVAL_SEC \(padr\343o 60 segundos\).) Tj ET
-BT /F1 8.9 Tf 60 181.10000000000008 Td (2. Criar no syncService.js a fun\347\343o iniciarAgendadorSincronizacao\(\) usando) Tj ET
-BT /F1 8.9 Tf 60 168.9000000000001 Td (setInterval nativo com bloco try/catch isolado \(se a API oscilar, registra log) Tj ET
-BT /F1 8.9 Tf 60 156.7000000000001 Td (sem derrubar o servidor Express\).) Tj ET
-BT /F1 8.9 Tf 60 144.5000000000001 Td (3. Manter a rota manual POST /api/movimentacoes/sincronizar funcionando) Tj ET
-BT /F1 8.9 Tf 60 132.30000000000013 Td (exatamente como j\341 est\341 hoje.) Tj ET
+BT /F1 8.5 Tf 58 479.09999999999997 Td (\225 Conferir se os t\355tulos dos 8 pain\351is no Grafana est\343o claros e bem posicionados na) Tj ET
+BT /F1 8.5 Tf 58 468.7 Td (tela.) Tj ET
+BT /F1 8.5 Tf 58 458.3 Td (\225 Ativar o bot\343o de atualiza\347\343o autom\341tica no canto superior direito do Grafana) Tj ET
+BT /F1 8.5 Tf 58 447.90000000000003 Td (\(Auto-refresh: 5s ou 1m\).) Tj ET
+BT /F1 8.5 Tf 58 437.50000000000006 Td (\225 Tirar prints em alta qualidade do painel funcionando para colocar nos slides da) Tj ET
+BT /F1 8.5 Tf 58 427.1000000000001 Td (banca final.) Tj ET
 0.08 0.48 0.20 rg
-BT /F2 8.8 Tf 52 118.10000000000012 Td (Crit\351rio de Aceite \(Sem quebrar o que j\341 funciona\): Com AUTO_SYNC_ENABLED=true, o) Tj ET
-BT /F2 8.8 Tf 52 106.10000000000012 Td (servidor sincroniza os dados periodicamente em background e mant\351m as 19) Tj ET
-BT /F2 8.8 Tf 52 94.10000000000012 Td (rotas/testes intactos.) Tj ET
+BT /F2 8.4 Tf 52 415.7000000000001 Td (Entrega esperada: Painel organizado visualmente no Grafana e prints salvos para a) Tj ET
+BT /F2 8.4 Tf 52 405.3000000000001 Td (apresenta\347\343o.) Tj ET
+0.98 0.99 1 rg
+40 236.6000000000001 515 151.79999999999998 re f
+0.78 0.84 0.92 RG 0.8 w
+40 236.6000000000001 515 151.79999999999998 re S
+0.82 0.45 0.02 rg
+40 236.6000000000001 5 151.79999999999998 re f
+0.82 0.45 0.02 rg
+BT /F2 9.5 Tf 52 376.4000000000001 Td (CARD 3 [QA / TESTES \227 TAREFA PR\301TICA] \227 Executar os 2 Comandos de Teste e) Tj ET
+BT /F2 9.5 Tf 52 365.2000000000001 Td (Tirar Prints de Evid\352ncia) Tj ET
+0.28 0.34 0.42 rg
+BT /F2 8.3 Tf 52 354.0000000000001 Td (Quem faz: Lucas Daniel \(QA\)   |   Onde mexer: Terminal e arquivo) Tj ET
+BT /F2 8.3 Tf 52 343.4000000000001 Td (docs/checklist-qa-integracao.md) Tj ET
+0.05 0.28 0.52 rg
+BT /F2 8.5 Tf 52 332.80000000000007 Td (Passo a passo simples:) Tj ET
+0.12 0.16 0.24 rg
+BT /F1 8.5 Tf 58 322.30000000000007 Td (\225 Rodar no terminal o comando "npm test" \(que valida as regras do sistema\) e tirar um) Tj ET
+BT /F1 8.5 Tf 58 311.9000000000001 Td (print mostrando os testes passando em verde.) Tj ET
+BT /F1 8.5 Tf 58 301.5000000000001 Td (\225 Rodar o comando "npm run test:auth" e tirar um print mostrando as 3 unidades \(VM,) Tj ET
+BT /F1 8.5 Tf 58 291.10000000000014 Td (COPISI e TIPA\) autenticadas com sucesso \(sem mostrar senhas\).) Tj ET
+BT /F1 8.5 Tf 58 280.70000000000016 Td (\225 Conferir se nenhum motorista aparece com nome ou CPF vis\355vel na tela \(regra da) Tj ET
+BT /F1 8.5 Tf 58 270.3000000000002 Td (LGPD\).) Tj ET
+0.08 0.48 0.20 rg
+BT /F2 8.4 Tf 52 258.9000000000002 Td (Entrega esperada: Prints dos testes passando enviados no grupo da equipe para comprovar) Tj ET
+BT /F2 8.4 Tf 52 248.5000000000002 Td (a qualidade na apresenta\347\343o.) Tj ET
+0.98 0.99 1 rg
+40 79.80000000000013 515 151.79999999999998 re f
+0.78 0.84 0.92 RG 0.8 w
+40 79.80000000000013 515 151.79999999999998 re S
+0.15 0.50 0.45 rg
+40 79.80000000000013 5 151.79999999999998 re f
+0.15 0.50 0.45 rg
+BT /F2 9.5 Tf 52 219.6000000000001 Td (CARD 4 [PO & SM \227 DOCUMENTA\307\303O E APRESENTA\307\303O] \227 Atualizar Capa do GitHub) Tj ET
+BT /F2 9.5 Tf 52 208.40000000000012 Td (\(README\) e Montar Apresenta\347\343o Final) Tj ET
+0.28 0.34 0.42 rg
+BT /F2 8.3 Tf 52 197.20000000000013 Td (Quem faz: Kherlysson R. \(PO\) e Oscar Jr. \(SM\)   |   Onde mexer: Arquivo README.md \(raiz) Tj ET
+BT /F2 8.3 Tf 52 186.60000000000014 Td (do projeto\) e Slides / Documento do Desafio) Tj ET
+0.05 0.28 0.52 rg
+BT /F2 8.5 Tf 52 176.00000000000014 Td (Passo a passo simples:) Tj ET
+0.12 0.16 0.24 rg
+BT /F1 8.5 Tf 58 165.50000000000014 Td (\225 Atualizar o texto do arquivo README.md principal do GitHub colocando o nome de) Tj ET
+BT /F1 8.5 Tf 58 155.10000000000014 Td (todos os integrantes da Fusion Squad e o objetivo do projeto.) Tj ET
+BT /F1 8.5 Tf 58 144.70000000000013 Td (\225 Anotar as respostas da reuni\343o com a COPI para atualizar o Documento do Desafio 02) Tj ET
+BT /F1 8.5 Tf 58 134.30000000000013 Td (\(vers\343o 1.3\).) Tj ET
+BT /F1 8.5 Tf 58 123.90000000000012 Td (\225 Reunir os prints do Grafana \(Card 2\) e do QA \(Card 3\) nos slides da apresenta\347\343o) Tj ET
+BT /F1 8.5 Tf 58 113.50000000000011 Td (final.) Tj ET
+0.08 0.48 0.20 rg
+BT /F2 8.4 Tf 52 102.10000000000011 Td (Entrega esperada: README.md com os nomes da equipe atualizado no GitHub e roteiro de) Tj ET
+BT /F2 8.4 Tf 52 91.7000000000001 Td (apresenta\347\343o pronto.) Tj ET
 0.45 0.50 0.58 rg
-BT /F1 8.2 Tf 40 26 Td (Fusion Squad \227 Planejamento da Sprint 3 \(Refinamento Final sem Quebra\)   |   P\341gina 1 de 2) Tj ET
+BT /F1 8 Tf 40 22 Td (Fusion Squad \227 Divis\343o Pr\341tica da Sprint 3 \(Tarefas Simples por \301rea\)   |   P\341gina 1 de 2) Tj ET
 endstream
 endobj
 6 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
 endobj
 7 0 obj
-<< /Length 6842 >>
+<< /Length 1484 >>
 stream
 0.98 0.99 1 rg
-40 567.4 515 227.6 re f
+40 681.4 515 130.6 re f
 0.78 0.84 0.92 RG 0.8 w
-40 567.4 515 227.6 re S
-0.82 0.45 0.02 rg
-40 567.4 5 227.6 re f
-0.82 0.45 0.02 rg
-BT /F2 10.2 Tf 52 780 Td (CARD 3 \227 [BACK-END & QA / TESTES] Detec\347\343o de Sobrepeso na Entrada e) Tj ET
-BT /F2 10.2 Tf 52 766.5 Td (Sa\355da + Testes de Regress\343o) Tj ET
-0.30 0.36 0.45 rg
-BT /F2 8.7 Tf 52 753 Td (Respons\341veis: Lucas Daniel \(QA\) + Equipe Back-end   |   Arquivos-alvo:) Tj ET
-BT /F2 8.7 Tf 52 741 Td (backend/src/services/kpiService.js, backend/tests/sprint2.test.js) Tj ET
-0.10 0.14 0.22 rg
-BT /F1 9 Tf 52 729 Td (Objetivo: Garantir que o alerta de sobrepeso \(> limite_sobrepeso_kg\) seja) Tj ET
-BT /F1 9 Tf 52 716.8 Td (contabilizado tanto na pesagem de Entrada quanto na pesagem final de Sa\355da.) Tj ET
+40 681.4 515 130.6 re S
+0.08 0.52 0.22 rg
+40 681.4 5 130.6 re f
+0.08 0.52 0.22 rg
+BT /F2 9.5 Tf 52 800 Td (CARD 5 [C\323DIGO AVAN\307ADO \227 LIDERAN\307A T\311CNICA] \227 Programa\347\343o das Novas Views) Tj ET
+BT /F2 9.5 Tf 52 788.8 Td (SQL, Timer Autom\341tico e Regra de Sobrepeso) Tj ET
+0.28 0.34 0.42 rg
+BT /F2 8.3 Tf 52 777.5999999999999 Td (Quem faz: Respons\341vel T\351cnico \(Back-end / Banco Central\)   |   Onde mexer:) Tj ET
+BT /F2 8.3 Tf 52 766.9999999999999 Td (database/views_kpis.sql, syncService.js e kpiService.js) Tj ET
 0.05 0.28 0.52 rg
-BT /F2 9 Tf 52 702.5999999999999 Td (Tarefas de Desenvolvimento \(Checklist Trello\):) Tj ET
+BT /F2 8.5 Tf 52 756.3999999999999 Td (Passo a passo simples:) Tj ET
 0.12 0.16 0.24 rg
-BT /F1 8.9 Tf 60 690.0999999999999 Td (1. Atualizar o kpiService.js para verificar sobrepeso tamb\351m nos registros de) Tj ET
-BT /F1 8.9 Tf 60 677.8999999999999 Td (Sa\355da \(2\252 pesagem do caminh\343o carregado\) e retornar o campo adicional) Tj ET
-BT /F1 8.9 Tf 60 665.6999999999998 Td (veiculosComSobrepeso.) Tj ET
-BT /F1 8.9 Tf 60 653.4999999999998 Td (2. Adicionar testes automatizados validando o c\341lculo de percentualPrancha,) Tj ET
-BT /F1 8.9 Tf 60 641.2999999999997 Td (statusPrancha e sobrepeso na sa\355da.) Tj ET
-BT /F1 8.9 Tf 60 629.0999999999997 Td (3. Executar a su\355te completa \(npm test --prefix backend\) comprovando que nenhum) Tj ET
-BT /F1 8.9 Tf 60 616.8999999999996 Td (dos 19 testes anteriores quebrou.) Tj ET
+BT /F1 8.5 Tf 58 745.8999999999999 Td (\225 Programar as novas colunas de % da Prancha e Sobrepeso nas Views do MySQL sem) Tj ET
+BT /F1 8.5 Tf 58 735.4999999999999 Td (quebrar as atuais.) Tj ET
+BT /F1 8.5 Tf 58 725.0999999999999 Td (\225 Programar no Node.js o timer de sincroniza\347\343o autom\341tica \("Modo Ao Vivo"\) e a regra) Tj ET
+BT /F1 8.5 Tf 58 714.6999999999999 Td (de sobrepeso na sa\355da.) Tj ET
 0.08 0.48 0.20 rg
-BT /F2 8.8 Tf 52 602.6999999999996 Td (Crit\351rio de Aceite \(Sem quebrar o que j\341 funciona\): 100% dos testes automatizados) Tj ET
-BT /F2 8.8 Tf 52 590.6999999999996 Td (passando no terminal \(zero falhas de regress\343o\).) Tj ET
-0.98 0.99 1 rg
-40 317.2 515 240.2 re f
-0.78 0.84 0.92 RG 0.8 w
-40 317.2 515 240.2 re S
-0.48 0.20 0.65 rg
-40 317.2 5 240.2 re f
-0.48 0.20 0.65 rg
-BT /F2 10.2 Tf 52 542.4 Td (CARD 4 \227 [FRONT/GRAFANA, PO & SM] Atualiza\347\343o do README Principal do) Tj ET
-BT /F2 10.2 Tf 52 528.9 Td (GitHub, Painel Ao Vivo e Doc v1.3) Tj ET
-0.30 0.36 0.45 rg
-BT /F2 8.7 Tf 52 515.4 Td (Respons\341veis: Jo\343o Victor, Ana Clara, Oscar Jr. \(Front/SM\) e Kherlysson R. \(PO\)  ) Tj ET
-BT /F2 8.7 Tf 52 503.4 Td (|   Arquivos-alvo: README.md \(raiz\), grafana/dashboard-cco-mvp-sprint2.json) Tj ET
-0.10 0.14 0.22 rg
-BT /F1 9 Tf 52 491.4 Td (Objetivo: Deixar a capa do reposit\363rio GitHub e o painel visual prontos para a) Tj ET
-BT /F1 9 Tf 52 479.2 Td (apresenta\347\343o final \340 banca e \340 COPI.) Tj ET
-0.05 0.28 0.52 rg
-BT /F2 9 Tf 52 465 Td (Tarefas de Desenvolvimento \(Checklist Trello\):) Tj ET
-0.12 0.16 0.24 rg
-BT /F1 8.9 Tf 60 452.5 Td (1. Atualizar o README.md principal da raiz do projeto \(que ainda estava com o) Tj ET
-BT /F1 8.9 Tf 60 440.3 Td (texto inicial da Sprint 1\) incluindo arquitetura final, passo a passo de) Tj ET
-BT /F1 8.9 Tf 60 428.1 Td (instala\347\343o, comandos de teste e integrantes da Fusion Squad.) Tj ET
-BT /F1 8.9 Tf 60 415.90000000000003 Td (2. No Grafana, exibir os novos indicadores de % da Prancha \("Na meta" /) Tj ET
-BT /F1 8.9 Tf 60 403.70000000000005 Td ("Abaixo"\) e Total de Ve\355culos com Sobrepeso a partir das novas colunas da View) Tj ET
-BT /F1 8.9 Tf 60 391.50000000000006 Td (SQL.) Tj ET
-BT /F1 8.9 Tf 60 379.30000000000007 Td (3. Consolidar a vers\343o 1.3 do Documento do Desafio 02 ap\363s a reuni\343o de) Tj ET
-BT /F1 8.9 Tf 60 367.1000000000001 Td (alinhamento com a COPI.) Tj ET
-0.08 0.48 0.20 rg
-BT /F2 8.8 Tf 52 352.9000000000001 Td (Crit\351rio de Aceite \(Sem quebrar o que j\341 funciona\): README.md da raiz atualizado) Tj ET
-BT /F2 8.8 Tf 52 340.9000000000001 Td (no GitHub e painel do Grafana com auto-refresh exibindo os indicadores finais.) Tj ET
-0.05 0.28 0.52 rg
-BT /F2 11.8 Tf 40 303.2 Td (2. Resumo de Responsabilidades e Garantia de Estabilidade) Tj ET
-0.75 0.82 0.90 RG 1.2 w
-40 297.2 m 555 297.2 l S
-0.05 0.28 0.52 rg
-40 263.2 515 22 re f
-1 1 1 rg
-BT /F2 8.8 Tf 46 271.2 Td (Card / Melhoria) Tj ET
-BT /F2 8.8 Tf 215 271.2 Td (\301rea / Respons\341veis) Tj ET
-BT /F2 8.8 Tf 360 271.2 Td (Garantia de N\343o-Quebra) Tj ET
-0.97 0.98 1 rg
-40 218.7 515 44.5 re f
-0.82 0.86 0.92 RG 0.6 w
-40 218.7 515 44.5 re S
-210 263.2 m 210 218.7 l S
-355 263.2 m 355 218.7 l S
-0.05 0.28 0.52 rg
-BT /F2 8.4 Tf 46 250.2 Td (Card 1: Views SQL + Norma EMAP) Tj ET
-BT /F2 8.4 Tf 46 238.7 Td (Cap. 9) Tj ET
-0.18 0.24 0.32 rg
-BT /F1 8.4 Tf 215 250.2 Td (Sibelly \(Dados\)) Tj ET
-0.08 0.48 0.20 rg
-BT /F1 8.4 Tf 360 250.2 Td (Apenas adiciona colunas no fim do) Tj ET
-BT /F1 8.4 Tf 360 238.7 Td (SELECT; nenhuma coluna antiga muda) Tj ET
-BT /F1 8.4 Tf 360 227.2 Td (de nome.) Tj ET
-1 1 1 rg
-40 174.2 515 44.5 re f
-0.82 0.86 0.92 RG 0.6 w
-40 174.2 515 44.5 re S
-210 218.7 m 210 174.2 l S
-355 218.7 m 355 174.2 l S
-0.05 0.28 0.52 rg
-BT /F2 8.4 Tf 46 205.7 Td (Card 2: Sincroniza\347\343o Ao Vivo) Tj ET
-BT /F2 8.4 Tf 46 194.2 Td (\(Timer\)) Tj ET
-0.18 0.24 0.32 rg
-BT /F1 8.4 Tf 215 205.7 Td (Tallison, Natan, Paulo) Tj ET
-BT /F1 8.4 Tf 215 194.2 Td (Adriel \(Back-end\)) Tj ET
-0.08 0.48 0.20 rg
-BT /F1 8.4 Tf 360 205.7 Td (Ativado por vari\341vel no .env com) Tj ET
-BT /F1 8.4 Tf 360 194.2 Td (try/catch isolado; rotas atuais n\343o) Tj ET
-BT /F1 8.4 Tf 360 182.7 Td (mudam.) Tj ET
-0.97 0.98 1 rg
-40 141.2 515 33 re f
-0.82 0.86 0.92 RG 0.6 w
-40 141.2 515 33 re S
-210 174.2 m 210 141.2 l S
-355 174.2 m 355 141.2 l S
-0.05 0.28 0.52 rg
-BT /F2 8.4 Tf 46 161.2 Td (Card 3: Sobrepeso) Tj ET
-BT /F2 8.4 Tf 46 149.7 Td (\(Entrada/Sa\355da\) + QA) Tj ET
-0.18 0.24 0.32 rg
-BT /F1 8.4 Tf 215 161.2 Td (Lucas Daniel \(QA\) +) Tj ET
-BT /F1 8.4 Tf 215 149.7 Td (Back-end) Tj ET
-0.08 0.48 0.20 rg
-BT /F1 8.4 Tf 360 161.2 Td (Validado pela su\355te automatizada) Tj ET
-BT /F1 8.4 Tf 360 149.7 Td (npm test \(19+ testes passando\).) Tj ET
-1 1 1 rg
-40 96.69999999999999 515 44.5 re f
-0.82 0.86 0.92 RG 0.6 w
-40 96.69999999999999 515 44.5 re S
-210 141.2 m 210 96.69999999999999 l S
-355 141.2 m 355 96.69999999999999 l S
-0.05 0.28 0.52 rg
-BT /F2 8.4 Tf 46 128.2 Td (Card 4: README Raiz + Grafana) Tj ET
-BT /F2 8.4 Tf 46 116.69999999999999 Td (+ Doc v1.3) Tj ET
-0.18 0.24 0.32 rg
-BT /F1 8.4 Tf 215 128.2 Td (Jo\343o Victor, Ana Clara,) Tj ET
-BT /F1 8.4 Tf 215 116.69999999999999 Td (Oscar Jr., Kherlysson R.) Tj ET
-0.08 0.48 0.20 rg
-BT /F1 8.4 Tf 360 128.2 Td (Atualiza\347\343o de documenta\347\343o e) Tj ET
-BT /F1 8.4 Tf 360 116.69999999999999 Td (adi\347\343o de pain\351is extras sem) Tj ET
-BT /F1 8.4 Tf 360 105.19999999999999 Td (remover os 8 atuais.) Tj ET
+BT /F2 8.4 Tf 52 703.3 Td (Entrega esperada: C\363digo avan\347ado atualizado e entregue pronto para o restante da equipe) Tj ET
+BT /F2 8.4 Tf 52 692.9 Td (apenas visualizar e testar.) Tj ET
 0.45 0.50 0.58 rg
-BT /F1 8.2 Tf 40 26 Td (Fusion Squad \227 Planejamento da Sprint 3 \(Refinamento Final sem Quebra\)   |   P\341gina 2 de 2) Tj ET
+BT /F1 8 Tf 40 22 Td (Fusion Squad \227 Divis\343o Pr\341tica da Sprint 3 \(Tarefas Simples por \301rea\)   |   P\341gina 2 de 2) Tj ET
 endstream
 endobj
 8 0 obj
@@ -253,11 +175,11 @@ xref
 0000000121 00000 n 
 0000000218 00000 n 
 0000000320 00000 n 
-0000006453 00000 n 
-0000006589 00000 n 
-0000013483 00000 n 
+0000007848 00000 n 
+0000007984 00000 n 
+0000009520 00000 n 
 trailer
 << /Size 9 /Root 1 0 R >>
 startxref
-13619
+9656
 %%EOF
