@@ -1,9 +1,10 @@
 -- ============================================================================
--- FUSION SQUAD — VIEWS E PARÂMETROS DE KPIS DO MVP (SPRINT 2)
--- Contempla todos os 6 Indicadores Obrigatórios confirmados pela COPI (Q&A #15):
+-- FUSION SQUAD — VIEWS E PARÂMETROS DE KPIS DO MVP (SPRINT 2 & SPRINT 3)
+-- Contempla todos os 6 Indicadores Obrigatórios confirmados pela COPI (Q&A #15)
+-- e os indicadores de Prancha (Norma EMAP Cap. 9) e Sobrepeso (Figuras A4 e A6):
 -- 1. Quantidade de veículos no giro
 -- 2. Produtividade (t/h)
--- 3. Comparação da produtividade real versus prancha/meta
+-- 3. Comparação da produtividade real versus prancha/meta (% e Status)
 -- 4. Volume realizado em tempo real
 -- 5. Volume manifestado x volume realizado (com alerta automático ao atingir/ultrapassar)
 -- 6. Alertas operacionais (Tempo de giro, Sobrepeso, Prancha e Volume) + Viagens por Placa
@@ -16,7 +17,7 @@ USE fusion_cco;
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS parametros_operacao (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    referencia VARCHAR(60) NOT NULL UNIQUE COMMENT 'Código da operação/navio (ex: NAVIO-2026-01 ou PADRAO)',
+    referencia VARCHAR(60) NOT NULL UNIQUE COMMENT 'Código da operação/navio ou local (ex: PADRAO, BOX-01)',
     descricao VARCHAR(150) NOT NULL DEFAULT 'Operação Padrão CCO',
     volume_manifestado_ton DECIMAL(12, 2) NOT NULL DEFAULT 150.00 COMMENT 'Volume planejado/autorizado em toneladas',
     meta_prancha_ton_hora DECIMAL(10, 2) NOT NULL DEFAULT 40.00 COMMENT 'Meta de produtividade (Prancha) em toneladas/hora',
@@ -26,7 +27,7 @@ CREATE TABLE IF NOT EXISTS parametros_operacao (
     atualizado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Insere parâmetros padrão caso ainda não existam
+-- Insere parâmetros padrão e referências da Norma EMAP Cap. 9 (Figura A4 do Desafio 02)
 INSERT INTO parametros_operacao (
     referencia,
     descricao,
@@ -35,16 +36,14 @@ INSERT INTO parametros_operacao (
     limite_atencao_min,
     limite_critico_min,
     limite_sobrepeso_kg
-) VALUES (
-    'PADRAO',
-    'Parâmetros Operacionais Padrão do MVP — CCO COPI',
-    150.00,
-    40.00,
-    60,
-    120,
-    45000.00
-)
+) VALUES
+    ('PADRAO', 'Parâmetros Operacionais Consolidados — CCO COPI', 150.00, 40.00, 60, 120, 45000.00),
+    ('EMAP-BERCO-99', 'Norma EMAP Cap. 9 — Berço 99 (Fertilizantes - 2 ternos)', 4500.00, 310.00, 60, 120, 45000.00),
+    ('EMAP-BERCO-101', 'Norma EMAP Cap. 9 — Berço 101 (Carvão mineral - mecanizado)', 6500.00, 458.00, 60, 120, 45000.00),
+    ('EMAP-BERCO-102', 'Norma EMAP Cap. 9 — Berço 102 (Trigo e arroz - 2 ternos)', 3000.00, 280.00, 60, 120, 45000.00),
+    ('EMAP-EXPEDICAO', 'Norma EMAP Cap. 9 — Expedição Rodoviária (Armazém Porto)', 4200.00, 300.00, 60, 120, 45000.00)
 ON DUPLICATE KEY UPDATE
+    descricao = VALUES(descricao),
     volume_manifestado_ton = VALUES(volume_manifestado_ton),
     meta_prancha_ton_hora = VALUES(meta_prancha_ton_hora),
     limite_atencao_min = VALUES(limite_atencao_min),
@@ -111,7 +110,8 @@ ORDER BY viagens_concluidas DESC, volume_realizado_ton DESC;
 
 -- ----------------------------------------------------------------------------
 -- 4. View: vw_movimentacao_por_local
--- Agrupa veículos no giro, viagens concluídas e volume por Box/Local.
+-- Agrupa veículos no giro, viagens concluídas, volume e desempenho de prancha por Box/Local.
+-- (Mantém todas as colunas originais e adiciona produtividade, prancha e % no final)
 -- ----------------------------------------------------------------------------
 CREATE OR REPLACE VIEW vw_movimentacao_por_local AS
 SELECT
@@ -130,7 +130,36 @@ SELECT
     ROUND(
         SUM(CASE WHEN m.tipo_movimentacao = 'Saída' THEN m.peso_movimentado ELSE 0 END) / 1000,
         2
-    ) AS volume_realizado_ton
+    ) AS volume_realizado_ton,
+    ROUND(
+        (SUM(CASE WHEN m.tipo_movimentacao = 'Saída' THEN m.peso_movimentado ELSE 0 END) / 1000)
+        / GREATEST(
+            TIMESTAMPDIFF(MINUTE, MIN(m.data_movimentacao), MAX(m.data_movimentacao)) / 60.0,
+            1.0
+        ),
+        2
+    ) AS produtividade_ton_hora,
+    15.00 AS meta_prancha_ton_hora,
+    ROUND(
+        (
+            (SUM(CASE WHEN m.tipo_movimentacao = 'Saída' THEN m.peso_movimentado ELSE 0 END) / 1000)
+            / GREATEST(
+                TIMESTAMPDIFF(MINUTE, MIN(m.data_movimentacao), MAX(m.data_movimentacao)) / 60.0,
+                1.0
+            )
+        ) / 15.00 * 100,
+        1
+    ) AS percentual_prancha,
+    CASE
+        WHEN (
+            (SUM(CASE WHEN m.tipo_movimentacao = 'Saída' THEN m.peso_movimentado ELSE 0 END) / 1000)
+            / GREATEST(
+                TIMESTAMPDIFF(MINUTE, MIN(m.data_movimentacao), MAX(m.data_movimentacao)) / 60.0,
+                1.0
+            )
+        ) >= 15.00 THEN 'Na meta'
+        ELSE 'Abaixo da meta'
+    END AS status_prancha
 FROM movimentacoes_rodoviarias m
 WHERE m.status IN (1, 2)
 GROUP BY COALESCE(m.local_operacao, 'Não informado')
@@ -139,6 +168,7 @@ ORDER BY local_operacao ASC;
 -- ----------------------------------------------------------------------------
 -- 5. View: vw_kpis_operacionais
 -- Consolida os 6 KPIs obrigatórios do MVP + Alerta de Volume Manifestado x Realizado
+-- + Novas colunas aditivas: percentual_prancha, status_prancha, veiculos_com_sobrepeso, ultima_atualizacao
 -- ----------------------------------------------------------------------------
 CREATE OR REPLACE VIEW vw_kpis_operacionais AS
 SELECT
@@ -172,10 +202,31 @@ SELECT
         ),
         2
     ) AS produtividade_ton_hora,
-    p.meta_prancha_ton_hora
+    p.meta_prancha_ton_hora,
+    ROUND(
+        (
+            (COALESCE(SUM(CASE WHEN m.tipo_movimentacao = 'Saída' THEN m.peso_movimentado ELSE 0 END), 0) / 1000)
+            / GREATEST(
+                TIMESTAMPDIFF(MINUTE, MIN(m.data_movimentacao), MAX(m.data_movimentacao)) / 60.0,
+                1.0
+            )
+        ) / NULLIF(p.meta_prancha_ton_hora, 0) * 100,
+        1
+    ) AS percentual_prancha,
+    CASE
+        WHEN (
+            (COALESCE(SUM(CASE WHEN m.tipo_movimentacao = 'Saída' THEN m.peso_movimentado ELSE 0 END), 0) / 1000)
+            / GREATEST(
+                TIMESTAMPDIFF(MINUTE, MIN(m.data_movimentacao), MAX(m.data_movimentacao)) / 60.0,
+                1.0
+            )
+        ) >= p.meta_prancha_ton_hora THEN 'Na meta'
+        ELSE 'Abaixo da meta'
+    END AS status_prancha,
+    (SELECT COUNT(*) FROM vw_veiculos_no_giro WHERE nivel_alerta LIKE '%Sobrepeso%') AS veiculos_com_sobrepeso,
+    DATE_FORMAT(NOW(), '%H:%i:%s') AS ultima_atualizacao
 FROM parametros_operacao p
 LEFT JOIN movimentacoes_rodoviarias m
     ON m.status IN (1, 2)
 WHERE p.referencia = 'PADRAO'
 GROUP BY p.id, p.referencia, p.volume_manifestado_ton, p.meta_prancha_ton_hora;
-
