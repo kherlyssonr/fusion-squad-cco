@@ -48,7 +48,9 @@ cp .env.example .env
 | `npm start` | Inicia o servidor em modo produção. |
 | `npm test` | Executa a suíte completa com **19 testes automatizados** (Sprints 1 e 2). |
 | `npm run test:auth` | Testa a autenticação OAuth2 das unidades `VM`, `COPISI` e `TIPA` na homologação. |
+| `npm run test:api` | Testa a geração do Token OAuth2 + chamada no endpoint de Movimentação Rodoviária. |
 | `npm run db:setup` | Cria o banco `fusion_cco`, tabelas, as **4 Views de KPIs** e insere dados de teste. |
+| `npm run demo:live` | Simula a operação em tempo real no MySQL para demonstração ao vivo no Grafana. |
 
 ---
 
@@ -69,15 +71,20 @@ cp .env.example .env
 
 ---
 
-## Documentação Técnica (`docs/` e `database/`)
-- **Sprint 1:**
-  - [Relatório Geral da Sprint 1 (PDF)](./docs/Resumo-Backend-Sprint1-FusionSquad.pdf) | [Versão Markdown](./docs/Resumo-Backend-Sprint1-FusionSquad.md)
-  - [Fluxo de Autenticação iPort e Diagnóstico](./docs/fluxo-autenticacao-iport.md)
-  - [Mapa de Campos da API e Relação com KPIs](./docs/mapa-campos-api-kpis.md)
+## Documentação Técnica (`docs/`, `database/` e `grafana/`)
+- **Documentação Técnica Ativa:**
+  - [Índice Geral da Documentação (`docs/README.md`)](./docs/README.md)
+  - [Fluxo de Autenticação iPort (`OAuth2`)](./docs/fluxo-autenticacao-iport.md)
+  - [Mapa de Campos da API e Fórmulas dos KPIs](./docs/mapa-campos-api-kpis.md)
   - [MVP Confirmado e Pendências Técnicas](./docs/mvp-e-pendencias-tecnicas.md)
   - [Checklist de Cenários de Teste (QA)](./docs/checklist-qa-integracao.md)
   - [Exemplo Oficial de Retorno Sanitizado (JSON)](./docs/exemplo-resposta-movimentacao-sanitizado.json)
-- **Sprint 2:**
-  - [Planejamento da Sprint 2 (PDF)](./docs/Planejamento-Sprint2-FusionSquad.pdf) | [Versão Markdown](./docs/Planejamento-Sprint2-FusionSquad.md)
-  - [Relatório de Entregas da Sprint 2 (PDF)](./docs/Relatorio-Entregas-Sprint2-FusionSquad.pdf) | [Versão Markdown](./docs/Relatorio-Entregas-Sprint2-FusionSquad.md)
-  - [Documentação do Banco de Dados e Views do Grafana](./database/README.md)
+  - [Documentação do Banco de Dados e Views](./database/README.md)
+  - [Guia de Importação do Painel Grafana](./grafana/README.md)
+- **Relatórios e Alinhamentos Executivos (PDF):**
+  - [Checklist Final de Validação com a COPI (PDF)](./docs/Pendencias-Tecnicas-para-COPI-FusionSquad.pdf)
+  - [Diagnóstico Geral do Desafio 02 v1.2 (PDF)](./docs/Diagnostico-Estado-Atual-Desafio02-FusionSquad.pdf)
+  - [Planejamento da Sprint 3 (PDF)](./docs/Planejamento-Sprint3-FusionSquad.pdf)
+  - [Relatório de Entregas da Sprint 2 (PDF)](./docs/Relatorio-Entregas-Sprint2-FusionSquad.pdf)
+  - [Planejamento da Sprint 2 (PDF)](./docs/Planejamento-Sprint2-FusionSquad.pdf)
+  - [Relatório Geral da Sprint 1 (PDF)](./docs/Resumo-Backend-Sprint1-FusionSquad.pdf)
