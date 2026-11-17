@@ -321,7 +321,7 @@
             "properties": [
               {
                 "id": "custom.cellOptions",
-                "value": { "type": "color-background" }
+                "value": { "type": "color-text" }
               },
               {
                 "id": "custom.align",
@@ -333,10 +333,10 @@
                   {
                     "type": "value",
                     "options": {
-                      "Normal": { "color": "green", "index": 0, "text": "Normal" },
-                      "Atenção": { "color": "orange", "index": 1, "text": "Atenção" },
-                      "Crítico": { "color": "red", "index": 2, "text": "Crítico" },
-                      "Crítico (Sobrepeso)": { "color": "dark-red", "index": 3, "text": "Sobrepeso Crítico" }
+                      "Normal": { "color": "green", "index": 0, "text": "● Normal" },
+                      "Atenção": { "color": "yellow", "index": 1, "text": "● Atenção" },
+                      "Crítico": { "color": "red", "index": 2, "text": "● Crítico" },
+                      "Crítico (Sobrepeso)": { "color": "dark-red", "index": 3, "text": "● Crítico (Sobrepeso)" }
                     }
                   }
                 ]
