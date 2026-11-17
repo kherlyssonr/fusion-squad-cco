@@ -538,6 +538,16 @@
         "showHeader": true,
         "cellHeight": "sm"
       }
+    },
+    {
+      "id": 11,
+      "title": "Legenda Operacional e Critérios de Criticidade (Referência Rápida CCO)",
+      "type": "text",
+      "gridPos": { "h": 6, "w": 24, "x": 0, "y": 21 },
+      "options": {
+        "mode": "markdown",
+        "content": "| Indicador / Painel | Status Normal (Verde) | Status Atenção (Amarelo / Laranja) | Status Crítico (Vermelho) | Origem da Regra |\n| :--- | :--- | :--- | :--- | :--- |\n| **Status do Veículo no Giro (`●`)** | `● Normal`: Tempo `< 60 min` e Peso `<= 45 t` | `● Atenção`: Tempo entre `60 e 119 min` | `● Crítico`: Tempo `>= 120 min` ou `Sobrepeso > 45 t` | **Critério Provisório** *(Configurável em `parametros_operacao`)* |\n| **Produtividade vs. Prancha (`t/h`)** | **Na meta:** `>= 100%` da Prancha (`>= 40 t/h`) | **Atenção:** `70% a 99%` da Prancha (`28 a 39,9 t/h`) | **Abaixo da meta:** `< 70%` da Prancha (`< 28 t/h`) | **Fórmula Oficial** *(Doc. Desafio 02 / Norma EMAP Cap. 9)* |\n| **Controle de Volume (Manifesto `150 t`)** | **NORMAL:** Volume `< 90%` do Manifesto (`< 135 t`) | **ATENÇÃO:** Volume entre `90% e 99%` (`135 a 149,9 t`) | **CRÍTICO:** Volume `>= 100%` atingido/ultrapassado (`>= 150 t`) | **Regra Oficial Q&A #15** *(Escala de 150 t provisória para MVP)* |\n| **Veículos em Alerta / Sobrepeso** | `0 veículos` em alerta ou sobrepeso | `1 veículo` em estado de atenção/alerta | `>= 2 veículos` em alerta ou `>= 1` com sobrepeso (`> 45.000 kg`) | **Critério Provisório** *(Sujeito a validação final com o CCO COPI)* |\n\n**Atualização dos Dados:** Painel atualizado automaticamente a cada **10 segundos** a partir do banco MySQL (`fusion_cco`), integrando os eventos de Entrada, Pesagem e Saída da API iPort Solutions (`/IntegracaoMovimentacaoRodoviaria`, unidades `VM`, `COPISI` e `TIPA`). Registros com `Status = 3 (Cancelado)` são descartados automaticamente dos cálculos."
+      }
     }
   ],
   "refresh": "10s",
