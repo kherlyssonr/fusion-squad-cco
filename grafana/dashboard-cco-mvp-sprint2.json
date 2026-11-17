@@ -34,7 +34,7 @@
   "panels": [
     {
       "id": 1,
-      "title": "🚛 Veículos no Giro Agora",
+      "title": "Veículos no Giro Agora",
       "type": "stat",
       "gridPos": { "h": 5, "w": 3, "x": 0, "y": 0 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -75,7 +75,7 @@
     },
     {
       "id": 2,
-      "title": "⚠️ Veículos em Alerta",
+      "title": "Veículos em Alerta",
       "type": "stat",
       "gridPos": { "h": 5, "w": 3, "x": 3, "y": 0 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -118,7 +118,7 @@
     },
     {
       "id": 3,
-      "title": "⚖️ Veículos com Sobrepeso",
+      "title": "Veículos com Sobrepeso",
       "type": "stat",
       "gridPos": { "h": 5, "w": 3, "x": 6, "y": 0 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -204,7 +204,7 @@
     },
     {
       "id": 5,
-      "title": "📦 Volume Realizado (t) vs Manifestado (150 t)",
+      "title": "Volume Realizado (t) vs Manifestado (150 t)",
       "type": "gauge",
       "gridPos": { "h": 5, "w": 5, "x": 14, "y": 0 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -248,7 +248,7 @@
     },
     {
       "id": 6,
-      "title": "🛡️ Controle de Volume (Realizado x Manifestado)",
+      "title": "Controle de Volume (Realizado x Manifestado)",
       "type": "stat",
       "gridPos": { "h": 5, "w": 5, "x": 19, "y": 0 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -270,8 +270,8 @@
               "type": "value",
               "options": {
                 "NORMAL": { "color": "green", "index": 0, "text": "✔ NORMAL (Dentro do Manifesto)" },
-                "ATENÇÃO: VOLUME PRÓXIMO DO MANIFESTADO (>= 90%)": { "color": "orange", "index": 1, "text": "⚠ ATENÇÃO (>= 90% Manifestado)" },
-                "CRÍTICO: VOLUME MANIFESTADO ATINGIDO/ULTRAPASSADO": { "color": "red", "index": 2, "text": "🚨 CRÍTICO: MANIFESTO ATINGIDO!" }
+                "ATENÇÃO: VOLUME PRÓXIMO DO MANIFESTADO (>= 90%)": { "color": "orange", "index": 1, "text": "ATENÇÃO (>= 90% Manifestado)" },
+                "CRÍTICO: VOLUME MANIFESTADO ATINGIDO/ULTRAPASSADO": { "color": "red", "index": 2, "text": "CRÍTICO: MANIFESTO ATINGIDO!" }
               }
             }
           ],
@@ -335,8 +335,8 @@
                     "options": {
                       "Normal": { "color": "green", "index": 0, "text": "✔ Normal" },
                       "Atenção": { "color": "orange", "index": 1, "text": "⚠ Atenção" },
-                      "Crítico": { "color": "red", "index": 2, "text": "🚨 Crítico" },
-                      "Crítico (Sobrepeso)": { "color": "dark-red", "index": 3, "text": "⚖️ Sobrepeso Crítico" }
+                      "Crítico": { "color": "red", "index": 2, "text": "Crítico" },
+                      "Crítico (Sobrepeso)": { "color": "dark-red", "index": 3, "text": "Sobrepeso Crítico" }
                     }
                   }
                 ]
@@ -380,7 +380,7 @@
     },
     {
       "id": 8,
-      "title": "📊 Movimentação e Volume por Etapa / Box",
+      "title": "Movimentação e Volume por Etapa / Box",
       "type": "barchart",
       "gridPos": { "h": 9, "w": 9, "x": 15, "y": 5 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
