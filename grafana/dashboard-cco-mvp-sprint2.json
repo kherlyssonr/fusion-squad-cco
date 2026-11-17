@@ -34,7 +34,7 @@
   "panels": [
     {
       "id": 1,
-      "title": "🚛 Veículos no Giro Agora",
+      "title": "Veículos no Giro Agora",
       "type": "stat",
       "gridPos": { "h": 5, "w": 3, "x": 0, "y": 0 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -75,7 +75,7 @@
     },
     {
       "id": 2,
-      "title": "⚠️ Veículos em Alerta",
+      "title": "Veículos em Alerta",
       "type": "stat",
       "gridPos": { "h": 5, "w": 3, "x": 3, "y": 0 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -118,7 +118,7 @@
     },
     {
       "id": 3,
-      "title": "⚖️ Veículos com Sobrepeso",
+      "title": "Veículos com Sobrepeso",
       "type": "stat",
       "gridPos": { "h": 5, "w": 3, "x": 6, "y": 0 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -160,7 +160,7 @@
     },
     {
       "id": 4,
-      "title": "⚡ Produtividade Real (t/h) vs Prancha (40 t/h)",
+      "title": "Produtividade Real (t/h) vs Prancha (40 t/h)",
       "type": "gauge",
       "gridPos": { "h": 5, "w": 5, "x": 9, "y": 0 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -204,7 +204,7 @@
     },
     {
       "id": 5,
-      "title": "📦 Volume Realizado (t) vs Manifestado (150 t)",
+      "title": "Volume Realizado (t) vs Manifestado (150 t)",
       "type": "gauge",
       "gridPos": { "h": 5, "w": 5, "x": 14, "y": 0 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -248,7 +248,7 @@
     },
     {
       "id": 6,
-      "title": "🛡️ Controle de Volume (Realizado x Manifestado)",
+      "title": "Controle de Volume (Realizado x Manifestado)",
       "type": "stat",
       "gridPos": { "h": 5, "w": 5, "x": 19, "y": 0 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -269,9 +269,9 @@
             {
               "type": "value",
               "options": {
-                "NORMAL": { "color": "green", "index": 0, "text": "✔ NORMAL (Dentro do Manifesto)" },
-                "ATENÇÃO: VOLUME PRÓXIMO DO MANIFESTADO (>= 90%)": { "color": "orange", "index": 1, "text": "⚠ ATENÇÃO (>= 90% Manifestado)" },
-                "CRÍTICO: VOLUME MANIFESTADO ATINGIDO/ULTRAPASSADO": { "color": "red", "index": 2, "text": "🚨 CRÍTICO: MANIFESTO ATINGIDO!" }
+                "NORMAL": { "color": "green", "index": 0, "text": "NORMAL (Dentro do Manifesto)" },
+                "ATENÇÃO: VOLUME PRÓXIMO DO MANIFESTADO (>= 90%)": { "color": "orange", "index": 1, "text": "ATENÇÃO (>= 90% Manifestado)" },
+                "CRÍTICO: VOLUME MANIFESTADO ATINGIDO/ULTRAPASSADO": { "color": "red", "index": 2, "text": "CRÍTICO: MANIFESTO ATINGIDO!" }
               }
             }
           ],
@@ -299,7 +299,7 @@
     },
     {
       "id": 7,
-      "title": "📋 Monitoramento em Tempo Real — Veículos no Giro (Pátio CCO)",
+      "title": "Monitoramento em Tempo Real — Veículos no Giro (Pátio CCO)",
       "type": "table",
       "gridPos": { "h": 9, "w": 15, "x": 0, "y": 5 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -380,7 +380,7 @@
     },
     {
       "id": 8,
-      "title": "📊 Movimentação e Volume por Etapa / Box",
+      "title": "Movimentação e Volume por Etapa / Box",
       "type": "barchart",
       "gridPos": { "h": 9, "w": 9, "x": 15, "y": 5 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -406,7 +406,7 @@
     },
     {
       "id": 9,
-      "title": "🔄 Quantidade de Viagens (Giros) e Volume por Placa",
+      "title": "Quantidade de Viagens (Giros) e Volume por Placa",
       "type": "table",
       "gridPos": { "h": 7, "w": 12, "x": 0, "y": 14 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -459,7 +459,7 @@
     },
     {
       "id": 10,
-      "title": "⚓ Desempenho de Prancha por Box / Local (Referência CCO)",
+      "title": "Desempenho de Prancha por Box / Local (Referência CCO)",
       "type": "table",
       "gridPos": { "h": 7, "w": 12, "x": 12, "y": 14 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -493,8 +493,8 @@
                   {
                     "type": "value",
                     "options": {
-                      "Na meta": { "color": "green", "index": 0, "text": "✔ Na meta (>= 100%)" },
-                      "Abaixo da meta": { "color": "orange", "index": 1, "text": "⚠ Abaixo (< 100%)" }
+                      "Na meta": { "color": "green", "index": 0, "text": "Na meta (>= 100%)" },
+                      "Abaixo da meta": { "color": "orange", "index": 1, "text": "Abaixo (< 100%)" }
                     }
                   }
                 ]
