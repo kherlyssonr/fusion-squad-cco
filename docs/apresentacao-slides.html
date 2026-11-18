@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Apresentação Final — Fusion Squad (CCO / COPI / iPort)</title>
+<style>
+  @page {
+    size: 13.333in 7.5in;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #060d1a;
+    color: #f8fafc;
+    overflow-x: hidden;
+  }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0b1528 0%, #0f2342 60%, #0a192f 100%);
+    padding: 46px 60px 58px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+    margin: 0 auto 24px auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    border: 1px solid rgba(56, 189, 248, 0.15);
+  }
+  @media print {
+    body { background: #0b1528; }
+    .slide {
+      margin: 0;
+      border: none;
+      box-shadow: none;
+      width: 13.333in;
+      height: 7.5in;
+    }
+    .nav-controls { display: none !important; }
+  }
+  /* Decorative top bar */
+  .slide::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #0284c7, #38bdf8, #10b981, #f59e0b);
+  }
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+  .badge-top {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .slide-title {
+    font-size: 31px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+  }
+  .slide-subtitle {
+    font-size: 15px;
+    color: #94a3b8;
+    margin-top: 3px;
+  }
+  .speaker-pill {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    padding: 8px 14px;
+    border-radius: 10px;
+    text-align: right;
+    font-size: 12px;
+    color: #cbd5e1;
+    white-space: nowrap;
+  }
+  .speaker-pill strong {
+    color: #38bdf8;
+    display: block;
+    font-size: 13px;
+  }
+  .slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+  }
+  .slide-footer {
+    position: absolute;
+    bottom: 16px;
+    left: 60px;
+    right: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #64748b;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    padding-top: 10px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .card-accent-blue { border-left: 5px solid #38bdf8; }
+  .card-accent-green { border-left: 5px solid #10b981; }
+  .card-accent-yellow { border-left: 5px solid #f59e0b; }
+  .card-accent-red { border-left: 5px solid #ef4444; }
+  .card-accent-purple { border-left: 5px solid #a855f7; }
+  .card h3 {
+    font-size: 18px;
+    color: #f8fafc;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #cbd5e1;
+  }
+  .card ul {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .highlight-box {
+    background: linear-gradient(90deg, rgba(2, 132, 199, 0.22), rgba(16, 185, 129, 0.15));
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 12px;
+    padding: 15px 22px;
+    font-size: 15px;
+    color: #f1f5f9;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: rgba(15, 23, 42, 0.75);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  table.data-table th {
+    background: rgba(2, 132, 199, 0.35);
+    color: #38bdf8;
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  }
+  table.data-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    color: #e2e8f0;
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .tag-green { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+  .tag-yellow { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+  .tag-red { background: rgba(239, 68, 68, 0.22); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.5); }
+  .tag-blue { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
+  code {
+    font-family: 'Consolas', monospace;
+    background: rgba(255,255,255,0.09);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #7dd3fc;
+    font-size: 12.5px;
+  }
+  /* Arch flow */
+  .arch-flow {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr 40px 1fr 40px 1fr;
+    align-items: center;
+    margin: 6px 0;
+  }
+  .arch-step {
+    background: rgba(15, 23, 42, 0.9);
+    border: 2px solid rgba(56, 189, 248, 0.4);
+    border-radius: 14px;
+    padding: 18px 16px;
+    height: 100%;
+  }
+  .arch-arrow {
+    text-align: center;
+    font-size: 26px;
+    color: #38bdf8;
+    font-weight: bold;
+  }
+  /* Grafana Mockup */
+  .grafana-mock {
+    background: #111217;
+    border: 1px solid #2c3235;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gf-panel {
+    background: #181b1f;
+    border: 1px solid #2c3235;
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .gf-title {
+    font-size: 11px;
+    color: #9fa7b3;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .gf-stat {
+    font-size: 26px;
+    font-weight: 800;
+  }
+  .nav-controls {
+    position: fixed;
+    bottom: 18px;
+    right: 24px;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: #cbd5e1;
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+
+<div class="nav-controls">Use <b>PgDn / PgUp</b> ou role a página | Pressione <b>F11</b> para Tela Cheia</div>
+
+<!-- ==================== SLIDE 1: CAPA ==================== -->
+<section class="slide" id="slide-1">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <span class="badge-top">Desafio 02 — COPI / iPort Solutions • Porto do Itaqui (EMAP)</span>
+    <span class="tag tag-green">MVP Integrado • Sprints 1, 2 e 3 Concluídas</span>
+  </div>
+
+  <div style="margin: auto 0;">
+    <div style="font-size: 17px; color: #38bdf8; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px;">
+      FUSION SQUAD — PROGRAMA JOVEM TECH
+    </div>
+    <h1 style="font-size: 46px; font-weight: 900; line-height: 1.12; color: #ffffff; max-width: 1020px; margin-bottom: 18px;">
+      Monitoramento Operacional em Tempo Real do Giro de Veículos (CCO)
+    </h1>
+    <p style="font-size: 19px; color: #cbd5e1; max-width: 920px; line-height: 1.5; margin-bottom: 28px;">
+      Centralização automatizada das movimentações rodoviárias do <b>iPort (COPI)</b>, cálculo de KPIs e Prancha (Norma EMAP) no <b>MySQL 8.0</b> e alertas inteligentes em tempo real no <b>Grafana</b>.
+    </p>
+
+    <div class="grid-3" style="margin-top: 10px;">
+      <div class="card card-accent-blue" style="padding: 14px 18px;">
+        <h3 style="font-size:15px; color:#38bdf8;">🎯 Produto & Gestão Ágil</h3>
+        <p style="font-size:13.5px;"><b>PO:</b> Kherlysson R.<br><b>Scrum Master:</b> Oscar Jr.</p>
+      </div>
+      <div class="card card-accent-green" style="padding: 14px 18px;">
+        <h3 style="font-size:15px; color:#34d399;">⚙️ Back-end, Dados & QA</h3>
+        <p style="font-size:13.5px;"><b>Back-end:</b> Tallison, Natan, Paulo Adriel<br><b>Dados:</b> Sibelly &nbsp;|&nbsp; <b>QA:</b> Lucas Daniel</p>
+      </div>
+      <div class="card card-accent-yellow" style="padding: 14px 18px;">
+        <h3 style="font-size:15px; color:#fbbf24;">📊 Front-end & Painel Grafana</h3>
+        <p style="font-size:13.5px;"><b>Dashboard CCO:</b> João Victor, Ana Clara e Oscar Jr.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Fusion Squad • Monitoramento Operacional do CCO (COPI / iPort)</span>
+    <span>Slide 01 / 10</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 2: O PROBLEMA ==================== -->
+<section class="slide" id="slide-2">
+  <div class="slide-header">
+    <div>
+      <span class="badge-top">Contexto & Dor Operacional</span>
+      <h2 class="slide-title">O Desafio do Centro de Controle Operacional (CCO)</h2>
+      <p class="slide-subtitle">Por que o monitoramento em tempo real do giro rodoviário é crítico para a operação da COPI?</p>
+    </div>
+    <div class="speaker-pill">Apresentação sugerida:<strong>Kherlysson R. (PO)</strong>⏱️ 45 segundos</div>
+  </div>
+
+  <div class="slide-content">
+    <div class="grid-3">
+      <div class="card card-accent-red">
+        <h3>🚛 1. Visibilidade do Pátio e Boxes</h3>
+        <p>Nas unidades <b>VM, COPISI e TIPA</b>, dezenas de veículos entram e saem continuamente. Sem consolidação automática de <code>Entrada</code> x <code>Saída</code> por Ticket, é difícil identificar rápido quais caminhões estão retidos no pátio.</p>
+      </div>
+      <div class="card card-accent-yellow">
+        <h3>⏱️ 2. Produtividade vs. Prancha</h3>
+        <p>A API fornece apenas eventos brutos de pesagem. O CCO precisa saber instantaneamente se o ritmo atual (<b>t/h</b>) está atingindo a <b>Prancha da Norma EMAP (Cap. 9)</b> ou se há gargalo no Box.</p>
+      </div>
+      <div class="card card-accent-purple">
+        <h3>🚨 3. Risco de Exceder o Manifesto</h3>
+        <p>A operação não pode movimentar carga acima do volume autorizado na <b>DI / BL (Volume Manifestado)</b>. O CCO precisa de um <b>alerta crítico imediato</b> assim que <code>Volume Realizado >= Manifestado</code>.</p>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <b>🎯 Diretriz Confirmada com a COPI (Q&A Desafio 02):</b> O operador do CCO não deve perder tempo preenchendo telas de cadastro manual. A solução deve ser um <b>Painel de Monitoramento Ativo no Grafana</b>, atualizado sozinho em tempo real, com filtros rápidos e semáforo visual de anomalias.
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Fusion Squad • Desafio 02 — Monitoramento em Tempo Real do Giro de Veículos</span>
+    <span>Slide 02 / 10</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 3: ARQUITETURA ==================== -->
+<section class="slide" id="slide-3">
+  <div class="slide-header">
+    <div>
+      <span class="badge-top">Visão Geral da Engenharia</span>
+      <h2 class="slide-title">Arquitetura da Solução Ponta a Ponta</h2>
+      <p class="slide-subtitle">Pipeline automatizado conectando a API iPort ao painel de tomada de decisão do CCO</p>
+    </div>
+    <div class="speaker-pill">Apresentação sugerida:<strong>Oscar Jr. (SM) & Tallison (Back)</strong>⏱️ 1 minuto</div>
+  </div>
+
+  <div class="slide-content">
+    <div class="arch-flow">
+      <div class="arch-step">
+        <span class="tag tag-blue">1. Fonte Externa</span>
+        <h3 style="margin-top:8px; font-size:17px; color:#38bdf8;">API iPort (COPI)</h3>
+        <p style="font-size:13px; color:#cbd5e1; margin-top:6px;">
+          • IdentityServer OAuth2<br>
+          • Unidades: <b>VM, COPISI, TIPA</b><br>
+          • Endpoint: <code>MovimentacaoRodoviaria</code><br>
+          • Eventos: Entrada (1) e Saída (2)
+        </p>
+      </div>
+      <div class="arch-arrow">➔</div>
+      <div class="arch-step" style="border-color:#10b981;">
+        <span class="tag tag-green">2. Back-end Integrador</span>
+        <h3 style="margin-top:8px; font-size:17px; color:#34d399;">Node.js + Express</h3>
+        <p style="font-size:13px; color:#cbd5e1; margin-top:6px;">
+          • Cache inteligente de Token<br>
+          • Trava de segurança de <b>48h</b><br>
+          • <b>Sanitização LGPD</b> em memória<br>
+          • Rotina Sync + Contingência
+        </p>
+      </div>
+      <div class="arch-arrow">➔</div>
+      <div class="arch-step" style="border-color:#f59e0b;">
+        <span class="tag tag-yellow">3. Persistência & KPIs</span>
+        <h3 style="margin-top:8px; font-size:17px; color:#fbbf24;">MySQL 8.0 (fusion_cco)</h3>
+        <p style="font-size:13px; color:#cbd5e1; margin-top:6px;">
+          • Upsert idempotente por Ticket<br>
+          • Tabela <code>parametros_operacao</code><br>
+          • <b>4 Views SQL</b> de alto desempenho<br>
+          • Histórico <code>logs_sincronizacao</code>
+        </p>
+      </div>
+      <div class="arch-arrow">➔</div>
+      <div class="arch-step" style="border-color:#a855f7;">
+        <span class="tag tag-red">4. Visualização CCO</span>
+        <h3 style="margin-top:8px; font-size:17px; color:#c084fc;">Dashboard Grafana</h3>
+        <p style="font-size:13px; color:#cbd5e1; margin-top:6px;">
+          • Conexão direta ao MySQL<br>
+          • Auto-refresh a cada <b>5s</b><br>
+          • <b>8 Painéis</b> (Cards, Gauges, Box e Tabelas Coloridas)
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-accent-blue" style="padding:14px 18px;">
+        <h3 style="font-size:15px;">🔌 API REST Completa no Back-end (10 Endpoints)</h3>
+        <p style="font-size:13px;">Rotas dedicadas para Saúde (<code>/health</code>, <code>/health/db</code>), Token (<code>/api/auth/token</code>), Consultas iPort (<code>/entradas</code>, <code>/saidas</code>), Sincronização (<code>/sincronizar</code>) e Resumo Executivo (<code>/api/kpis/resumo</code>).</p>
+      </div>
+      <div class="card card-accent-green" style="padding:14px 18px;">
+        <h3 style="font-size:15px;">🔄 Resiliência Operacional (Modo Contingência + Simulador)</h3>
+        <p style="font-size:13px;">Arquitetura preparada para operar com dados ao vivo da API da COPI ou com lote de contingência realista quando o link externo de homologação estiver em manutenção.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Fusion Squad • Arquitetura Node.js + MySQL 8.0 + Grafana</span>
+    <span>Slide 03 / 10</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 4: OAUTH2 & LGPD ==================== -->
+<section class="slide" id="slide-4">
+  <div class="slide-header">
+    <div>
+      <span class="badge-top">Back-end & Segurança da Informação</span>
+      <h2 class="slide-title">Autenticação OAuth2 Multi-Unidade e Proteção LGPD</h2>
+      <p class="slide-subtitle">Conformidade rigorosa com o Manual de Token da COPI e a Lei Geral de Proteção de Dados</p>
+    </div>
+    <div class="speaker-pill">Apresentação sugerida:<strong>Natan & Paulo Adriel (Back-end)</strong>⏱️ 1 minuto</div>
+  </div>
+
+  <div class="slide-content">
+    <div class="grid-2">
+      <div class="card card-accent-green">
+        <h3>🔐 1. OAuth2 Homologado nas 3 Unidades (HTTP 200 OK)</h3>
+        <ul>
+          <li>Integração direta com <code>hml-autenticacao.copiporto.com.br</code> seguindo o Manual Oficial da iPort.</li>
+          <li>Autenticação <code>Basic Header</code> + <code>grant_type=password</code> + <code>scope=offline_access</code>.</li>
+          <li><b>3 Unidades validadas com sucesso:</b>
+            <span class="tag tag-green">VM: OK</span>
+            <span class="tag tag-green">COPISI: OK</span>
+            <span class="tag tag-green">TIPA: OK</span>
+          </li>
+          <li><b>Cache em memória</b> com renovação preventiva antes da expiração de 3600s.</li>
+          <li><b>Trava de 48 horas:</b> Bloqueia automaticamente janelas maiores que 48h (<code>HTTP 400</code>) para proteger o servidor da COPI.</li>
+        </ul>
+      </div>
+
+      <div class="card card-accent-blue">
+        <h3>🛡️ 2. Conformidade LGPD (Privacy by Design)</h3>
+        <ul>
+          <li>A API de Movimentação Rodoviária retorna dados pessoais do caminhoneiro (Nome e CNH/CPF).</li>
+          <li>Conforme diretriz de segurança do Desafio 02, criamos o módulo <code>sanitizer.js</code> no Back-end:</li>
+          <li><code>NomeMotorista: "***SANITIZADO***"</code></li>
+          <li><code>NumeroDocumentoMotorista: "***SANITIZADO***"</code></li>
+          <li><b>Zero Persistência Sensível:</b> Esses campos são descartados antes do banco — <b>não existem no MySQL e jamais aparecem no Grafana</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <b>⚡ Upsert Inteligente no MySQL:</b> Chave única composta <code>UNIQUE KEY (ticket, tipo_movimentacao)</code> com <code>INSERT ... ON DUPLICATE KEY UPDATE</code> — garante que sincronizações repetidas atualizem status/peso sem nunca duplicar caminhões.
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Fusion Squad • Segurança OAuth2, Trava de 48h e Sanitização LGPD</span>
+    <span>Slide 04 / 10</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 5: DADOS, 6 KPIS E NORMA EMAP ==================== -->
+<section class="slide" id="slide-5">
+  <div class="slide-header">
+    <div>
+      <span class="badge-top">Engenharia de Dados & Modelagem SQL</span>
+      <h2 class="slide-title">Os 6 KPIs Obrigatórios do MVP e Metas da Norma EMAP</h2>
+      <p class="slide-subtitle">Inteligência analítica construída em 4 Views SQL no MySQL 8.0</p>
+    </div>
+    <div class="speaker-pill">Apresentação sugerida:<strong>Sibelly (Análise de Dados)</strong>⏱️ 1 minuto</div>
+  </div>
+
+  <div class="slide-content">
+    <div class="grid-2">
+      <div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>KPI Confirmado pela COPI</th>
+              <th>View SQL / Cálculo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>1. Veículos no Giro Agora</b></td>
+              <td><code>vw_veiculos_no_giro</code> (Entradas sem Saída ativa)</td>
+            </tr>
+            <tr>
+              <td><b>2. Viagens (Giros) por Placa</b></td>
+              <td><code>vw_viagens_por_veiculo</code> (<code>COUNT DISTINCT ticket</code>)</td>
+            </tr>
+            <tr>
+              <td><b>3. Produtividade Real (t/h)</b></td>
+              <td>Toneladas expedidas / Horas de operação</td>
+            </tr>
+            <tr>
+              <td><b>4. Real vs. Prancha (% Meta)</b></td>
+              <td><code>(Produtividade / Meta Prancha) * 100</code></td>
+            </tr>
+            <tr>
+              <td><b>5. Volume Realizado por Box</b></td>
+              <td><code>vw_movimentacao_por_local</code> (Soma <code>kg / 1000</code>)</td>
+            </tr>
+            <tr>
+              <td><b>6. Realizado x Manifestado</b></td>
+              <td>Comparação contínua com <code>parametros_operacao</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card card-accent-yellow">
+        <h3>📐 Referência de Prancha — Norma EMAP (Cap. 9)</h3>
+        <p style="margin-bottom:10px;">Como o valor da Prancha e o Volume Manifestado não vêm na API rodoviária, criamos a tabela <code>parametros_operacao</code> baseada na <b>Norma da EMAP (Figura A4 do Desafio 02)</b>:</p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Operação / Mercadoria</th>
+              <th>Meta de Prancha (EMAP)</th>
+              <th>Status no Painel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Fertilizantes (Descarga)</b></td>
+              <td><span class="tag tag-blue">310 t/h</span></td>
+              <td>Na Meta ≥ 100%</td>
+            </tr>
+            <tr>
+              <td><b>Carvão / Petcoke</b></td>
+              <td><span class="tag tag-blue">458 t/h</span></td>
+              <td>Na Meta ≥ 100%</td>
+            </tr>
+            <tr>
+              <td><b>Trigo / Arroz</b></td>
+              <td><span class="tag tag-blue">280 t/h</span></td>
+              <td>Na Meta ≥ 100%</td>
+            </tr>
+            <tr>
+              <td><b>Expedição Rodoviária</b></td>
+              <td><span class="tag tag-green">300 t/h (Configurável)</span></td>
+              <td>Alerta se &lt; 100%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Fusion Squad • Mapeamento de Dados, 4 Views SQL e Norma EMAP Cap. 9</span>
+    <span>Slide 05 / 10</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 6: SEMÁFORO DE ALERTAS ==================== -->
+<section class="slide" id="slide-6">
+  <div class="slide-header">
+    <div>
+      <span class="badge-top">Inteligência Operacional & Tomada de Decisão</span>
+      <h2 class="slide-title">Semáforo de Alertas e Trava Crítica de Manifesto</h2>
+      <p class="slide-subtitle">Regras visuais automáticas para gestão de pátio, balança e controle de lote (DI / BL)</p>
+    </div>
+    <div class="speaker-pill">Apresentação sugerida:<strong>Sibelly (Dados) / Tallison (Back)</strong>⏱️ 45 segundos</div>
+  </div>
+
+  <div class="slide-content">
+    <div class="grid-3">
+      <div class="card card-accent-green">
+        <h3>🟢 NORMAL (Verde)</h3>
+        <ul>
+          <li><b>Tempo no Giro:</b> Permanência abaixo de <b>60 minutos</b> dentro do terminal.</li>
+          <li><b>Balança:</b> Peso dentro do limite operacional (≤ 45.000 kg).</li>
+          <li><b>Manifesto:</b> Volume Realizado abaixo de 90% do Volume Manifestado.</li>
+        </ul>
+      </div>
+
+      <div class="card card-accent-yellow">
+        <h3>🟡 ATENÇÃO (Amarelo)</h3>
+        <ul>
+          <li><b>Tempo no Giro:</b> Veículo entre <b>60 e 119 minutos</b> sem registro de saída (possível fila no Box).</li>
+          <li><b>Desempenho:</b> Produtividade abaixo da meta de Prancha.</li>
+          <li><b>Manifesto:</b> Volume Realizado atingiu <b>≥ 90%</b> do total autorizado (preparar fechamento).</li>
+        </ul>
+      </div>
+
+      <div class="card card-accent-red">
+        <h3>🔴 CRÍTICO (Vermelho)</h3>
+        <ul>
+          <li><b>Giro Estourado:</b> Permanência <b>≥ 120 minutos</b> no pátio.</li>
+          <li><b>Sobrepeso na Balança:</b> <code>PesoMovimentado &gt; 45.000 kg</code> (45 t).</li>
+          <li><b>Estouro de Manifesto:</b> <code>Volume Realizado ≥ Volume Manifestado</code> (bloqueio imediato!).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="border-color:#ef4444; background: linear-gradient(90deg, rgba(239,68,68,0.22), rgba(245,158,11,0.15));">
+      <b>🚨 Destaque do MVP — Trava Visual de Volume Manifestado:</b> Quando a soma das saídas válidas atinge ou supera o volume parametrizado para o navio/lote (ex.: <b>150 toneladas</b>), a View <code>vw_kpis_operacionais</code> altera o status para <code>CRÍTICO: REALIZADO &gt;= MANIFESTADO</code> e o Gauge do Grafana fica vermelho instantaneamente.
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Fusion Squad • Regras de Negócio e Alertas Operacionais</span>
+    <span>Slide 06 / 10</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 7: QA E TESTES ==================== -->
+<section class="slide" id="slide-7">
+  <div class="slide-header">
+    <div>
+      <span class="badge-top">Garantia de Qualidade (QA)</span>
+      <h2 class="slide-title">Validação Ponta a Ponta: 19 Testes Automatizados</h2>
+      <p class="slide-subtitle">Fidelidade matemática dos KPIs, idempotência no banco e tratamento de cancelamentos</p>
+    </div>
+    <div class="speaker-pill">Apresentação sugerida:<strong>Lucas Daniel (QA)</strong>⏱️ 45 segundos</div>
+  </div>
+
+  <div class="slide-content">
+    <div class="grid-2">
+      <div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Cenário QA</th>
+              <th>Regra Validada Automaticamente (<code>npm test</code>)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>CT-01 / 02</b></td>
+              <td>Autenticação OAuth2 nas 3 unidades (<code>VM</code>, <code>COPISI</code>, <code>TIPA</code>)</td>
+              <td><span class="tag tag-green">PASS</span></td>
+            </tr>
+            <tr>
+              <td><b>CT-03 / 04</b></td>
+              <td>Bloqueio de janela &gt; 48h (<code>HTTP 400</code>) e dados inválidos</td>
+              <td><span class="tag tag-green">PASS</span></td>
+            </tr>
+            <tr>
+              <td><b>CT-05</b></td>
+              <td>Sanitização total de CPF/CNH e Nome do Motorista (LGPD)</td>
+              <td><span class="tag tag-green">PASS</span></td>
+            </tr>
+            <tr>
+              <td><b>CT-06 / 07</b></td>
+              <td><b>Idempotência:</b> Reprocessar mesmo lote não duplica linhas</td>
+              <td><span class="tag tag-green">PASS</span></td>
+            </tr>
+            <tr>
+              <td><b>CT-08</b></td>
+              <td>Conciliação de Giro: Entrada abre giro ➔ Saída conclui viagem</td>
+              <td><span class="tag tag-green">PASS</span></td>
+            </tr>
+            <tr>
+              <td><b>CT-09 / 10</b></td>
+              <td><code>Status = 2 (Alterado)</code> atualiza peso; <code>Status = 3 (Cancelado)</code> sai dos KPIs</td>
+              <td><span class="tag tag-green">PASS</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card card-accent-green" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <h3>✅ Evidência de Execução (Node Test Runner)</h3>
+          <p style="margin-bottom:10px;">Suíte automatizada executada via <code>npm test</code> e <code>npm run test:auth</code>:</p>
+          <div style="background:#090d16; border:1px solid #1e293b; border-radius:8px; padding:12px; font-family:Consolas, monospace; font-size:12.5px; color:#34d399; line-height:1.55;">
+            ✔ GET /health e /health/db (MySQL 8.0 conectado)<br>
+            ✔ Regras de validação 48h e sanitização LGPD<br>
+            ✔ Upsert idempotente (Ticket + TipoMovimentacao)<br>
+            ✔ Status = 2 (Alterado) e Status = 3 (Cancelado)<br>
+            ✔ Cálculo exato dos 6 KPIs e Alerta Manifesto<br>
+            --------------------------------------------<br>
+            <b style="color:#fff;">ℹ tests 19 &nbsp;|&nbsp; pass 19 &nbsp;|&nbsp; fail 0 (100% Passing)</b>
+          </div>
+        </div>
+        <p style="font-size:12.5px; color:#94a3b8; margin-top:8px;">
+          🎯 Garante que nenhuma alteração futura quebre os cálculos do painel do CCO.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Fusion Squad • Qualidade de Software e Testes de Integração</span>
+    <span>Slide 07 / 10</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 8: PAINEL GRAFANA ==================== -->
+<section class="slide" id="slide-8">
+  <div class="slide-header">
+    <div>
+      <span class="badge-top">Front-end & Visualização Operacional</span>
+      <h2 class="slide-title">O Painel do CCO no Grafana (8 Painéis em Tempo Real)</h2>
+      <p class="slide-subtitle">Layout projetado para leitura rápida em videowall com Auto-Refresh de 5 segundos</p>
+    </div>
+    <div class="speaker-pill">Apresentação sugerida:<strong>João Victor & Ana Clara (Front)</strong>⏱️ 45 segundos</div>
+  </div>
+
+  <div class="slide-content">
+    <div class="grafana-mock">
+      <!-- Top Row: 4 Stat Cards + 2 Gauges -->
+      <div style="display:grid; grid-template-columns: repeat(6, 1fr); gap:10px;">
+        <div class="gf-panel">
+          <div class="gf-title">1. Veículos no Giro</div>
+          <div class="gf-stat" style="color:#38bdf8;">5 <span style="font-size:12px; color:#94a3b8;">caminhões</span></div>
+        </div>
+        <div class="gf-panel">
+          <div class="gf-title">2. Alertas de Tempo</div>
+          <div class="gf-stat" style="color:#fbbf24;">2 <span style="font-size:12px; color:#94a3b8;">&gt; 60 min</span></div>
+        </div>
+        <div class="gf-panel">
+          <div class="gf-title">3. Sobrepeso (&gt;45t)</div>
+          <div class="gf-stat" style="color:#f87171;">1 <span style="font-size:12px; color:#94a3b8;">ocorrência</span></div>
+        </div>
+        <div class="gf-panel">
+          <div class="gf-title">4. Produtividade vs Prancha</div>
+          <div class="gf-stat" style="color:#34d399;">39.6 <span style="font-size:13px;">t/h (99%)</span></div>
+        </div>
+        <div class="gf-panel">
+          <div class="gf-title">5. Volume Real / Manif.</div>
+          <div class="gf-stat" style="color:#f87171;">161.3 <span style="font-size:13px;">/ 150 t</span></div>
+        </div>
+        <div class="gf-panel" style="background:rgba(239,68,68,0.22); border-color:#ef4444;">
+          <div class="gf-title" style="color:#fca5a5;">6. Status Manifesto</div>
+          <div style="font-size:14px; font-weight:800; color:#f87171; margin-top:4px;">🔴 CRÍTICO: REALIZADO &gt;= MANIFESTADO</div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Table + Bar Chart -->
+      <div style="display:grid; grid-template-columns: 1.55fr 1fr; gap:10px;">
+        <div class="gf-panel">
+          <div class="gf-title">7. Tabela de Monitoramento de Veículos no Giro (Tempo Real)</div>
+          <table class="data-table" style="font-size:12px;">
+            <thead>
+              <tr><th>Placa</th><th>Ticket</th><th>Local</th><th>Permanência</th><th>Peso Balança</th><th>Indicador Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>CCO4B22</b></td><td>MOV-00110</td><td>Box 02</td><td>128 min</td><td>15.200 kg</td><td><span class="tag tag-red">● Crítico (Tempo)</span></td></tr>
+              <tr><td><b>MRN8E44</b></td><td>MOV-00202</td><td>Box 02</td><td>10 min</td><td>47.200 kg</td><td><span class="tag tag-red">● Crítico (Sobrepeso)</span></td></tr>
+              <tr><td><b>CCO3A11</b></td><td>MOV-00109</td><td>Box 01</td><td>68 min</td><td>14.800 kg</td><td><span class="tag tag-yellow">● Atenção (&gt;60m)</span></td></tr>
+              <tr><td><b>CCO1A11</b></td><td>MOV-00107</td><td>Box 01</td><td>22 min</td><td>14.500 kg</td><td><span class="tag tag-green">● Normal</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="gf-panel">
+          <div class="gf-title">8. Movimentação por Box + Viagens Concluídas por Placa</div>
+          <table class="data-table" style="font-size:12px;">
+            <thead>
+              <tr><th>Local / Box</th><th>No Giro</th><th>Viagens Concluídas</th><th>Volume Expedido</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Box 01</b></td><td>2</td><td>4 giros</td><td>82.5 t</td></tr>
+              <tr><td><b>Box 02</b></td><td>2</td><td>2 giros</td><td>43.0 t</td></tr>
+              <tr><td><b>Box 03</b></td><td>1</td><td>2 giros</td><td>35.8 t</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Fusion Squad • Dashboard Exportável (grafana/dashboard-cco-mvp-sprint2.json)</span>
+    <span>Slide 08 / 10</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 9: DEMO AO VIVO ==================== -->
+<section class="slide" id="slide-9">
+  <div class="slide-header">
+    <div>
+      <span class="badge-top">Simulação Operacional em Tempo Real</span>
+      <h2 class="slide-title">Demonstração ao Vivo: <code>npm run demo:live</code> + Grafana</h2>
+      <p class="slide-subtitle">5 eventos reais da operação portuária refletidos automaticamente no painel do CCO</p>
+    </div>
+    <div class="speaker-pill">Apresentação sugerida:<strong>João Victor, Ana Clara & Equipe</strong>⏱️ 2m30s (Demo Ao Vivo)</div>
+  </div>
+
+  <div class="slide-content">
+    <div class="grid-4" style="grid-template-columns: repeat(5, 1fr); gap: 12px;">
+      <div class="card card-accent-blue" style="padding:14px;">
+        <span class="tag tag-blue">ETAPA 1/5</span>
+        <h3 style="font-size:15px; margin-top:8px;">Cenário Inicial</h3>
+        <p style="font-size:12.5px;"><b>3 veículos</b> no pátio.<br>Volume em <b>118.8 t / 150 t</b>.<br>Status Manifesto: <span class="tag tag-green">NORMAL</span></p>
+      </div>
+
+      <div class="card card-accent-green" style="padding:14px;">
+        <span class="tag tag-green">ETAPA 2/5</span>
+        <h3 style="font-size:15px; margin-top:8px;">Gate-in (+2)</h3>
+        <p style="font-size:12.5px;">Entram <code>ITA7D88</code> (Box 01) e <code>MRN8E44</code> (Box 02).<br>Card salta de <b>3 ➔ 5 veículos no giro</b>!</p>
+      </div>
+
+      <div class="card card-accent-yellow" style="padding:14px;">
+        <span class="tag tag-yellow">ETAPA 3/5</span>
+        <h3 style="font-size:15px; margin-top:8px;">SLA de Tempo</h3>
+        <p style="font-size:12.5px;"><code>CCO3A11</code> passa de 60m (<span class="tag tag-yellow">Atenção</span>) e <code>CCO4B22</code> passa de 120m (<span class="tag tag-red">Crítico</span>).</p>
+      </div>
+
+      <div class="card card-accent-yellow" style="padding:14px;">
+        <span class="tag tag-yellow">ETAPA 4/5</span>
+        <h3 style="font-size:15px; margin-top:8px;">Saída + Balança</h3>
+        <p style="font-size:12.5px;"><code>ITA7D88</code> sai (+20t ➔ <b>138.8t Atenção ≥90%</b>).<br><code>MRN8E44</code> acusa <b>47.2t Sobrepeso</b>!</p>
+      </div>
+
+      <div class="card card-accent-red" style="padding:14px;">
+        <span class="tag tag-red">ETAPA 5/5</span>
+        <h3 style="font-size:15px; margin-top:8px;">Alerta Manifesto!</h3>
+        <p style="font-size:12.5px;"><code>CCO3A11</code> sai (+22.5t).<br>Volume atinge <b>161.3 t / 150 t</b> ➔ <span class="tag tag-red">CRÍTICO!</span></p>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <b>💻 Comando em Execução no Terminal:</b> <code>cd backend && npm run demo:live</code> &nbsp;|&nbsp; <b>Grafana Auto-Refresh:</b> <code>5 segundos</code><br>
+      Ao encerrar com <code>Ctrl + C</code>, o simulador restaura automaticamente a base inicial (<code>seed_teste.sql</code>) sem deixar lixo no banco.
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Fusion Squad • Demonstração Prática em Tempo Real</span>
+    <span>Slide 09 / 10</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 10: CONCLUSÃO E PRÓXIMOS PASSOS ==================== -->
+<section class="slide" id="slide-10">
+  <div class="slide-header">
+    <div>
+      <span class="badge-top">Entrega de Valor & Evolução</span>
+      <h2 class="slide-title">Resultados Entregues e Próximos Passos</h2>
+      <p class="slide-subtitle">O que a Fusion Squad entrega pronta para operação na COPI / EMAP</p>
+    </div>
+    <div class="speaker-pill">Apresentação sugerida:<strong>Oscar Jr. (SM) & Kherlysson R. (PO)</strong>⏱️ 30 segundos</div>
+  </div>
+
+  <div class="slide-content">
+    <div class="grid-2">
+      <div class="card card-accent-green">
+        <h3>✅ Entregas Concluídas (100% do Escopo MVP)</h3>
+        <ul>
+          <li><b>Autenticação OAuth2 Multi-Unidade:</b> Validada com sucesso (<code>HTTP 200 OK</code>) nas unidades <b>VM, COPISI e TIPA</b>.</li>
+          <li><b>Back-end & Banco Resilientes:</b> Persistência idempotente no MySQL 8.0, trava de 48h e proteção total à <b>LGPD</b>.</li>
+          <li><b>6 KPIs + Norma EMAP (Cap. 9):</b> 4 Views SQL calculando Giro, Viagens por Placa, Produtividade (<code>t/h</code>), Prancha e Manifesto.</li>
+          <li><b>Qualidade Comprovada:</b> <b>19 testes automatizados</b> passando e documentação técnica completa no GitHub.</li>
+          <li><b>Dashboard Grafana Pronto:</b> 8 painéis em tempo real + Simulador ao vivo (<code>demo:live</code>).</li>
+        </ul>
+      </div>
+
+      <div class="card card-accent-blue">
+        <h3>🚀 Próximos Passos (Virada de Chave & Fase 2)</h3>
+        <ul>
+          <li><b>1. Virada imediata de DNS na Homologação:</b> Assim que o domínio <code>hml-api.copiporto.com.br</code> for publicado no DNS externo pela TI da COPI, basta uma flag no <code>.env</code> para consumir o tráfego real.</li>
+          <li><b>2. Integração das APIs Complementares (Já mapeadas no <code>.env</code>):</b>
+            <br>• <code>IntegracaoTransferenciaBoxes</code> (Movimentação entre Boxes)
+            <br>• <code>IntegracaoBateladas</code> (Fluxo de Bateladas)
+          </li>
+          <li><b>3. Migração para Instância Grafana Oficial EMAP/COPI:</b> Importação em 1 clique via JSON padronizado.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="text-align:center; font-size:18px; font-weight:700;">
+      🚢 Obrigado! A Fusion Squad está à disposição da banca para perguntas.
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Fusion Squad • Kherlysson • Oscar Jr. • Tallison • Natan • Paulo Adriel • Sibelly • Lucas Daniel • João Victor • Ana Clara</span>
+    <span>Slide 10 / 10</span>
+  </div>
+</section>
+
+</body>
+</html>
