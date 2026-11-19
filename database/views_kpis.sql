@@ -1,7 +1,9 @@
 -- ============================================================================
 -- FUSION SQUAD — VIEWS E PARÂMETROS DE KPIS DO MVP (SPRINT 2 & SPRINT 3)
--- Contempla todos os 6 Indicadores Obrigatórios confirmados pela COPI (Q&A #15)
--- e os indicadores de Prancha (Norma EMAP Cap. 9) e Sobrepeso (Figuras A4 e A6):
+-- Contempla todos os 6 Indicadores Obrigatórios confirmados pela COPI (Q&A #15),
+-- indicadores de Prancha (Norma EMAP Cap. 9), Sobrepeso (Figuras A4 e A6)
+-- e separação operacional por Terminal (VM, COPISI, TIPA), Ambiente (Cais vs. Armazém AZ),
+-- Berço/Box e Operação/Navio (Feedback COPI):
 -- 1. Quantidade de veículos no giro
 -- 2. Produtividade (t/h)
 -- 3. Comparação da produtividade real versus prancha/meta (% e Status)
@@ -17,7 +19,7 @@ USE fusion_cco;
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS parametros_operacao (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    referencia VARCHAR(60) NOT NULL UNIQUE COMMENT 'Código da operação/navio ou local (ex: PADRAO, BOX-01)',
+    referencia VARCHAR(60) NOT NULL UNIQUE COMMENT 'Código da operação/navio ou local (ex: PADRAO, NAVIO-101-CARVAO)',
     descricao VARCHAR(150) NOT NULL DEFAULT 'Operação Padrão CCO',
     volume_manifestado_ton DECIMAL(12, 2) NOT NULL DEFAULT 150.00 COMMENT 'Volume planejado/autorizado em toneladas',
     meta_prancha_ton_hora DECIMAL(10, 2) NOT NULL DEFAULT 40.00 COMMENT 'Meta de produtividade (Prancha) em toneladas/hora',
@@ -41,7 +43,7 @@ INSERT INTO parametros_operacao (
     ('EMAP-BERCO-99', 'Norma EMAP Cap. 9 — Berço 99 (Fertilizantes - 2 ternos)', 4500.00, 310.00, 60, 120, 45000.00),
     ('EMAP-BERCO-101', 'Norma EMAP Cap. 9 — Berço 101 (Carvão mineral - mecanizado)', 6500.00, 458.00, 60, 120, 45000.00),
     ('EMAP-BERCO-102', 'Norma EMAP Cap. 9 — Berço 102 (Trigo e arroz - 2 ternos)', 3000.00, 280.00, 60, 120, 45000.00),
-    ('EMAP-EXPEDICAO', 'Norma EMAP Cap. 9 — Expedição Rodoviária (Armazém Porto)', 4200.00, 300.00, 60, 120, 45000.00)
+    ('EMAP-EXPEDICAO', 'Norma EMAP Cap. 9 — Expedição Rodoviária (Armazém AZ Porto)', 4200.00, 300.00, 60, 120, 45000.00)
 ON DUPLICATE KEY UPDATE
     descricao = VALUES(descricao),
     volume_manifestado_ton = VALUES(volume_manifestado_ton),
@@ -54,6 +56,7 @@ ON DUPLICATE KEY UPDATE
 -- 2. View: vw_veiculos_no_giro
 -- Lista veículos com Entrada válida (status 1 ou 2) que ainda NÃO possuem Saída
 -- válida para o mesmo Ticket. Ignora registros Cancelados (status = 3).
+-- Inclui coluna aditiva `ambiente_operacao` ('Cais (Berços)' vs. 'Armazém / AZ (Boxes)').
 -- ----------------------------------------------------------------------------
 CREATE OR REPLACE VIEW vw_veiculos_no_giro AS
 SELECT
@@ -61,6 +64,13 @@ SELECT
     e.unidade,
     e.placa_veiculo,
     COALESCE(e.local_operacao, 'Não informado') AS local_operacao,
+    CASE
+        WHEN COALESCE(e.local_operacao, '') LIKE '%Berço%'
+          OR COALESCE(e.local_operacao, '') LIKE '%Berco%'
+          OR COALESCE(e.local_operacao, '') LIKE '%Cais%'
+        THEN 'Cais (Berços)'
+        ELSE 'Armazém / AZ (Boxes)'
+    END AS ambiente_operacao,
     e.data_movimentacao AS data_entrada,
     e.peso_movimentado AS peso_entrada_kg,
     e.nome_transportadora,
@@ -91,6 +101,7 @@ WHERE e.tipo_movimentacao = 'Entrada'
 -- ----------------------------------------------------------------------------
 -- 3. View: vw_viagens_por_veiculo (Q&A Pergunta 15 — Contagem de Giros por Placa)
 -- Contabiliza quantas viagens (giros) cada placa realizou e o volume transportado.
+-- Inclui colunas aditivas de unidade, ambiente, último local e referência.
 -- ----------------------------------------------------------------------------
 CREATE OR REPLACE VIEW vw_viagens_por_veiculo AS
 SELECT
@@ -102,7 +113,17 @@ SELECT
         SUM(CASE WHEN m.tipo_movimentacao = 'Saída' THEN m.peso_movimentado ELSE 0 END) / 1000,
         2
     ) AS volume_realizado_ton,
-    MAX(m.data_movimentacao) AS ultima_movimentacao
+    MAX(m.data_movimentacao) AS ultima_movimentacao,
+    MAX(m.unidade) AS unidade,
+    MAX(COALESCE(m.local_operacao, 'Não informado')) AS local_operacao,
+    CASE
+        WHEN MAX(COALESCE(m.local_operacao, '')) LIKE '%Berço%'
+          OR MAX(COALESCE(m.local_operacao, '')) LIKE '%Berco%'
+          OR MAX(COALESCE(m.local_operacao, '')) LIKE '%Cais%'
+        THEN 'Cais (Berços)'
+        ELSE 'Armazém / AZ (Boxes)'
+    END AS ambiente_operacao,
+    MAX(COALESCE(m.referencia, 'NAVIO-2026-01')) AS referencia
 FROM movimentacoes_rodoviarias m
 WHERE m.status IN (1, 2)
 GROUP BY m.placa_veiculo
@@ -110,8 +131,9 @@ ORDER BY viagens_concluidas DESC, volume_realizado_ton DESC;
 
 -- ----------------------------------------------------------------------------
 -- 4. View: vw_movimentacao_por_local
--- Agrupa veículos no giro, viagens concluídas, volume e desempenho de prancha por Box/Local.
--- (Mantém todas as colunas originais e adiciona produtividade, prancha e % no final)
+-- Agrupa veículos no giro, viagens concluídas, volume e desempenho de prancha
+-- tanto para Berços do Cais quanto para Boxes do Armazém (AZ), mantendo todas
+-- as colunas originais e adicionando unidade, ambiente_operacao e referencia.
 -- ----------------------------------------------------------------------------
 CREATE OR REPLACE VIEW vw_movimentacao_por_local AS
 SELECT
@@ -159,7 +181,16 @@ SELECT
             )
         ) >= 15.00 THEN 'Na meta'
         ELSE 'Abaixo da meta'
-    END AS status_prancha
+    END AS status_prancha,
+    MAX(m.unidade) AS unidade,
+    CASE
+        WHEN COALESCE(m.local_operacao, '') LIKE '%Berço%'
+          OR COALESCE(m.local_operacao, '') LIKE '%Berco%'
+          OR COALESCE(m.local_operacao, '') LIKE '%Cais%'
+        THEN 'Cais (Berços)'
+        ELSE 'Armazém / AZ (Boxes)'
+    END AS ambiente_operacao,
+    MAX(COALESCE(m.referencia, 'NAVIO-2026-01')) AS referencia
 FROM movimentacoes_rodoviarias m
 WHERE m.status IN (1, 2)
 GROUP BY COALESCE(m.local_operacao, 'Não informado')
@@ -168,7 +199,6 @@ ORDER BY local_operacao ASC;
 -- ----------------------------------------------------------------------------
 -- 5. View: vw_kpis_operacionais
 -- Consolida os 6 KPIs obrigatórios do MVP + Alerta de Volume Manifestado x Realizado
--- + Novas colunas aditivas: percentual_prancha, status_prancha, veiculos_com_sobrepeso, ultima_atualizacao
 -- ----------------------------------------------------------------------------
 CREATE OR REPLACE VIEW vw_kpis_operacionais AS
 SELECT
