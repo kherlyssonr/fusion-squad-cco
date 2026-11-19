@@ -184,9 +184,9 @@ SELECT
     END AS status_prancha,
     MAX(m.unidade) AS unidade,
     CASE
-        WHEN COALESCE(m.local_operacao, '') LIKE '%Berço%'
-          OR COALESCE(m.local_operacao, '') LIKE '%Berco%'
-          OR COALESCE(m.local_operacao, '') LIKE '%Cais%'
+        WHEN MAX(COALESCE(m.local_operacao, 'Não informado')) LIKE '%Berço%'
+          OR MAX(COALESCE(m.local_operacao, 'Não informado')) LIKE '%Berco%'
+          OR MAX(COALESCE(m.local_operacao, 'Não informado')) LIKE '%Cais%'
         THEN 'Cais (Berços)'
         ELSE 'Armazém / AZ (Boxes)'
     END AS ambiente_operacao,

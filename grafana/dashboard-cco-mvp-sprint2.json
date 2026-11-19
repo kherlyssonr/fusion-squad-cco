@@ -44,7 +44,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT COUNT(*) AS \"Cais + Armazém AZ\" FROM vw_veiculos_no_giro WHERE ('${unidade:raw}' = 'ALL' OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' = 'ALL' OR ambiente_operacao = '${ambiente:raw}') AND ('${local:raw}' = 'ALL' OR local_operacao = '${local:raw}') AND ('${operacao:raw}' = 'ALL' OR referencia = '${operacao:raw}');",
+          "rawSql": "SELECT COUNT(*) AS \"Cais + Armazém AZ\" FROM vw_veiculos_no_giro WHERE ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}') AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}') AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -85,7 +85,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT COUNT(*) AS \"Atenção / Crítico\" FROM vw_veiculos_no_giro WHERE (nivel_alerta LIKE 'Crítico%' OR nivel_alerta = 'Atenção') AND ('${unidade:raw}' = 'ALL' OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' = 'ALL' OR ambiente_operacao = '${ambiente:raw}') AND ('${local:raw}' = 'ALL' OR local_operacao = '${local:raw}') AND ('${operacao:raw}' = 'ALL' OR referencia = '${operacao:raw}');",
+          "rawSql": "SELECT COUNT(*) AS \"Atenção / Crítico\" FROM vw_veiculos_no_giro WHERE (nivel_alerta LIKE 'Crítico%' OR nivel_alerta = 'Atenção') AND ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}') AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}') AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -128,7 +128,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT COUNT(*) AS \"Acima de 45 t\" FROM vw_veiculos_no_giro WHERE nivel_alerta LIKE '%Sobrepeso%' AND ('${unidade:raw}' = 'ALL' OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' = 'ALL' OR ambiente_operacao = '${ambiente:raw}') AND ('${local:raw}' = 'ALL' OR local_operacao = '${local:raw}') AND ('${operacao:raw}' = 'ALL' OR referencia = '${operacao:raw}');",
+          "rawSql": "SELECT COUNT(*) AS \"Acima de 45 t\" FROM vw_veiculos_no_giro WHERE nivel_alerta LIKE '%Sobrepeso%' AND ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}') AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}') AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -170,7 +170,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT ROUND((COALESCE(SUM(CASE WHEN tipo_movimentacao = 'Saída' THEN peso_movimentado ELSE 0 END), 0) / 1000) / GREATEST(TIMESTAMPDIFF(MINUTE, MIN(data_movimentacao), MAX(data_movimentacao)) / 60.0, 1.0), 2) AS \"Produtividade (t/h)\" FROM movimentacoes_rodoviarias WHERE status IN (1, 2) AND ('${unidade:raw}' = 'ALL' OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' = 'ALL' OR (CASE WHEN COALESCE(local_operacao, '') LIKE '%Berço%' OR COALESCE(local_operacao, '') LIKE '%Berco%' OR COALESCE(local_operacao, '') LIKE '%Cais%' THEN 'Cais (Berços)' ELSE 'Armazém / AZ (Boxes)' END) = '${ambiente:raw}') AND ('${local:raw}' = 'ALL' OR local_operacao = '${local:raw}') AND ('${operacao:raw}' = 'ALL' OR referencia = '${operacao:raw}');",
+          "rawSql": "SELECT ROUND((COALESCE(SUM(CASE WHEN tipo_movimentacao = 'Saída' THEN peso_movimentado ELSE 0 END), 0) / 1000) / GREATEST(TIMESTAMPDIFF(MINUTE, MIN(data_movimentacao), MAX(data_movimentacao)) / 60.0, 1.0), 2) AS \"Produtividade (t/h)\" FROM movimentacoes_rodoviarias WHERE status IN (1, 2) AND ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR (CASE WHEN COALESCE(local_operacao, '') LIKE '%Berço%' OR COALESCE(local_operacao, '') LIKE '%Berco%' OR COALESCE(local_operacao, '') LIKE '%Cais%' THEN 'Cais (Berços)' ELSE 'Armazém / AZ (Boxes)' END) = '${ambiente:raw}') AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}') AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -214,7 +214,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT ROUND(COALESCE(SUM(CASE WHEN tipo_movimentacao = 'Saída' THEN peso_movimentado ELSE 0 END), 0) / 1000, 2) AS \"Volume Realizado (t)\" FROM movimentacoes_rodoviarias WHERE status IN (1, 2) AND ('${unidade:raw}' = 'ALL' OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' = 'ALL' OR (CASE WHEN COALESCE(local_operacao, '') LIKE '%Berço%' OR COALESCE(local_operacao, '') LIKE '%Berco%' OR COALESCE(local_operacao, '') LIKE '%Cais%' THEN 'Cais (Berços)' ELSE 'Armazém / AZ (Boxes)' END) = '${ambiente:raw}') AND ('${local:raw}' = 'ALL' OR local_operacao = '${local:raw}') AND ('${operacao:raw}' = 'ALL' OR referencia = '${operacao:raw}');",
+          "rawSql": "SELECT ROUND(COALESCE(SUM(CASE WHEN tipo_movimentacao = 'Saída' THEN peso_movimentado ELSE 0 END), 0) / 1000, 2) AS \"Volume Realizado (t)\" FROM movimentacoes_rodoviarias WHERE status IN (1, 2) AND ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR (CASE WHEN COALESCE(local_operacao, '') LIKE '%Berço%' OR COALESCE(local_operacao, '') LIKE '%Berco%' OR COALESCE(local_operacao, '') LIKE '%Cais%' THEN 'Cais (Berços)' ELSE 'Armazém / AZ (Boxes)' END) = '${ambiente:raw}') AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}') AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -258,7 +258,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT CASE WHEN (COALESCE(SUM(CASE WHEN tipo_movimentacao = 'Saída' THEN peso_movimentado ELSE 0 END), 0) / 1000) >= 150 THEN 'CRÍTICO: VOLUME MANIFESTADO ATINGIDO/ULTRAPASSADO' WHEN (COALESCE(SUM(CASE WHEN tipo_movimentacao = 'Saída' THEN peso_movimentado ELSE 0 END), 0) / 1000) >= 135 THEN 'ATENÇÃO: VOLUME PRÓXIMO DO MANIFESTADO (>= 90%)' ELSE 'NORMAL' END AS \"Status de Volume\" FROM movimentacoes_rodoviarias WHERE status IN (1, 2) AND ('${unidade:raw}' = 'ALL' OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' = 'ALL' OR (CASE WHEN COALESCE(local_operacao, '') LIKE '%Berço%' OR COALESCE(local_operacao, '') LIKE '%Berco%' OR COALESCE(local_operacao, '') LIKE '%Cais%' THEN 'Cais (Berços)' ELSE 'Armazém / AZ (Boxes)' END) = '${ambiente:raw}') AND ('${local:raw}' = 'ALL' OR local_operacao = '${local:raw}') AND ('${operacao:raw}' = 'ALL' OR referencia = '${operacao:raw}');",
+          "rawSql": "SELECT CASE WHEN (COALESCE(SUM(CASE WHEN tipo_movimentacao = 'Saída' THEN peso_movimentado ELSE 0 END), 0) / 1000) >= 150 THEN 'CRÍTICO: VOLUME MANIFESTADO ATINGIDO/ULTRAPASSADO' WHEN (COALESCE(SUM(CASE WHEN tipo_movimentacao = 'Saída' THEN peso_movimentado ELSE 0 END), 0) / 1000) >= 135 THEN 'ATENÇÃO: VOLUME PRÓXIMO DO MANIFESTADO (>= 90%)' ELSE 'NORMAL' END AS \"Status de Volume\" FROM movimentacoes_rodoviarias WHERE status IN (1, 2) AND ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR (CASE WHEN COALESCE(local_operacao, '') LIKE '%Berço%' OR COALESCE(local_operacao, '') LIKE '%Berco%' OR COALESCE(local_operacao, '') LIKE '%Cais%' THEN 'Cais (Berços)' ELSE 'Armazém / AZ (Boxes)' END) = '${ambiente:raw}') AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}') AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -309,7 +309,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  unidade AS \"Terminal\",\n  ambiente_operacao AS \"Ambiente\",\n  local_operacao AS \"Berço / Box\",\n  referencia AS \"Operação / Navio\",\n  placa_veiculo AS \"Placa\",\n  ticket AS \"Ticket\",\n  tempo_permanencia_min AS \"Tempo no Giro (min)\",\n  peso_entrada_kg AS \"Peso Balança (kg)\",\n  nivel_alerta AS \"Status\",\n  observacao AS \"Observação Operacional\"\nFROM vw_veiculos_no_giro\nWHERE ('${unidade:raw}' = 'ALL' OR unidade = '${unidade:raw}')\n  AND ('${ambiente:raw}' = 'ALL' OR ambiente_operacao = '${ambiente:raw}')\n  AND ('${local:raw}' = 'ALL' OR local_operacao = '${local:raw}')\n  AND ('${operacao:raw}' = 'ALL' OR referencia = '${operacao:raw}')\nORDER BY tempo_permanencia_min DESC;",
+          "rawSql": "SELECT\n  unidade AS \"Terminal\",\n  ambiente_operacao AS \"Ambiente\",\n  local_operacao AS \"Berço / Box\",\n  referencia AS \"Operação / Navio\",\n  placa_veiculo AS \"Placa\",\n  ticket AS \"Ticket\",\n  tempo_permanencia_min AS \"Tempo no Giro (min)\",\n  peso_entrada_kg AS \"Peso Balança (kg)\",\n  nivel_alerta AS \"Status\",\n  observacao AS \"Observação Operacional\"\nFROM vw_veiculos_no_giro\nWHERE ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}')\n  AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}')\n  AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}')\n  AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}')\nORDER BY tempo_permanencia_min DESC;",
           "refId": "A"
         }
       ],
@@ -430,7 +430,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  CONCAT(local_operacao, ' [', unidade, ']') AS \"Berço / Box (Terminal)\",\n  veiculos_no_giro AS \"Veículos no Giro\",\n  viagens_concluidas AS \"Viagens Concluídas\",\n  volume_realizado_ton AS \"Volume (t)\"\nFROM vw_movimentacao_por_local\nWHERE ('${unidade:raw}' = 'ALL' OR unidade = '${unidade:raw}')\n  AND ('${ambiente:raw}' = 'ALL' OR ambiente_operacao = '${ambiente:raw}')\n  AND ('${local:raw}' = 'ALL' OR local_operacao = '${local:raw}')\n  AND ('${operacao:raw}' = 'ALL' OR referencia = '${operacao:raw}');",
+          "rawSql": "SELECT\n  CONCAT(local_operacao, ' [', unidade, ']') AS \"Berço / Box (Terminal)\",\n  veiculos_no_giro AS \"Veículos no Giro\",\n  viagens_concluidas AS \"Viagens Concluídas\",\n  volume_realizado_ton AS \"Volume (t)\"\nFROM vw_movimentacao_por_local\nWHERE ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}')\n  AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}')\n  AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}')\n  AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -456,7 +456,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  placa_veiculo AS \"Placa\",\n  unidade AS \"Terminal\",\n  ambiente_operacao AS \"Ambiente\",\n  local_operacao AS \"Último Berço / Box\",\n  nome_transportadora AS \"Transportadora\",\n  total_entradas AS \"Entradas\",\n  viagens_concluidas AS \"Giros Concluídos\",\n  volume_realizado_ton AS \"Volume Total (t)\"\nFROM vw_viagens_por_veiculo\nWHERE ('${unidade:raw}' = 'ALL' OR unidade = '${unidade:raw}')\n  AND ('${ambiente:raw}' = 'ALL' OR ambiente_operacao = '${ambiente:raw}')\n  AND ('${local:raw}' = 'ALL' OR local_operacao = '${local:raw}')\n  AND ('${operacao:raw}' = 'ALL' OR referencia = '${operacao:raw}');",
+          "rawSql": "SELECT\n  placa_veiculo AS \"Placa\",\n  unidade AS \"Terminal\",\n  ambiente_operacao AS \"Ambiente\",\n  local_operacao AS \"Último Berço / Box\",\n  nome_transportadora AS \"Transportadora\",\n  total_entradas AS \"Entradas\",\n  viagens_concluidas AS \"Giros Concluídos\",\n  volume_realizado_ton AS \"Volume Total (t)\"\nFROM vw_viagens_por_veiculo\nWHERE ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}')\n  AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}')\n  AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}')\n  AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -509,7 +509,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  unidade AS \"Terminal\",\n  ambiente_operacao AS \"Ambiente\",\n  local_operacao AS \"Berço / Box\",\n  referencia AS \"Operação / Navio\",\n  volume_realizado_ton AS \"Volume (t)\",\n  produtividade_ton_hora AS \"Produtividade (t/h)\",\n  meta_prancha_ton_hora AS \"Meta Prancha (t/h)\",\n  percentual_prancha AS \"% Desempenho\",\n  status_prancha AS \"Status da Prancha\"\nFROM vw_movimentacao_por_local\nWHERE ('${unidade:raw}' = 'ALL' OR unidade = '${unidade:raw}')\n  AND ('${ambiente:raw}' = 'ALL' OR ambiente_operacao = '${ambiente:raw}')\n  AND ('${local:raw}' = 'ALL' OR local_operacao = '${local:raw}')\n  AND ('${operacao:raw}' = 'ALL' OR referencia = '${operacao:raw}');",
+          "rawSql": "SELECT\n  unidade AS \"Terminal\",\n  ambiente_operacao AS \"Ambiente\",\n  local_operacao AS \"Berço / Box\",\n  referencia AS \"Operação / Navio\",\n  volume_realizado_ton AS \"Volume (t)\",\n  produtividade_ton_hora AS \"Produtividade (t/h)\",\n  meta_prancha_ton_hora AS \"Meta Prancha (t/h)\",\n  percentual_prancha AS \"% Desempenho\",\n  status_prancha AS \"Status da Prancha\"\nFROM vw_movimentacao_por_local\nWHERE ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}')\n  AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}')\n  AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}')\n  AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -586,7 +586,7 @@
       "gridPos": { "h": 6, "w": 24, "x": 0, "y": 21 },
       "options": {
         "mode": "markdown",
-        "content": "| Escopo / Indicador | Status Normal (Verde) | Status Atenção (Amarelo / Laranja) | Status Crítico (Vermelho) | Regra Operacional COPI / EMAP |\n| :--- | :--- | :--- | :--- | :--- |\n| **Ambientes e Terminais (`Filtros no Topo`)** | **Cais (`⚓ Berços 99, 101, 102`)** e **Armazém (`🏭 AZ Boxes 01, 02`)** | Filtro isolado por **Terminal (`VM`, `COPISI`, `TIPA`)** | Filtro por **Operação / Navio (`Referencia`)** | Separa múltiplas operações de cais e de armazém em tempo real |\n| **Status do Veículo no Giro (`●`)** | `● Normal`: Tempo `< 60 min` e Peso `<= 45 t` | `● Atenção`: Tempo entre `60 e 119 min` | `● Crítico`: Tempo `>= 120 min` ou `Sobrepeso > 45 t` | **Configurável** na tabela `parametros_operacao` |\n| **Produtividade vs. Prancha (`t/h`)** | **Na meta:** `>= 100%` da Prancha | **Atenção:** `70% a 99%` da Prancha | **Abaixo da meta:** `< 70%` da Prancha | **Norma EMAP Cap. 9** *(Berço 99: 310 t/h \\| Berço 101: 458 t/h \\| Berço 102: 280 t/h \\| Expedição AZ: 300 t/h)* |\n| **Controle de Volume (Manifesto `150 t`)** | **NORMAL:** Volume `< 90%` do Manifesto (`< 135 t`) | **ATENÇÃO:** Volume entre `90% e 99%` (`135 a 149,9 t`) | **CRÍTICO:** Volume `>= 100%` atingido/ultrapassado (`>= 150 t`) | **Regra Oficial Q&A #15** *(Trava visual imediata para o CCO)* |\n\n**Como usar os Filtros Superiores:** Selecione no topo **`Terminal / Unidade`** (`VM`, `COPISI`, `TIPA`), **`Ambiente`** (`Cais (Berços)` ou `Armazém / AZ (Boxes)`), **`Berço / Box`** ou **`Operação / Navio`** para isolar qualquer berço ou armazém específico. Registros com `Status = 3 (Cancelado)` são descartados automaticamente."
+        "content": "| Escopo / Indicador | Status Normal (Verde) | Status Atenção (Amarelo / Laranja) | Status Crítico (Vermelho) | Regra Operacional COPI / EMAP |\n| :--- | :--- | :--- | :--- | :--- |\n| **Ambientes e Terminais (`Filtros no Topo`)** | **Cais (`⚓ Berços 99, 101, 102`)** e **Armazém (`🏭 AZ Boxes 01, 02`)** | Filtro isolado por **Terminal (`VM`, `COPISI`, `TIPA`)** | Filtro por **Operação / Navio (`Referencia`)** | Separa múltiplas operações de cais e de armazém em tempo real |\n| **Status do Veículo no Giro (`●`)** | `● Normal`: Tempo `< 60 min` e Peso `<= 45 t` | `● Atenção`: Tempo entre `60 e 119 min` | `● Crítico`: Tempo `>= 120 min` ou `Sobrepeso > 45 t` | **Configurável** na tabela `parametros_operacao` |\n| **Produtividade vs. Prancha (`t/h`)** | **Na meta:** `>= 100%` da Prancha | **Atenção:** `70% a 99%` da Prancha | **Abaixo da meta:** `< 70%` da Prancha | **Norma EMAP Cap. 9** *(Berço 99: 310 t/h \\| Berço 101: 458 t/h \\| Berço 102: 280 t/h \\| Expedição AZ: 300 t/h)* |\n| **Controle de Volume (Manifesto `150 t`)** | **NORMAL:** Volume `< 90%` do Manifesto (`< 135 t`) | **ATENÇÃO:** Volume entre `90% e 99%` (`135 a 149,9 t`) | **CRÍTICO:** Volume `>= 100%` atingido/ultrapassado (`>= 150 t`) | **Regra Oficial Q&A #15** *(Trava visual imediata para o CCO)* |\n\n**Como usar os Filtros Superiores:** Selecione no topo **`Terminal / Unidade`** (`Todos`, `VM`, `COPISI`, `TIPA`), **`Ambiente`** (`Todos`, `Cais (Berços)` ou `Armazém / AZ (Boxes)`), **`Berço / Box`** ou **`Operação / Navio`** para isolar qualquer berço ou armazém específico. Registros com `Status = 3 (Cancelado)` são descartados automaticamente."
       }
     }
   ],
@@ -596,78 +596,79 @@
   "templating": {
     "list": [
       {
-        "current": { "selected": true, "text": "Todos (VM, COPISI, TIPA)", "value": "ALL" },
+        "current": { "selected": true, "text": "Todos", "value": "Todos" },
         "hide": 0,
         "includeAll": false,
         "label": "Terminal / Unidade",
         "multi": false,
         "name": "unidade",
         "options": [
-          { "selected": true, "text": "Todos (VM, COPISI, TIPA)", "value": "ALL" },
-          { "selected": false, "text": "VM (Vila Maranhão)", "value": "VM" },
+          { "selected": true, "text": "Todos", "value": "Todos" },
+          { "selected": false, "text": "VM", "value": "VM" },
           { "selected": false, "text": "COPISI", "value": "COPISI" },
           { "selected": false, "text": "TIPA", "value": "TIPA" }
         ],
-        "query": "Todos (VM, COPISI, TIPA) : ALL, VM (Vila Maranhão) : VM, COPISI : COPISI, TIPA : TIPA",
+        "query": "Todos, VM, COPISI, TIPA",
         "skipUrlSync": false,
         "type": "custom"
       },
       {
-        "current": { "selected": true, "text": "Todos (Cais + Armazém AZ)", "value": "ALL" },
+        "current": { "selected": true, "text": "Todos", "value": "Todos" },
         "hide": 0,
         "includeAll": false,
         "label": "Ambiente (Cais / Armazém AZ)",
         "multi": false,
         "name": "ambiente",
         "options": [
-          { "selected": true, "text": "Todos (Cais + Armazém AZ)", "value": "ALL" },
-          { "selected": false, "text": "⚓ Cais (Berços)", "value": "Cais (Berços)" },
-          { "selected": false, "text": "🏭 Armazém / AZ (Boxes)", "value": "Armazém / AZ (Boxes)" }
+          { "selected": true, "text": "Todos", "value": "Todos" },
+          { "selected": false, "text": "Cais (Berços)", "value": "Cais (Berços)" },
+          { "selected": false, "text": "Armazém / AZ (Boxes)", "value": "Armazém / AZ (Boxes)" }
         ],
-        "query": "Todos (Cais + Armazém AZ) : ALL, ⚓ Cais (Berços) : Cais (Berços), 🏭 Armazém / AZ (Boxes) : Armazém / AZ (Boxes)",
+        "query": "Todos, Cais (Berços), Armazém / AZ (Boxes)",
         "skipUrlSync": false,
         "type": "custom"
       },
       {
-        "allValue": "ALL",
-        "current": { "selected": true, "text": "All", "value": "$__all" },
-        "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
-        "definition": "SELECT DISTINCT local_operacao FROM vw_movimentacao_por_local ORDER BY local_operacao;",
+        "current": { "selected": true, "text": "Todos", "value": "Todos" },
         "hide": 0,
-        "includeAll": true,
+        "includeAll": false,
         "label": "Berço / Box",
         "multi": false,
         "name": "local",
-        "options": [],
-        "query": "SELECT DISTINCT local_operacao FROM vw_movimentacao_por_local ORDER BY local_operacao;",
-        "refresh": 1,
-        "regex": "",
+        "options": [
+          { "selected": true, "text": "Todos", "value": "Todos" },
+          { "selected": false, "text": "Cais - Berço 99", "value": "Cais - Berço 99" },
+          { "selected": false, "text": "Cais - Berço 101", "value": "Cais - Berço 101" },
+          { "selected": false, "text": "Cais - Berço 102", "value": "Cais - Berço 102" },
+          { "selected": false, "text": "AZ - Box 01", "value": "AZ - Box 01" },
+          { "selected": false, "text": "AZ - Box 02", "value": "AZ - Box 02" }
+        ],
+        "query": "Todos, Cais - Berço 99, Cais - Berço 101, Cais - Berço 102, AZ - Box 01, AZ - Box 02",
         "skipUrlSync": false,
-        "sort": 1,
-        "type": "query"
+        "type": "custom"
       },
       {
-        "allValue": "ALL",
-        "current": { "selected": true, "text": "All", "value": "$__all" },
-        "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
-        "definition": "SELECT DISTINCT referencia FROM movimentacoes_rodoviarias WHERE referencia IS NOT NULL AND status IN (1, 2) ORDER BY referencia;",
+        "current": { "selected": true, "text": "Todos", "value": "Todos" },
         "hide": 0,
-        "includeAll": true,
+        "includeAll": false,
         "label": "Operação / Navio",
         "multi": false,
         "name": "operacao",
-        "options": [],
-        "query": "SELECT DISTINCT referencia FROM movimentacoes_rodoviarias WHERE referencia IS NOT NULL AND status IN (1, 2) ORDER BY referencia;",
-        "refresh": 1,
-        "regex": "",
+        "options": [
+          { "selected": true, "text": "Todos", "value": "Todos" },
+          { "selected": false, "text": "NAVIO-99-FERT", "value": "NAVIO-99-FERT" },
+          { "selected": false, "text": "NAVIO-101-CARVAO", "value": "NAVIO-101-CARVAO" },
+          { "selected": false, "text": "NAVIO-102-GRAOS", "value": "NAVIO-102-GRAOS" },
+          { "selected": false, "text": "EXP-AZ-PORTO", "value": "EXP-AZ-PORTO" }
+        ],
+        "query": "Todos, NAVIO-99-FERT, NAVIO-101-CARVAO, NAVIO-102-GRAOS, EXP-AZ-PORTO",
         "skipUrlSync": false,
-        "sort": 1,
-        "type": "query"
+        "type": "custom"
       }
     ]
   },
   "time": { "from": "now-6h", "to": "now" },
   "title": "Fusion Squad — Painel Integrado do CCO: Cais (Berços) & Armazém AZ (Boxes) [VM, COPISI, TIPA]",
   "uid": "fusion-cco-mvp-sprint2",
-  "version": 3
+  "version": 4
 }
