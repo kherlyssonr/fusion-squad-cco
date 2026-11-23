@@ -9,7 +9,8 @@
     "test": "node --test tests/health.test.js tests/sprint2.test.js",
     "test:auth": "node scripts/testar-auth-iport.js",
     "test:api": "node scripts/testar-api-rodoviaria.js",
-    "db:setup": "node scripts/setup-db.js"
+    "db:setup": "node scripts/setup-db.js",
+    "demo:live": "node scripts/demo-live.js"
   },
   "keywords": [],
   "author": "",

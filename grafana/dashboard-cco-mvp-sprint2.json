@@ -34,7 +34,7 @@
   "panels": [
     {
       "id": 1,
-      "title": "🚛 Veículos no Giro Agora",
+      "title": "Veículos no Giro Agora",
       "type": "stat",
       "gridPos": { "h": 5, "w": 3, "x": 0, "y": 0 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -44,7 +44,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT veiculos_no_giro AS \"Veículos no Pátio\" FROM vw_kpis_operacionais;",
+          "rawSql": "SELECT COUNT(*) AS \"Cais + Armazém AZ\" FROM vw_veiculos_no_giro WHERE ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}') AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}') AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -75,7 +75,7 @@
     },
     {
       "id": 2,
-      "title": "⚠️ Veículos em Alerta",
+      "title": "Veículos em Alerta",
       "type": "stat",
       "gridPos": { "h": 5, "w": 3, "x": 3, "y": 0 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -85,7 +85,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT veiculos_com_alerta AS \"Atenção / Crítico\" FROM vw_kpis_operacionais;",
+          "rawSql": "SELECT COUNT(*) AS \"Atenção / Crítico\" FROM vw_veiculos_no_giro WHERE (nivel_alerta LIKE 'Crítico%' OR nivel_alerta = 'Atenção') AND ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}') AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}') AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -118,7 +118,7 @@
     },
     {
       "id": 3,
-      "title": "⚖️ Veículos com Sobrepeso",
+      "title": "Veículos com Sobrepeso",
       "type": "stat",
       "gridPos": { "h": 5, "w": 3, "x": 6, "y": 0 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -128,7 +128,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT veiculos_com_sobrepeso AS \"Acima de 45 t\" FROM vw_kpis_operacionais;",
+          "rawSql": "SELECT COUNT(*) AS \"Acima de 45 t\" FROM vw_veiculos_no_giro WHERE nivel_alerta LIKE '%Sobrepeso%' AND ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}') AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}') AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -160,7 +160,7 @@
     },
     {
       "id": 4,
-      "title": "⚡ Produtividade Real (t/h) vs Prancha (40 t/h)",
+      "title": "Produtividade Real (t/h) vs Prancha (40 t/h)",
       "type": "gauge",
       "gridPos": { "h": 5, "w": 5, "x": 9, "y": 0 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -170,7 +170,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT produtividade_ton_hora AS \"Produtividade (t/h)\" FROM vw_kpis_operacionais;",
+          "rawSql": "SELECT ROUND((COALESCE(SUM(CASE WHEN tipo_movimentacao = 'Saída' THEN peso_movimentado ELSE 0 END), 0) / 1000) / GREATEST(TIMESTAMPDIFF(MINUTE, MIN(data_movimentacao), MAX(data_movimentacao)) / 60.0, 1.0), 2) AS \"Produtividade (t/h)\" FROM movimentacoes_rodoviarias WHERE status IN (1, 2) AND ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR (CASE WHEN COALESCE(local_operacao, '') LIKE '%Berço%' OR COALESCE(local_operacao, '') LIKE '%Berco%' OR COALESCE(local_operacao, '') LIKE '%Cais%' THEN 'Cais (Berços)' ELSE 'Armazém / AZ (Boxes)' END) = '${ambiente:raw}') AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}') AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -204,7 +204,7 @@
     },
     {
       "id": 5,
-      "title": "📦 Volume Realizado (t) vs Manifestado (150 t)",
+      "title": "Volume Realizado (t) vs Manifestado (150 t)",
       "type": "gauge",
       "gridPos": { "h": 5, "w": 5, "x": 14, "y": 0 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -214,7 +214,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT volume_realizado_ton AS \"Volume Realizado (t)\" FROM vw_kpis_operacionais;",
+          "rawSql": "SELECT ROUND(COALESCE(SUM(CASE WHEN tipo_movimentacao = 'Saída' THEN peso_movimentado ELSE 0 END), 0) / 1000, 2) AS \"Volume Realizado (t)\" FROM movimentacoes_rodoviarias WHERE status IN (1, 2) AND ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR (CASE WHEN COALESCE(local_operacao, '') LIKE '%Berço%' OR COALESCE(local_operacao, '') LIKE '%Berco%' OR COALESCE(local_operacao, '') LIKE '%Cais%' THEN 'Cais (Berços)' ELSE 'Armazém / AZ (Boxes)' END) = '${ambiente:raw}') AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}') AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -248,7 +248,7 @@
     },
     {
       "id": 6,
-      "title": "🛡️ Controle de Volume (Realizado x Manifestado)",
+      "title": "Controle de Volume (Realizado x Manifestado)",
       "type": "stat",
       "gridPos": { "h": 5, "w": 5, "x": 19, "y": 0 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -258,7 +258,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT alerta_controle_volume AS \"Status de Volume\" FROM vw_kpis_operacionais;",
+          "rawSql": "SELECT CASE WHEN (COALESCE(SUM(CASE WHEN tipo_movimentacao = 'Saída' THEN peso_movimentado ELSE 0 END), 0) / 1000) >= 150 THEN 'CRÍTICO: VOLUME MANIFESTADO ATINGIDO/ULTRAPASSADO' WHEN (COALESCE(SUM(CASE WHEN tipo_movimentacao = 'Saída' THEN peso_movimentado ELSE 0 END), 0) / 1000) >= 135 THEN 'ATENÇÃO: VOLUME PRÓXIMO DO MANIFESTADO (>= 90%)' ELSE 'NORMAL' END AS \"Status de Volume\" FROM movimentacoes_rodoviarias WHERE status IN (1, 2) AND ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}') AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR (CASE WHEN COALESCE(local_operacao, '') LIKE '%Berço%' OR COALESCE(local_operacao, '') LIKE '%Berco%' OR COALESCE(local_operacao, '') LIKE '%Cais%' THEN 'Cais (Berços)' ELSE 'Armazém / AZ (Boxes)' END) = '${ambiente:raw}') AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}') AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -269,9 +269,9 @@
             {
               "type": "value",
               "options": {
-                "NORMAL": { "color": "green", "index": 0, "text": "✔ NORMAL (Dentro do Manifesto)" },
-                "ATENÇÃO: VOLUME PRÓXIMO DO MANIFESTADO (>= 90%)": { "color": "orange", "index": 1, "text": "⚠ ATENÇÃO (>= 90% Manifestado)" },
-                "CRÍTICO: VOLUME MANIFESTADO ATINGIDO/ULTRAPASSADO": { "color": "red", "index": 2, "text": "🚨 CRÍTICO: MANIFESTO ATINGIDO!" }
+                "NORMAL": { "color": "green", "index": 0, "text": "NORMAL (Dentro do Manifesto)" },
+                "ATENÇÃO: VOLUME PRÓXIMO DO MANIFESTADO (>= 90%)": { "color": "orange", "index": 1, "text": "ATENÇÃO (>= 90% Manifestado)" },
+                "CRÍTICO: VOLUME MANIFESTADO ATINGIDO/ULTRAPASSADO": { "color": "red", "index": 2, "text": "CRÍTICO: MANIFESTO ATINGIDO!" }
               }
             }
           ],
@@ -299,7 +299,7 @@
     },
     {
       "id": 7,
-      "title": "📋 Monitoramento em Tempo Real — Veículos no Giro (Pátio CCO)",
+      "title": "Monitoramento em Tempo Real — Veículos no Giro (Cais / Berços + Armazém AZ / Boxes)",
       "type": "table",
       "gridPos": { "h": 9, "w": 15, "x": 0, "y": 5 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -309,7 +309,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  placa_veiculo AS \"Placa\",\n  ticket AS \"Ticket\",\n  local_operacao AS \"Etapa / Local\",\n  tempo_permanencia_min AS \"Tempo no Giro (min)\",\n  peso_entrada_kg AS \"Peso Balança (kg)\",\n  nivel_alerta AS \"Status\",\n  observacao AS \"Observação Operacional\"\nFROM vw_veiculos_no_giro\nORDER BY tempo_permanencia_min DESC;",
+          "rawSql": "SELECT\n  unidade AS \"Terminal\",\n  ambiente_operacao AS \"Ambiente\",\n  local_operacao AS \"Berço / Box\",\n  referencia AS \"Operação / Navio\",\n  placa_veiculo AS \"Placa\",\n  ticket AS \"Ticket\",\n  tempo_permanencia_min AS \"Tempo no Giro (min)\",\n  peso_entrada_kg AS \"Peso Balança (kg)\",\n  nivel_alerta AS \"Status\",\n  observacao AS \"Observação Operacional\"\nFROM vw_veiculos_no_giro\nWHERE ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}')\n  AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}')\n  AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}')\n  AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}')\nORDER BY tempo_permanencia_min DESC;",
           "refId": "A"
         }
       ],
@@ -317,11 +317,51 @@
         "defaults": {},
         "overrides": [
           {
+            "matcher": { "id": "byName", "options": "Terminal" },
+            "properties": [
+              { "id": "custom.width", "value": 85 },
+              { "id": "custom.align", "value": "center" },
+              { "id": "custom.cellOptions", "value": { "type": "color-background" } },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "VM": { "color": "blue", "index": 0, "text": "VM" },
+                      "COPISI": { "color": "purple", "index": 1, "text": "COPISI" },
+                      "TIPA": { "color": "dark-blue", "index": 2, "text": "TIPA" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Ambiente" },
+            "properties": [
+              { "id": "custom.width", "value": 150 },
+              { "id": "custom.cellOptions", "value": { "type": "color-text" } },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Cais (Berços)": { "color": "light-blue", "index": 0, "text": "⚓ Cais (Berços)" },
+                      "Armazém / AZ (Boxes)": { "color": "semi-dark-orange", "index": 1, "text": "🏭 Armazém AZ (Boxes)" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "matcher": { "id": "byName", "options": "Status" },
             "properties": [
               {
                 "id": "custom.cellOptions",
-                "value": { "type": "color-background" }
+                "value": { "type": "color-text" }
               },
               {
                 "id": "custom.align",
@@ -333,10 +373,10 @@
                   {
                     "type": "value",
                     "options": {
-                      "Normal": { "color": "green", "index": 0, "text": "✔ Normal" },
-                      "Atenção": { "color": "orange", "index": 1, "text": "⚠ Atenção" },
-                      "Crítico": { "color": "red", "index": 2, "text": "🚨 Crítico" },
-                      "Crítico (Sobrepeso)": { "color": "dark-red", "index": 3, "text": "⚖️ Sobrepeso Crítico" }
+                      "Normal": { "color": "green", "index": 0, "text": "● Normal" },
+                      "Atenção": { "color": "yellow", "index": 1, "text": "● Atenção" },
+                      "Crítico": { "color": "red", "index": 2, "text": "● Crítico" },
+                      "Crítico (Sobrepeso)": { "color": "dark-red", "index": 3, "text": "● Crítico (Sobrepeso)" }
                     }
                   }
                 ]
@@ -380,7 +420,7 @@
     },
     {
       "id": 8,
-      "title": "📊 Movimentação e Volume por Etapa / Box",
+      "title": "Movimentação e Volume por Berço (Cais) e Box (Armazém AZ)",
       "type": "barchart",
       "gridPos": { "h": 9, "w": 9, "x": 15, "y": 5 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -390,7 +430,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  local_operacao AS \"Local\",\n  veiculos_no_giro AS \"Veículos no Giro\",\n  viagens_concluidas AS \"Viagens Concluídas\",\n  volume_realizado_ton AS \"Volume (t)\"\nFROM vw_movimentacao_por_local;",
+          "rawSql": "SELECT\n  CONCAT(local_operacao, ' [', unidade, ']') AS \"Berço / Box (Terminal)\",\n  veiculos_no_giro AS \"Veículos no Giro\",\n  viagens_concluidas AS \"Viagens Concluídas\",\n  volume_realizado_ton AS \"Volume (t)\"\nFROM vw_movimentacao_por_local\nWHERE ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}')\n  AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}')\n  AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}')\n  AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -406,7 +446,7 @@
     },
     {
       "id": 9,
-      "title": "🔄 Quantidade de Viagens (Giros) e Volume por Placa",
+      "title": "Quantidade de Viagens (Giros) e Volume por Placa (Cais & Armazém AZ)",
       "type": "table",
       "gridPos": { "h": 7, "w": 12, "x": 0, "y": 14 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -416,7 +456,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  placa_veiculo AS \"Placa\",\n  nome_transportadora AS \"Transportadora\",\n  total_entradas AS \"Entradas\",\n  viagens_concluidas AS \"Giros Concluídos\",\n  volume_realizado_ton AS \"Volume Total (t)\"\nFROM vw_viagens_por_veiculo;",
+          "rawSql": "SELECT\n  placa_veiculo AS \"Placa\",\n  unidade AS \"Terminal\",\n  ambiente_operacao AS \"Ambiente\",\n  local_operacao AS \"Último Berço / Box\",\n  nome_transportadora AS \"Transportadora\",\n  total_entradas AS \"Entradas\",\n  viagens_concluidas AS \"Giros Concluídos\",\n  volume_realizado_ton AS \"Volume Total (t)\"\nFROM vw_viagens_por_veiculo\nWHERE ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}')\n  AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}')\n  AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}')\n  AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -459,7 +499,7 @@
     },
     {
       "id": 10,
-      "title": "⚓ Desempenho de Prancha por Box / Local (Referência CCO)",
+      "title": "Desempenho de Prancha por Berço (Cais) e Box (Armazém AZ)",
       "type": "table",
       "gridPos": { "h": 7, "w": 12, "x": 12, "y": 14 },
       "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
@@ -469,7 +509,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  local_operacao AS \"Local / Box\",\n  volume_realizado_ton AS \"Volume (t)\",\n  produtividade_ton_hora AS \"Produtividade (t/h)\",\n  meta_prancha_ton_hora AS \"Meta Prancha (t/h)\",\n  percentual_prancha AS \"% Desempenho\",\n  status_prancha AS \"Status da Prancha\"\nFROM vw_movimentacao_por_local;",
+          "rawSql": "SELECT\n  unidade AS \"Terminal\",\n  ambiente_operacao AS \"Ambiente\",\n  local_operacao AS \"Berço / Box\",\n  referencia AS \"Operação / Navio\",\n  volume_realizado_ton AS \"Volume (t)\",\n  produtividade_ton_hora AS \"Produtividade (t/h)\",\n  meta_prancha_ton_hora AS \"Meta Prancha (t/h)\",\n  percentual_prancha AS \"% Desempenho\",\n  status_prancha AS \"Status da Prancha\"\nFROM vw_movimentacao_por_local\nWHERE ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}')\n  AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}')\n  AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}')\n  AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -493,8 +533,8 @@
                   {
                     "type": "value",
                     "options": {
-                      "Na meta": { "color": "green", "index": 0, "text": "✔ Na meta (>= 100%)" },
-                      "Abaixo da meta": { "color": "orange", "index": 1, "text": "⚠ Abaixo (< 100%)" }
+                      "Na meta": { "color": "green", "index": 0, "text": "Na meta (>= 100%)" },
+                      "Abaixo da meta": { "color": "orange", "index": 1, "text": "Abaixo (< 100%)" }
                     }
                   }
                 ]
@@ -538,14 +578,97 @@
         "showHeader": true,
         "cellHeight": "sm"
       }
+    },
+    {
+      "id": 11,
+      "title": "Legenda Operacional — Cais (Berços), Armazém AZ (Boxes), Terminais (VM, COPISI, TIPA) e Criticidade",
+      "type": "text",
+      "gridPos": { "h": 6, "w": 24, "x": 0, "y": 21 },
+      "options": {
+        "mode": "markdown",
+        "content": "| Escopo / Indicador | Status Normal (Verde) | Status Atenção (Amarelo / Laranja) | Status Crítico (Vermelho) | Regra Operacional COPI / EMAP |\n| :--- | :--- | :--- | :--- | :--- |\n| **Ambientes e Terminais (`Filtros no Topo`)** | **Cais (`⚓ Berços 99, 101, 102`)** e **Armazém (`🏭 AZ Boxes 01, 02`)** | Filtro isolado por **Terminal (`VM`, `COPISI`, `TIPA`)** | Filtro por **Operação / Navio (`Referencia`)** | Separa múltiplas operações de cais e de armazém em tempo real |\n| **Status do Veículo no Giro (`●`)** | `● Normal`: Tempo `< 60 min` e Peso `<= 45 t` | `● Atenção`: Tempo entre `60 e 119 min` | `● Crítico`: Tempo `>= 120 min` ou `Sobrepeso > 45 t` | **Configurável** na tabela `parametros_operacao` |\n| **Produtividade vs. Prancha (`t/h`)** | **Na meta:** `>= 100%` da Prancha | **Atenção:** `70% a 99%` da Prancha | **Abaixo da meta:** `< 70%` da Prancha | **Norma EMAP Cap. 9** *(Berço 99: 310 t/h \\| Berço 101: 458 t/h \\| Berço 102: 280 t/h \\| Expedição AZ: 300 t/h)* |\n| **Controle de Volume (Manifesto `150 t`)** | **NORMAL:** Volume `< 90%` do Manifesto (`< 135 t`) | **ATENÇÃO:** Volume entre `90% e 99%` (`135 a 149,9 t`) | **CRÍTICO:** Volume `>= 100%` atingido/ultrapassado (`>= 150 t`) | **Regra Oficial Q&A #15** *(Trava visual imediata para o CCO)* |\n\n**Como usar os Filtros Superiores:** Selecione no topo **`Terminal / Unidade`** (`Todos`, `VM`, `COPISI`, `TIPA`), **`Ambiente`** (`Todos`, `Cais (Berços)` ou `Armazém / AZ (Boxes)`), **`Berço / Box`** ou **`Operação / Navio`** para isolar qualquer berço ou armazém específico. Registros com `Status = 3 (Cancelado)` são descartados automaticamente."
+      }
     }
   ],
-  "refresh": "10s",
+  "refresh": "5s",
   "schemaVersion": 39,
-  "tags": ["fusion-squad", "cco", "copi", "mvp"],
-  "templating": { "list": [] },
+  "tags": ["fusion-squad", "cco", "copi", "cais-bercos", "armazem-az"],
+  "templating": {
+    "list": [
+      {
+        "current": { "selected": true, "text": "Todos", "value": "Todos" },
+        "hide": 0,
+        "includeAll": false,
+        "label": "Terminal / Unidade",
+        "multi": false,
+        "name": "unidade",
+        "options": [
+          { "selected": true, "text": "Todos", "value": "Todos" },
+          { "selected": false, "text": "VM", "value": "VM" },
+          { "selected": false, "text": "COPISI", "value": "COPISI" },
+          { "selected": false, "text": "TIPA", "value": "TIPA" }
+        ],
+        "query": "Todos, VM, COPISI, TIPA",
+        "skipUrlSync": false,
+        "type": "custom"
+      },
+      {
+        "current": { "selected": true, "text": "Todos", "value": "Todos" },
+        "hide": 0,
+        "includeAll": false,
+        "label": "Ambiente (Cais / Armazém AZ)",
+        "multi": false,
+        "name": "ambiente",
+        "options": [
+          { "selected": true, "text": "Todos", "value": "Todos" },
+          { "selected": false, "text": "Cais (Berços)", "value": "Cais (Berços)" },
+          { "selected": false, "text": "Armazém / AZ (Boxes)", "value": "Armazém / AZ (Boxes)" }
+        ],
+        "query": "Todos, Cais (Berços), Armazém / AZ (Boxes)",
+        "skipUrlSync": false,
+        "type": "custom"
+      },
+      {
+        "current": { "selected": true, "text": "Todos", "value": "Todos" },
+        "hide": 0,
+        "includeAll": false,
+        "label": "Berço / Box",
+        "multi": false,
+        "name": "local",
+        "options": [
+          { "selected": true, "text": "Todos", "value": "Todos" },
+          { "selected": false, "text": "Cais - Berço 99", "value": "Cais - Berço 99" },
+          { "selected": false, "text": "Cais - Berço 101", "value": "Cais - Berço 101" },
+          { "selected": false, "text": "Cais - Berço 102", "value": "Cais - Berço 102" },
+          { "selected": false, "text": "AZ - Box 01", "value": "AZ - Box 01" },
+          { "selected": false, "text": "AZ - Box 02", "value": "AZ - Box 02" }
+        ],
+        "query": "Todos, Cais - Berço 99, Cais - Berço 101, Cais - Berço 102, AZ - Box 01, AZ - Box 02",
+        "skipUrlSync": false,
+        "type": "custom"
+      },
+      {
+        "current": { "selected": true, "text": "Todos", "value": "Todos" },
+        "hide": 0,
+        "includeAll": false,
+        "label": "Operação / Navio",
+        "multi": false,
+        "name": "operacao",
+        "options": [
+          { "selected": true, "text": "Todos", "value": "Todos" },
+          { "selected": false, "text": "NAVIO-99-FERT", "value": "NAVIO-99-FERT" },
+          { "selected": false, "text": "NAVIO-101-CARVAO", "value": "NAVIO-101-CARVAO" },
+          { "selected": false, "text": "NAVIO-102-GRAOS", "value": "NAVIO-102-GRAOS" },
+          { "selected": false, "text": "EXP-AZ-PORTO", "value": "EXP-AZ-PORTO" }
+        ],
+        "query": "Todos, NAVIO-99-FERT, NAVIO-101-CARVAO, NAVIO-102-GRAOS, EXP-AZ-PORTO",
+        "skipUrlSync": false,
+        "type": "custom"
+      }
+    ]
+  },
   "time": { "from": "now-6h", "to": "now" },
-  "title": "Fusion Squad — Painel Integrado de Monitoramento do CCO (COPI / iPort)",
+  "title": "Fusion Squad — Painel Integrado do CCO: Cais (Berços) & Armazém AZ (Boxes) [VM, COPISI, TIPA]",
   "uid": "fusion-cco-mvp-sprint2",
-  "version": 2
+  "version": 4
 }
