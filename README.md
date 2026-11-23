@@ -1,6 +1,6 @@
 ﻿<div align="center">
 
-<img src="./docs/img/logosss.png" alt="Logotipos da 3ª edição do Jovem Tech, COPI Operações Integradas e Fusion Squad" width="660" />
+<img src="./docs/img/logos-transparent.png" alt="Logotipos da 3ª edição do Jovem Tech, COPI Operações Integradas e Fusion Squad" width="660" />
 
 # 🚛 Fusion Squad — Monitoramento Operacional do CCO
 
@@ -26,9 +26,9 @@ O back-end consulta entradas e saídas, persiste os registros no MySQL e calcula
 
 O repositório inclui dados de demonstração para validar o fluxo MySQL → Grafana sem depender da API externa. A operação com dados reais depende das credenciais e da disponibilidade da homologação da COPI.
 
-![Dashboard integrado de monitoramento do CCO no Grafana, com veículos no pátio, produtividade, volumes, alertas e desempenho por box](./docs/img/dashboard.jpeg)
+![Demonstração animada do dashboard integrado do CCO no Grafana](./docs/img/dashboard.gif)
 
-*Visão do painel com dados de demonstração. Os valores e o tempo de permanência variam conforme os registros e o momento da consulta.*
+*Animação do painel com dados de demonstração, exibida automaticamente em repetição. Os valores e o tempo de permanência variam conforme os registros e o momento da consulta.*
 
 ## Funcionalidades e indicadores
 
