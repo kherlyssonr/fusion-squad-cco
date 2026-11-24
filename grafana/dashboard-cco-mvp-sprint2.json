@@ -36,11 +36,22 @@
       "id": 1,
       "title": "Veículos no Giro Agora",
       "type": "stat",
-      "gridPos": { "h": 5, "w": 3, "x": 0, "y": 0 },
-      "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+      "gridPos": {
+        "h": 5,
+        "w": 3,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "mysql",
+        "uid": "${DS_MYSQL}"
+      },
       "targets": [
         {
-          "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+          "datasource": {
+            "type": "mysql",
+            "uid": "${DS_MYSQL}"
+          },
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
@@ -50,11 +61,16 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "thresholds" },
+          "color": {
+            "mode": "thresholds"
+          },
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              { "color": "blue", "value": null }
+              {
+                "color": "blue",
+                "value": null
+              }
             ]
           }
         },
@@ -66,7 +82,9 @@
         "justifyMode": "center",
         "orientation": "auto",
         "reduceOptions": {
-          "calcs": ["lastNotNull"],
+          "calcs": [
+            "lastNotNull"
+          ],
           "fields": "",
           "values": false
         },
@@ -77,11 +95,22 @@
       "id": 2,
       "title": "Veículos em Alerta",
       "type": "stat",
-      "gridPos": { "h": 5, "w": 3, "x": 3, "y": 0 },
-      "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+      "gridPos": {
+        "h": 5,
+        "w": 3,
+        "x": 3,
+        "y": 0
+      },
+      "datasource": {
+        "type": "mysql",
+        "uid": "${DS_MYSQL}"
+      },
       "targets": [
         {
-          "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+          "datasource": {
+            "type": "mysql",
+            "uid": "${DS_MYSQL}"
+          },
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
@@ -91,13 +120,24 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "thresholds" },
+          "color": {
+            "mode": "thresholds"
+          },
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              { "color": "green", "value": null },
-              { "color": "orange", "value": 1 },
-              { "color": "red", "value": 2 }
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 2
+              }
             ]
           }
         },
@@ -109,7 +149,9 @@
         "justifyMode": "center",
         "orientation": "auto",
         "reduceOptions": {
-          "calcs": ["lastNotNull"],
+          "calcs": [
+            "lastNotNull"
+          ],
           "fields": "",
           "values": false
         },
@@ -120,11 +162,22 @@
       "id": 3,
       "title": "Veículos com Sobrepeso",
       "type": "stat",
-      "gridPos": { "h": 5, "w": 3, "x": 6, "y": 0 },
-      "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+      "gridPos": {
+        "h": 5,
+        "w": 3,
+        "x": 6,
+        "y": 0
+      },
+      "datasource": {
+        "type": "mysql",
+        "uid": "${DS_MYSQL}"
+      },
       "targets": [
         {
-          "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+          "datasource": {
+            "type": "mysql",
+            "uid": "${DS_MYSQL}"
+          },
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
@@ -134,12 +187,20 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "thresholds" },
+          "color": {
+            "mode": "thresholds"
+          },
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              { "color": "green", "value": null },
-              { "color": "dark-red", "value": 1 }
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "dark-red",
+                "value": 1
+              }
             ]
           }
         },
@@ -151,7 +212,9 @@
         "justifyMode": "center",
         "orientation": "auto",
         "reduceOptions": {
-          "calcs": ["lastNotNull"],
+          "calcs": [
+            "lastNotNull"
+          ],
           "fields": "",
           "values": false
         },
@@ -162,11 +225,22 @@
       "id": 4,
       "title": "Produtividade Real (t/h) vs Prancha (40 t/h)",
       "type": "gauge",
-      "gridPos": { "h": 5, "w": 5, "x": 9, "y": 0 },
-      "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+      "gridPos": {
+        "h": 5,
+        "w": 5,
+        "x": 9,
+        "y": 0
+      },
+      "datasource": {
+        "type": "mysql",
+        "uid": "${DS_MYSQL}"
+      },
       "targets": [
         {
-          "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+          "datasource": {
+            "type": "mysql",
+            "uid": "${DS_MYSQL}"
+          },
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
@@ -179,13 +253,24 @@
           "unit": "t/h",
           "min": 0,
           "max": 60,
-          "color": { "mode": "thresholds" },
+          "color": {
+            "mode": "thresholds"
+          },
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              { "color": "red", "value": null },
-              { "color": "orange", "value": 28 },
-              { "color": "green", "value": 40 }
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 28
+              },
+              {
+                "color": "green",
+                "value": 40
+              }
             ]
           }
         },
@@ -194,7 +279,9 @@
       "options": {
         "orientation": "auto",
         "reduceOptions": {
-          "calcs": ["lastNotNull"],
+          "calcs": [
+            "lastNotNull"
+          ],
           "fields": "",
           "values": false
         },
@@ -206,11 +293,22 @@
       "id": 5,
       "title": "Volume Realizado (t) vs Manifestado (150 t)",
       "type": "gauge",
-      "gridPos": { "h": 5, "w": 5, "x": 14, "y": 0 },
-      "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+      "gridPos": {
+        "h": 5,
+        "w": 5,
+        "x": 14,
+        "y": 0
+      },
+      "datasource": {
+        "type": "mysql",
+        "uid": "${DS_MYSQL}"
+      },
       "targets": [
         {
-          "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+          "datasource": {
+            "type": "mysql",
+            "uid": "${DS_MYSQL}"
+          },
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
@@ -223,13 +321,24 @@
           "unit": "t",
           "min": 0,
           "max": 160,
-          "color": { "mode": "thresholds" },
+          "color": {
+            "mode": "thresholds"
+          },
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              { "color": "green", "value": null },
-              { "color": "orange", "value": 135 },
-              { "color": "red", "value": 150 }
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 135
+              },
+              {
+                "color": "red",
+                "value": 150
+              }
             ]
           }
         },
@@ -238,7 +347,9 @@
       "options": {
         "orientation": "auto",
         "reduceOptions": {
-          "calcs": ["lastNotNull"],
+          "calcs": [
+            "lastNotNull"
+          ],
           "fields": "",
           "values": false
         },
@@ -250,11 +361,22 @@
       "id": 6,
       "title": "Controle de Volume (Realizado x Manifestado)",
       "type": "stat",
-      "gridPos": { "h": 5, "w": 5, "x": 19, "y": 0 },
-      "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+      "gridPos": {
+        "h": 5,
+        "w": 5,
+        "x": 19,
+        "y": 0
+      },
+      "datasource": {
+        "type": "mysql",
+        "uid": "${DS_MYSQL}"
+      },
       "targets": [
         {
-          "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+          "datasource": {
+            "type": "mysql",
+            "uid": "${DS_MYSQL}"
+          },
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
@@ -264,21 +386,38 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "thresholds" },
+          "color": {
+            "mode": "thresholds"
+          },
           "mappings": [
             {
               "type": "value",
               "options": {
-                "NORMAL": { "color": "green", "index": 0, "text": "NORMAL (Dentro do Manifesto)" },
-                "ATENÇÃO: VOLUME PRÓXIMO DO MANIFESTADO (>= 90%)": { "color": "orange", "index": 1, "text": "ATENÇÃO (>= 90% Manifestado)" },
-                "CRÍTICO: VOLUME MANIFESTADO ATINGIDO/ULTRAPASSADO": { "color": "red", "index": 2, "text": "CRÍTICO: MANIFESTO ATINGIDO!" }
+                "NORMAL": {
+                  "color": "green",
+                  "index": 0,
+                  "text": "NORMAL (Dentro do Manifesto)"
+                },
+                "ATENÇÃO: VOLUME PRÓXIMO DO MANIFESTADO (>= 90%)": {
+                  "color": "orange",
+                  "index": 1,
+                  "text": "ATENÇÃO (>= 90% Manifestado)"
+                },
+                "CRÍTICO: VOLUME MANIFESTADO ATINGIDO/ULTRAPASSADO": {
+                  "color": "red",
+                  "index": 2,
+                  "text": "CRÍTICO: MANIFESTO ATINGIDO!"
+                }
               }
             }
           ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              { "color": "green", "value": null }
+              {
+                "color": "green",
+                "value": null
+              }
             ]
           }
         },
@@ -290,7 +429,9 @@
         "justifyMode": "center",
         "orientation": "auto",
         "reduceOptions": {
-          "calcs": ["lastNotNull"],
+          "calcs": [
+            "lastNotNull"
+          ],
           "fields": "/^Status de Volume$/",
           "values": false
         },
@@ -301,11 +442,22 @@
       "id": 7,
       "title": "Monitoramento em Tempo Real — Veículos no Giro (Cais / Berços + Armazém AZ / Boxes)",
       "type": "table",
-      "gridPos": { "h": 9, "w": 15, "x": 0, "y": 5 },
-      "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+      "gridPos": {
+        "h": 9,
+        "w": 15,
+        "x": 0,
+        "y": 5
+      },
+      "datasource": {
+        "type": "mysql",
+        "uid": "${DS_MYSQL}"
+      },
       "targets": [
         {
-          "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+          "datasource": {
+            "type": "mysql",
+            "uid": "${DS_MYSQL}"
+          },
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
@@ -317,20 +469,46 @@
         "defaults": {},
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "Terminal" },
+            "matcher": {
+              "id": "byName",
+              "options": "Terminal"
+            },
             "properties": [
-              { "id": "custom.width", "value": 85 },
-              { "id": "custom.align", "value": "center" },
-              { "id": "custom.cellOptions", "value": { "type": "color-background" } },
+              {
+                "id": "custom.width",
+                "value": 85
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              },
               {
                 "id": "mappings",
                 "value": [
                   {
                     "type": "value",
                     "options": {
-                      "VM": { "color": "blue", "index": 0, "text": "VM" },
-                      "COPISI": { "color": "purple", "index": 1, "text": "COPISI" },
-                      "TIPA": { "color": "dark-blue", "index": 2, "text": "TIPA" }
+                      "VM": {
+                        "color": "blue",
+                        "index": 0,
+                        "text": "VM"
+                      },
+                      "COPISI": {
+                        "color": "purple",
+                        "index": 1,
+                        "text": "COPISI"
+                      },
+                      "TIPA": {
+                        "color": "dark-blue",
+                        "index": 2,
+                        "text": "TIPA"
+                      }
                     }
                   }
                 ]
@@ -338,18 +516,37 @@
             ]
           },
           {
-            "matcher": { "id": "byName", "options": "Ambiente" },
+            "matcher": {
+              "id": "byName",
+              "options": "Ambiente"
+            },
             "properties": [
-              { "id": "custom.width", "value": 150 },
-              { "id": "custom.cellOptions", "value": { "type": "color-text" } },
+              {
+                "id": "custom.width",
+                "value": 150
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
               {
                 "id": "mappings",
                 "value": [
                   {
                     "type": "value",
                     "options": {
-                      "Cais (Berços)": { "color": "light-blue", "index": 0, "text": "⚓ Cais (Berços)" },
-                      "Armazém / AZ (Boxes)": { "color": "semi-dark-orange", "index": 1, "text": "🏭 Armazém AZ (Boxes)" }
+                      "Cais (Berços)": {
+                        "color": "light-blue",
+                        "index": 0,
+                        "text": "Cais (Berços)"
+                      },
+                      "Armazém / AZ (Boxes)": {
+                        "color": "semi-dark-orange",
+                        "index": 1,
+                        "text": "Armazém AZ (Boxes)"
+                      }
                     }
                   }
                 ]
@@ -357,11 +554,16 @@
             ]
           },
           {
-            "matcher": { "id": "byName", "options": "Status" },
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
             "properties": [
               {
                 "id": "custom.cellOptions",
-                "value": { "type": "color-text" }
+                "value": {
+                  "type": "color-text"
+                }
               },
               {
                 "id": "custom.align",
@@ -373,10 +575,26 @@
                   {
                     "type": "value",
                     "options": {
-                      "Normal": { "color": "green", "index": 0, "text": "● Normal" },
-                      "Atenção": { "color": "yellow", "index": 1, "text": "● Atenção" },
-                      "Crítico": { "color": "red", "index": 2, "text": "● Crítico" },
-                      "Crítico (Sobrepeso)": { "color": "dark-red", "index": 3, "text": "● Crítico (Sobrepeso)" }
+                      "Normal": {
+                        "color": "green",
+                        "index": 0,
+                        "text": "● Normal"
+                      },
+                      "Atenção": {
+                        "color": "yellow",
+                        "index": 1,
+                        "text": "● Atenção"
+                      },
+                      "Crítico": {
+                        "color": "red",
+                        "index": 2,
+                        "text": "● Crítico"
+                      },
+                      "Crítico (Sobrepeso)": {
+                        "color": "dark-red",
+                        "index": 3,
+                        "text": "● Crítico (Sobrepeso)"
+                      }
                     }
                   }
                 ]
@@ -384,11 +602,17 @@
             ]
           },
           {
-            "matcher": { "id": "byName", "options": "Tempo no Giro (min)" },
+            "matcher": {
+              "id": "byName",
+              "options": "Tempo no Giro (min)"
+            },
             "properties": [
               {
                 "id": "custom.cellOptions",
-                "value": { "mode": "gradient", "type": "gauge" }
+                "value": {
+                  "mode": "gradient",
+                  "type": "gauge"
+                }
               },
               {
                 "id": "min",
@@ -403,9 +627,18 @@
                 "value": {
                   "mode": "absolute",
                   "steps": [
-                    { "color": "green", "value": null },
-                    { "color": "orange", "value": 60 },
-                    { "color": "red", "value": 120 }
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 60
+                    },
+                    {
+                      "color": "red",
+                      "value": 120
+                    }
                   ]
                 }
               }
@@ -422,11 +655,22 @@
       "id": 8,
       "title": "Movimentação e Volume por Berço (Cais) e Box (Armazém AZ)",
       "type": "barchart",
-      "gridPos": { "h": 9, "w": 9, "x": 15, "y": 5 },
-      "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+      "gridPos": {
+        "h": 9,
+        "w": 9,
+        "x": 15,
+        "y": 5
+      },
+      "datasource": {
+        "type": "mysql",
+        "uid": "${DS_MYSQL}"
+      },
       "targets": [
         {
-          "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+          "datasource": {
+            "type": "mysql",
+            "uid": "${DS_MYSQL}"
+          },
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
@@ -448,11 +692,22 @@
       "id": 9,
       "title": "Quantidade de Viagens (Giros) e Volume por Placa (Cais & Armazém AZ)",
       "type": "table",
-      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 14 },
-      "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 14
+      },
+      "datasource": {
+        "type": "mysql",
+        "uid": "${DS_MYSQL}"
+      },
       "targets": [
         {
-          "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+          "datasource": {
+            "type": "mysql",
+            "uid": "${DS_MYSQL}"
+          },
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
@@ -464,11 +719,17 @@
         "defaults": {},
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "Volume Total (t)" },
+            "matcher": {
+              "id": "byName",
+              "options": "Volume Total (t)"
+            },
             "properties": [
               {
                 "id": "custom.cellOptions",
-                "value": { "mode": "gradient", "type": "gauge" }
+                "value": {
+                  "mode": "gradient",
+                  "type": "gauge"
+                }
               },
               {
                 "id": "min",
@@ -483,8 +744,14 @@
                 "value": {
                   "mode": "absolute",
                   "steps": [
-                    { "color": "blue", "value": null },
-                    { "color": "green", "value": 30 }
+                    {
+                      "color": "blue",
+                      "value": null
+                    },
+                    {
+                      "color": "green",
+                      "value": 30
+                    }
                   ]
                 }
               }
@@ -501,11 +768,22 @@
       "id": 10,
       "title": "Desempenho de Prancha por Berço (Cais) e Box (Armazém AZ)",
       "type": "table",
-      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 14 },
-      "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 14
+      },
+      "datasource": {
+        "type": "mysql",
+        "uid": "${DS_MYSQL}"
+      },
       "targets": [
         {
-          "datasource": { "type": "mysql", "uid": "${DS_MYSQL}" },
+          "datasource": {
+            "type": "mysql",
+            "uid": "${DS_MYSQL}"
+          },
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
@@ -517,11 +795,16 @@
         "defaults": {},
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "Status da Prancha" },
+            "matcher": {
+              "id": "byName",
+              "options": "Status da Prancha"
+            },
             "properties": [
               {
                 "id": "custom.cellOptions",
-                "value": { "type": "color-background" }
+                "value": {
+                  "type": "color-background"
+                }
               },
               {
                 "id": "custom.align",
@@ -533,8 +816,16 @@
                   {
                     "type": "value",
                     "options": {
-                      "Na meta": { "color": "green", "index": 0, "text": "Na meta (>= 100%)" },
-                      "Abaixo da meta": { "color": "orange", "index": 1, "text": "Abaixo (< 100%)" }
+                      "Na meta": {
+                        "color": "green",
+                        "index": 0,
+                        "text": "Na meta (>= 100%)"
+                      },
+                      "Abaixo da meta": {
+                        "color": "orange",
+                        "index": 1,
+                        "text": "Abaixo (< 100%)"
+                      }
                     }
                   }
                 ]
@@ -542,7 +833,10 @@
             ]
           },
           {
-            "matcher": { "id": "byName", "options": "% Desempenho" },
+            "matcher": {
+              "id": "byName",
+              "options": "% Desempenho"
+            },
             "properties": [
               {
                 "id": "unit",
@@ -550,7 +844,10 @@
               },
               {
                 "id": "custom.cellOptions",
-                "value": { "mode": "gradient", "type": "gauge" }
+                "value": {
+                  "mode": "gradient",
+                  "type": "gauge"
+                }
               },
               {
                 "id": "min",
@@ -565,8 +862,14 @@
                 "value": {
                   "mode": "absolute",
                   "steps": [
-                    { "color": "orange", "value": null },
-                    { "color": "green", "value": 100 }
+                    {
+                      "color": "orange",
+                      "value": null
+                    },
+                    {
+                      "color": "green",
+                      "value": 100
+                    }
                   ]
                 }
               }
@@ -583,83 +886,182 @@
       "id": 11,
       "title": "Legenda Operacional — Cais (Berços), Armazém AZ (Boxes), Terminais (VM, COPISI, TIPA) e Criticidade",
       "type": "text",
-      "gridPos": { "h": 6, "w": 24, "x": 0, "y": 21 },
+      "gridPos": {
+        "h": 6,
+        "w": 24,
+        "x": 0,
+        "y": 21
+      },
       "options": {
         "mode": "markdown",
-        "content": "| Escopo / Indicador | Status Normal (Verde) | Status Atenção (Amarelo / Laranja) | Status Crítico (Vermelho) | Regra Operacional COPI / EMAP |\n| :--- | :--- | :--- | :--- | :--- |\n| **Ambientes e Terminais (`Filtros no Topo`)** | **Cais (`⚓ Berços 99, 101, 102`)** e **Armazém (`🏭 AZ Boxes 01, 02`)** | Filtro isolado por **Terminal (`VM`, `COPISI`, `TIPA`)** | Filtro por **Operação / Navio (`Referencia`)** | Separa múltiplas operações de cais e de armazém em tempo real |\n| **Status do Veículo no Giro (`●`)** | `● Normal`: Tempo `< 60 min` e Peso `<= 45 t` | `● Atenção`: Tempo entre `60 e 119 min` | `● Crítico`: Tempo `>= 120 min` ou `Sobrepeso > 45 t` | **Configurável** na tabela `parametros_operacao` |\n| **Produtividade vs. Prancha (`t/h`)** | **Na meta:** `>= 100%` da Prancha | **Atenção:** `70% a 99%` da Prancha | **Abaixo da meta:** `< 70%` da Prancha | **Norma EMAP Cap. 9** *(Berço 99: 310 t/h \\| Berço 101: 458 t/h \\| Berço 102: 280 t/h \\| Expedição AZ: 300 t/h)* |\n| **Controle de Volume (Manifesto `150 t`)** | **NORMAL:** Volume `< 90%` do Manifesto (`< 135 t`) | **ATENÇÃO:** Volume entre `90% e 99%` (`135 a 149,9 t`) | **CRÍTICO:** Volume `>= 100%` atingido/ultrapassado (`>= 150 t`) | **Regra Oficial Q&A #15** *(Trava visual imediata para o CCO)* |\n\n**Como usar os Filtros Superiores:** Selecione no topo **`Terminal / Unidade`** (`Todos`, `VM`, `COPISI`, `TIPA`), **`Ambiente`** (`Todos`, `Cais (Berços)` ou `Armazém / AZ (Boxes)`), **`Berço / Box`** ou **`Operação / Navio`** para isolar qualquer berço ou armazém específico. Registros com `Status = 3 (Cancelado)` são descartados automaticamente."
+        "content": "| Escopo / Indicador | Status Normal (Verde) | Status Atenção (Amarelo / Laranja) | Status Crítico (Vermelho) | Regra Operacional COPI / EMAP |\n| :--- | :--- | :--- | :--- | :--- |\n| **Ambientes e Terminais (`Filtros no Topo`)** | **Cais (`Berços 99, 101, 102`)** e **Armazém (`AZ Boxes 01, 02`)** | Filtro isolado por **Terminal (`VM`, `COPISI`, `TIPA`)** | Filtro por **Operação / Navio (`Referencia`)** | Separa múltiplas operações de cais e de armazém em tempo real |\n| **Status do Veículo no Giro (`●`)** | `● Normal`: Tempo `< 60 min` e Peso `<= 45 t` | `● Atenção`: Tempo entre `60 e 119 min` | `● Crítico`: Tempo `>= 120 min` ou `Sobrepeso > 45 t` | **Configurável** na tabela `parametros_operacao` |\n| **Produtividade vs. Prancha (`t/h`)** | **Na meta:** `>= 100%` da Prancha | **Atenção:** `70% a 99%` da Prancha | **Abaixo da meta:** `< 70%` da Prancha | **Norma EMAP Cap. 9** *(Berço 99: 310 t/h \\| Berço 101: 458 t/h \\| Berço 102: 280 t/h \\| Expedição AZ: 300 t/h)* |\n| **Controle de Volume (Manifesto `150 t`)** | **NORMAL:** Volume `< 90%` do Manifesto (`< 135 t`) | **ATENÇÃO:** Volume entre `90% e 99%` (`135 a 149,9 t`) | **CRÍTICO:** Volume `>= 100%` atingido/ultrapassado (`>= 150 t`) | **Regra Oficial Q&A #15** *(Trava visual imediata para o CCO)* |\n\n**Como usar os Filtros Superiores:** Selecione no topo **`Terminal / Unidade`** (`Todos`, `VM`, `COPISI`, `TIPA`), **`Ambiente`** (`Todos`, `Cais (Berços)` ou `Armazém / AZ (Boxes)`), **`Berço / Box`** ou **`Operação / Navio`** para isolar qualquer berço ou armazém específico. Registros com `Status = 3 (Cancelado)` são descartados automaticamente."
       }
     }
   ],
   "refresh": "5s",
   "schemaVersion": 39,
-  "tags": ["fusion-squad", "cco", "copi", "cais-bercos", "armazem-az"],
+  "tags": [
+    "fusion-squad",
+    "cco",
+    "copi",
+    "cais-bercos",
+    "armazem-az"
+  ],
   "templating": {
     "list": [
       {
-        "current": { "selected": true, "text": "Todos", "value": "Todos" },
+        "current": {
+          "selected": true,
+          "text": "Todos",
+          "value": "Todos"
+        },
         "hide": 0,
         "includeAll": false,
         "label": "Terminal / Unidade",
         "multi": false,
         "name": "unidade",
         "options": [
-          { "selected": true, "text": "Todos", "value": "Todos" },
-          { "selected": false, "text": "VM", "value": "VM" },
-          { "selected": false, "text": "COPISI", "value": "COPISI" },
-          { "selected": false, "text": "TIPA", "value": "TIPA" }
+          {
+            "selected": true,
+            "text": "Todos",
+            "value": "Todos"
+          },
+          {
+            "selected": false,
+            "text": "VM",
+            "value": "VM"
+          },
+          {
+            "selected": false,
+            "text": "COPISI",
+            "value": "COPISI"
+          },
+          {
+            "selected": false,
+            "text": "TIPA",
+            "value": "TIPA"
+          }
         ],
         "query": "Todos, VM, COPISI, TIPA",
         "skipUrlSync": false,
         "type": "custom"
       },
       {
-        "current": { "selected": true, "text": "Todos", "value": "Todos" },
+        "current": {
+          "selected": true,
+          "text": "Todos",
+          "value": "Todos"
+        },
         "hide": 0,
         "includeAll": false,
         "label": "Ambiente (Cais / Armazém AZ)",
         "multi": false,
         "name": "ambiente",
         "options": [
-          { "selected": true, "text": "Todos", "value": "Todos" },
-          { "selected": false, "text": "Cais (Berços)", "value": "Cais (Berços)" },
-          { "selected": false, "text": "Armazém / AZ (Boxes)", "value": "Armazém / AZ (Boxes)" }
+          {
+            "selected": true,
+            "text": "Todos",
+            "value": "Todos"
+          },
+          {
+            "selected": false,
+            "text": "Cais (Berços)",
+            "value": "Cais (Berços)"
+          },
+          {
+            "selected": false,
+            "text": "Armazém / AZ (Boxes)",
+            "value": "Armazém / AZ (Boxes)"
+          }
         ],
         "query": "Todos, Cais (Berços), Armazém / AZ (Boxes)",
         "skipUrlSync": false,
         "type": "custom"
       },
       {
-        "current": { "selected": true, "text": "Todos", "value": "Todos" },
+        "current": {
+          "selected": true,
+          "text": "Todos",
+          "value": "Todos"
+        },
         "hide": 0,
         "includeAll": false,
         "label": "Berço / Box",
         "multi": false,
         "name": "local",
         "options": [
-          { "selected": true, "text": "Todos", "value": "Todos" },
-          { "selected": false, "text": "Cais - Berço 99", "value": "Cais - Berço 99" },
-          { "selected": false, "text": "Cais - Berço 101", "value": "Cais - Berço 101" },
-          { "selected": false, "text": "Cais - Berço 102", "value": "Cais - Berço 102" },
-          { "selected": false, "text": "AZ - Box 01", "value": "AZ - Box 01" },
-          { "selected": false, "text": "AZ - Box 02", "value": "AZ - Box 02" }
+          {
+            "selected": true,
+            "text": "Todos",
+            "value": "Todos"
+          },
+          {
+            "selected": false,
+            "text": "Cais - Berço 99",
+            "value": "Cais - Berço 99"
+          },
+          {
+            "selected": false,
+            "text": "Cais - Berço 101",
+            "value": "Cais - Berço 101"
+          },
+          {
+            "selected": false,
+            "text": "Cais - Berço 102",
+            "value": "Cais - Berço 102"
+          },
+          {
+            "selected": false,
+            "text": "AZ - Box 01",
+            "value": "AZ - Box 01"
+          },
+          {
+            "selected": false,
+            "text": "AZ - Box 02",
+            "value": "AZ - Box 02"
+          }
         ],
         "query": "Todos, Cais - Berço 99, Cais - Berço 101, Cais - Berço 102, AZ - Box 01, AZ - Box 02",
         "skipUrlSync": false,
         "type": "custom"
       },
       {
-        "current": { "selected": true, "text": "Todos", "value": "Todos" },
+        "current": {
+          "selected": true,
+          "text": "Todos",
+          "value": "Todos"
+        },
         "hide": 0,
         "includeAll": false,
         "label": "Operação / Navio",
         "multi": false,
         "name": "operacao",
         "options": [
-          { "selected": true, "text": "Todos", "value": "Todos" },
-          { "selected": false, "text": "NAVIO-99-FERT", "value": "NAVIO-99-FERT" },
-          { "selected": false, "text": "NAVIO-101-CARVAO", "value": "NAVIO-101-CARVAO" },
-          { "selected": false, "text": "NAVIO-102-GRAOS", "value": "NAVIO-102-GRAOS" },
-          { "selected": false, "text": "EXP-AZ-PORTO", "value": "EXP-AZ-PORTO" }
+          {
+            "selected": true,
+            "text": "Todos",
+            "value": "Todos"
+          },
+          {
+            "selected": false,
+            "text": "NAVIO-99-FERT",
+            "value": "NAVIO-99-FERT"
+          },
+          {
+            "selected": false,
+            "text": "NAVIO-101-CARVAO",
+            "value": "NAVIO-101-CARVAO"
+          },
+          {
+            "selected": false,
+            "text": "NAVIO-102-GRAOS",
+            "value": "NAVIO-102-GRAOS"
+          },
+          {
+            "selected": false,
+            "text": "EXP-AZ-PORTO",
+            "value": "EXP-AZ-PORTO"
+          }
         ],
         "query": "Todos, NAVIO-99-FERT, NAVIO-101-CARVAO, NAVIO-102-GRAOS, EXP-AZ-PORTO",
         "skipUrlSync": false,
@@ -667,7 +1069,10 @@
       }
     ]
   },
-  "time": { "from": "now-6h", "to": "now" },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
   "title": "Fusion Squad — Painel Integrado do CCO: Cais (Berços) & Armazém AZ (Boxes) [VM, COPISI, TIPA]",
   "uid": "fusion-cco-mvp-sprint2",
   "version": 4

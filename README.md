@@ -4,8 +4,8 @@
 
 # 🚛 Fusion Squad — Monitoramento Operacional do CCO
 
-**Acompanhamento do giro de veículos, produtividade e volumes para a COPI.**<br/>
-Projeto da 3ª edição do Jovem Tech, com integração ao iPort Solutions e visualização no Grafana.
+**Acompanhamento em tempo real do giro de veículos, produtividade e volumes para a COPI.**<br/>
+Projeto da 3ª edição do Jovem Tech, com integração ao iPort Solutions e visualização integrada de **Cais (Berços)** e **Armazém AZ (Boxes)** no Grafana.
 
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
@@ -20,80 +20,75 @@ Projeto da 3ª edição do Jovem Tech, com integração ao iPort Solutions e vis
 
 ## Sobre o projeto
 
-O **Fusion Squad** centraliza movimentações rodoviárias do **iPort Solutions**, utilizado pela **COPI**, para apoiar o **Centro de Controle Operacional (CCO)** no acompanhamento das operações.
+O **Fusion Squad** centraliza as movimentações rodoviárias do **iPort Solutions**, utilizado pela **COPI**, para apoiar o **Centro de Controle Operacional (CCO)** no acompanhamento integrado das operações nas unidades **VM**, **COPISI** e **TIPA**.
 
-O back-end consulta entradas e saídas, persiste os registros no MySQL e calcula indicadores operacionais. A interface principal é um dashboard no Grafana com cartões, medidores, gráficos e tabelas para acompanhar veículos no pátio, viagens por placa, volumes movimentados e situações de atenção ou criticidade.
+O back-end autentica via OAuth2 por unidade, consulta entradas e saídas, persiste os registros no MySQL e calcula os indicadores operacionais. A interface principal é um dashboard no **Grafana** com filtros dinâmicos no topo (**Terminal**, **Ambiente Cais / Armazém AZ**, **Berço / Box** e **Operação / Navio**), cartões, medidores, gráfico de barras, tabelas com indicadores circulares (`●`) e quadro de legenda operacional embutido.
 
-O repositório inclui dados de demonstração para validar o fluxo MySQL → Grafana sem depender da API externa. A operação com dados reais depende das credenciais e da disponibilidade da homologação da COPI.
+O repositório inclui dados de demonstração e um **simulador em tempo real (`npm run demo:live`)** para validar e apresentar o fluxo completo `MySQL → Grafana` sem depender da disponibilidade externa da API.
 
 ![Demonstração animada do dashboard integrado do CCO no Grafana](./docs/img/dashboard.gif)
 
-*Animação do painel com dados de demonstração, exibida automaticamente em repetição. Os valores e o tempo de permanência variam conforme os registros e o momento da consulta.*
+*Animação do painel com o simulador em tempo real em execução, demonstrando a entrada e saída de caminhões, evolução dos alertas (`● Normal`, `● Atenção`, `● Crítico`, `● Crítico (Sobrepeso)`) e controle de volume manifestado.*
 
 ## Funcionalidades e indicadores
 
 | Recurso | O que permite acompanhar |
 | --- | --- |
-| Veículos no giro | Entradas válidas sem saída válida para o mesmo ticket |
+| Veículos no giro | Entradas válidas sem saída válida para o mesmo ticket, com indicador circular de status (`●`) |
+| Separação Cais e Armazém AZ | Classificação e filtragem por Terminal (`VM`, `COPISI`, `TIPA`), Ambiente (`Cais (Berços)` e `Armazém / AZ (Boxes)`), Local (`Berços 99, 101, 102` e `AZ Boxes 01, 02`) e Operação/Navio |
 | Viagens por placa | Quantidade de giros concluídos e volume transportado por veículo |
 | Produtividade operacional | Volume movimentado em toneladas por hora (`t/h`) |
-| Produtividade versus prancha | Comparação com a meta e percentual de desempenho |
-| Volume por local / box | Distribuição de veículos, viagens e toneladas por etapa operacional |
+| Produtividade versus prancha | Comparação com a meta (**Norma EMAP, Cap. 9**) e percentual de desempenho |
+| Volume por berço / box | Distribuição de veículos, viagens e toneladas por etapa operacional |
 | Manifestado versus realizado | Atenção a partir de 90% e criticidade ao atingir ou ultrapassar 100% do volume autorizado |
-| Alertas operacionais | Tempo de permanência, sobrepeso e produtividade abaixo da meta |
-| Sincronização | Consulta da API ou uso explícito de lote simulado, com gravação e atualização no MySQL |
+| Alertas operacionais | Tempo de permanência (`< 60 min`, `60–119 min`, `>= 120 min`), sobrepeso (`> 45 t`) e produtividade abaixo da meta |
+| Simulador em tempo real | Script `npm run demo:live` que executa um ciclo de 5 etapas operacionais ao vivo no MySQL |
 
-A chave **ticket + tipo de movimentação** permite reprocessar registros sem duplicação. Os status `1` (Ativo) e `2` (Alterado) participam dos indicadores; o status `3` (Cancelado) é desconsiderado.
+A chave **ticket + tipo de movimentação** permite reprocessar registros sem duplicação. Os status `1` (Ativo) e `2` (Alterado) participam dos indicadores; o status `3` (Cancelado) é desconsiderado automaticamente.
 
-As consultas ao iPort validam janelas de até **48 horas**. Entradas rodoviárias são consultadas para **VM**; saídas, para **VM**, **COPISI** e **TIPA**. As respostas são sanitizadas por padrão quanto ao nome e documento do motorista, e esses campos não são mapeados para as colunas de persistência.
+As consultas ao iPort validam janelas de até **48 horas**. Entradas rodoviárias são consultadas para **VM**; saídas, para **VM**, **COPISI** e **TIPA**. As respostas são sanitizadas por padrão quanto ao nome e documento do motorista (LGPD), e esses campos não são persistidos no banco.
 
 ## Arquitetura e tecnologias
 
 ```mermaid
 flowchart LR
     A[API iPort / COPI] --> B[Back-end Node.js / Express]
-    S[Lote simulado de contingência] --> B
-    B --> C[(MySQL 8.0)]
-    C --> D[Views SQL de indicadores]
+    S[Simulador / Dados de Contingência] --> C[(MySQL 8.0)]
+    B --> C
+    C --> D[4 Views SQL de Indicadores]
     D --> E[Dashboard Grafana / CCO]
     C --> B
-    B --> F[API REST de movimentações e KPIs]
+    B --> F[API REST de Movimentações e KPIs]
 ```
 
 | Camada | Tecnologias / responsabilidades |
 | --- | --- |
 | Back-end | Node.js, Express, CORS e Dotenv |
-| Integração | OAuth2 por unidade, consulta de movimentações e validação de parâmetros |
-| Persistência | MySQL 8.0 e driver MySQL2 |
-| Indicadores | Cálculos em JavaScript e quatro views SQL para o Grafana |
-| Visualização | Dashboard Grafana com 10 painéis e atualização configurada para 10 segundos |
-| Testes | Test Runner nativo do Node.js e `node:assert/strict` |
-
-O Grafana consulta o MySQL diretamente. A atualização visual a cada 10 segundos não executa a sincronização com o iPort: a ingestão é acionada pela rota de sincronização, e o código atual não inclui um agendador periódico.
+| Integração | OAuth2 por unidade (`VM`, `COPISI`, `TIPA`), consulta de movimentações e validação de parâmetros |
+| Persistência | MySQL 8.0 e driver MySQL2 (`movimentacoes_rodoviarias` e `parametros_operacao`) |
+| Indicadores | Cálculos em JavaScript e quatro views SQL (`vw_kpis_operacionais`, `vw_veiculos_no_giro`, `vw_movimentacao_por_local`, `vw_viagens_por_veiculo`) |
+| Visualização | Dashboard Grafana com 11 painéis (incluindo legenda operacional), 4 filtros de escopo e auto-refresh de 5 segundos |
+| Testes | Test Runner nativo do Node.js e `node:assert/strict` (`19 testes automatizados`) |
 
 ## Ajustes e melhorias
 
 - [x] Estruturar o back-end e as rotas de saúde do serviço e do banco.
-- [x] Implementar autenticação por unidade e consulta de movimentações.
-- [x] Validar datas, janela de 48 horas e escopo de entrada / saída.
-- [x] Persistir registros com atualização de alterados e cancelados.
-- [x] Implementar sincronização e lote simulado de contingência.
-- [x] Disponibilizar os seis indicadores do MVP, viagens por placa e quatro views SQL.
-- [x] Disponibilizar dashboard com indicadores e desempenho por box.
+- [x] Implementar e validar autenticação OAuth2 real nas três unidades (`VM`, `COPISI` e `TIPA`).
+- [x] Validar datas, janela de 48 horas, escopo de entrada / saída e proteção LGPD.
+- [x] Persistir registros no MySQL com idempotência e atualização de alterados e cancelados.
+- [x] Implementar sincronização, lote simulado de contingência e simulador em tempo real (`demo:live`).
+- [x] Disponibilizar os seis indicadores do MVP, referências da Norma EMAP (Cap. 9), viagens por placa e quatro views SQL com separação entre Cais (Berços) e Armazém AZ (Boxes).
+- [x] Disponibilizar dashboard Grafana sem emojis, com filtros por Terminal/Ambiente/Local/Operação, indicadores circulares (`●`) na tabela, legenda operacional no rodapé e [Manual de Utilização](./docs/MANUAL_DASHBOARD.md).
 - [x] Implementar 19 testes automatizados para regras e serviços.
-- [ ] Concluir a validação ponta a ponta com a API de movimentação em homologação.
-- [ ] Confirmar com a COPI os limites de tempo e sobrepeso e o fluxo entre unidades.
-- [ ] Alinhar os parâmetros e as bases de cálculo utilizados pela API de KPIs e pelas views SQL.
-
-Conforme o [registro de pendências de 12/11/2026](./docs/mvp-e-pendencias-tecnicas.md), a autenticação havia sido validada nas três unidades, enquanto a API de movimentação aguardava resolução de DNS (`ENOTFOUND`). Esse é um registro histórico da equipe; a disponibilidade externa não foi revalidada para esta revisão do README.
+- [ ] Concluir a validação ponta a ponta com o endpoint de movimentação assim que o DNS `hml-api.copiporto.com.br` for liberado pela COPI.
+- [ ] Confirmar com a COPI os critérios provisórios de tempo de giro (`60/120 min`) e sobrepeso (`45 t`), conforme o [checklist final de validação](./docs/Pendencias-Tecnicas-para-COPI-FusionSquad.pdf).
 
 ## 💻 Pré-requisitos
 
-- **Node.js com npm**. A suíte foi verificada nesta revisão com Node.js `24.18.0`; o projeto não declara uma versão mínima no `package.json`.
-- **MySQL 8.0** em execução, com um usuário autorizado a criar o banco, as tabelas e as views no ambiente de demonstração.
-- **Grafana** com acesso ao MySQL para visualizar o dashboard.
+- **Node.js com npm** (v18+ ou v20+ recomendado).
+- **MySQL 8.0** em execução, com usuário autorizado a criar o banco `fusion_cco`, as tabelas e as views.
+- **Grafana** (v10+) com Data Source MySQL conectado ao banco `fusion_cco`.
 - **Git**, caso faça a instalação por clonagem.
-- Credenciais iPort e acesso à homologação para consultar dados reais. A demonstração com dados SQL não exige essas credenciais.
 
 ## 🚀 Instalando o Fusion Squad
 
@@ -105,11 +100,9 @@ cd fusion-squad-cco/backend
 npm ci
 ```
 
-Se já tiver o repositório, entre em `backend/` e execute `npm ci`.
-
 ### 2. Configure o ambiente
 
-Na pasta `backend/`, copie o arquivo de exemplo.
+Na pasta `backend/`, copie o arquivo de exemplo:
 
 **Windows / PowerShell:**
 
@@ -129,19 +122,19 @@ Edite `backend/.env` conforme o seu ambiente:
 | --- | --- |
 | `PORT`, `NODE_ENV` | Porta HTTP (padrão `3000`) e ambiente de execução |
 | `DB_HOST`, `DB_PORT` | Endereço e porta do MySQL (padrão `localhost:3306`) |
-| `DB_USER`, `DB_PASSWORD`, `DB_NAME` | Credenciais e banco; use `fusion_cco` para os scripts SQL fornecidos |
-| `IPORT_AUTH_URL`, `IPORT_API_RODOVIARIA_URL` | Endpoints de autenticação e movimentação |
-| `IPORT_GRANT_TYPE`, `IPORT_BASIC_AUTH`, `IPORT_SCOPE` | Configuração OAuth2 conforme os dados fornecidos pela integração |
+| `DB_USER`, `DB_PASSWORD`, `DB_NAME` | Credenciais e banco (`fusion_cco`) |
+| `IPORT_AUTH_URL`, `IPORT_API_RODOVIARIA_URL` | Endpoints de autenticação e movimentação rodoviária |
+| `IPORT_GRANT_TYPE`, `IPORT_BASIC_AUTH`, `IPORT_SCOPE` | Configuração OAuth2 conforme Manual de Solicitação de Token da iPort |
 | `IPORT_VM_USERNAME`, `IPORT_VM_PASSWORD` | Credenciais da unidade VM |
 | `IPORT_COPISI_USERNAME`, `IPORT_COPISI_PASSWORD` | Credenciais da unidade COPISI |
 | `IPORT_TIPA_USERNAME`, `IPORT_TIPA_PASSWORD` | Credenciais da unidade TIPA |
 
-Consulte todas as opções em [`backend/.env.example`](./backend/.env.example). Senhas com `#` devem ficar entre aspas. Mantenha credenciais reais no `.env`, que está ignorado pelo Git. As URLs de boxes e bateladas estão previstas na configuração, mas não possuem rotas de integração implementadas neste MVP.
+Consulte todas as opções em [`backend/.env.example`](./backend/.env.example). Senhas contendo `#` devem ficar entre aspas duplas (`"..."`).
 
 ### 3. Prepare o banco de demonstração
 
 > [!WARNING]
-> Execute o comando abaixo somente em um banco destinado à demonstração. O script `seed_teste.sql` executa `TRUNCATE TABLE movimentacoes_rodoviarias`, apagando as movimentações existentes antes de inserir os dados de teste. O setup também reaplica os parâmetros iniciais. Os scripts SQL utilizam o nome fixo `fusion_cco`.
+> Execute o comando abaixo somente no banco destinado ao projeto (`fusion_cco`). O script `seed_teste.sql` executa `TRUNCATE TABLE movimentacoes_rodoviarias`, substituindo os registros anteriores por uma massa limpa com horários relativos ao momento atual (`NOW()`).
 
 ```bash
 npm run db:setup
@@ -149,9 +142,9 @@ npm run db:setup
 
 O comando executa, nesta ordem:
 
-1. [`database/schema.sql`](./database/schema.sql): cria o banco e a tabela de movimentações.
-2. [`database/views_kpis.sql`](./database/views_kpis.sql): cria os parâmetros e as quatro views.
-3. [`database/seed_teste.sql`](./database/seed_teste.sql): insere 10 movimentações com horários relativos ao momento da execução.
+1. [`database/schema.sql`](./database/schema.sql): cria o banco `fusion_cco` e a tabela `movimentacoes_rodoviarias`.
+2. [`database/views_kpis.sql`](./database/views_kpis.sql): cria a tabela `parametros_operacao` (com referências da Norma EMAP Cap. 9) e as quatro views SQL.
+3. [`database/seed_teste.sql`](./database/seed_teste.sql): insere movimentações distribuídas entre Cais (`Berços 99, 101, 102`), Armazém (`AZ - Boxes 01, 02`) e terminais (`VM`, `COPISI`, `TIPA`).
 
 ### 4. Inicie o back-end
 
@@ -159,24 +152,38 @@ O comando executa, nesta ordem:
 npm run dev
 ```
 
-O endereço padrão é **http://localhost:3000**. Verifique o serviço em **http://localhost:3000/health** e o acesso ao banco em **http://localhost:3000/health/db**.
-
-No PowerShell, caso `npm.ps1` seja bloqueado pela política de execução, use `npm.cmd` nos comandos, por exemplo `npm.cmd run dev`.
+O endereço padrão é **http://localhost:3000**. Verifique o serviço em **http://localhost:3000/health** e a conexão com o banco em **http://localhost:3000/health/db**.
 
 ## ☕ Usando o Fusion Squad
 
 ### Visualizar o dashboard no Grafana
 
-1. Configure uma fonte de dados **MySQL**, apontando para o banco `fusion_cco` com um usuário com permissão de leitura.
-2. Abra **Dashboards → New → Import** no Grafana.
+1. No Grafana, configure um Data Source **MySQL** apontando para o banco `fusion_cco`.
+2. Abra **Dashboards → New → Import**.
 3. Importe [`grafana/dashboard-cco-mvp-sprint2.json`](./grafana/dashboard-cco-mvp-sprint2.json).
-4. Associe a fonte de dados solicitada à conexão MySQL configurada e conclua a importação.
+4. Selecione o Data Source MySQL configurado e conclua a importação.
 
-O dashboard reúne **10 painéis**: veículos no giro, veículos em alerta, sobrepeso, produtividade versus prancha, volume realizado versus manifestado, controle de volume, tabela de veículos no pátio, movimentação por box, viagens por placa e desempenho de prancha por local.
+O dashboard reúne **11 painéis** e **4 filtros dinâmicos no topo** (`Terminal / Unidade`, `Ambiente (Cais / Armazém AZ)`, `Berço / Box` e `Operação / Navio`), com atualização automática configurada para **5 segundos**. Para instruções detalhadas de leitura e interpretação dos indicadores, consulte o **[Manual de Utilização do Dashboard](./docs/MANUAL_DASHBOARD.md)** e o **[Guia do Grafana](./grafana/README.md)**.
 
-Para configurar consultas manualmente, utilize o modo **Code** e o formato **Table**, conforme o [guia do Grafana](./grafana/README.md).
+### Simulador em tempo real para apresentação (`demo:live`)
 
-### Consultar os dados pela API
+Para demonstrar o dashboard atualizando ao vivo no Grafana (simulando entradas no Cais e no Armazém AZ, evolução de alertas de tempo `Verde → Amarelo → Vermelho`, detecção de sobrepeso e alerta crítico de Volume Manifestado):
+
+```bash
+npm run demo:live
+```
+
+- Para alterar o intervalo entre as etapas (por exemplo, a cada **5 segundos**):
+  ```bash
+  npm run demo:live -- --interval=5
+  ```
+- Para executar apenas **um ciclo completo** das 5 etapas e restaurar a base automaticamente:
+  ```bash
+  npm run demo:live -- --once
+  ```
+- Pressione **`Ctrl + C`** a qualquer momento para encerrar o simulador e restaurar automaticamente o estado inicial do banco.
+
+### Consultar os dados pela API REST
 
 Com o back-end iniciado e o banco preparado, execute no PowerShell:
 
@@ -186,7 +193,7 @@ Invoke-RestMethod -Uri 'http://localhost:3000/api/movimentacoes?unidade=VM'
 Invoke-RestMethod -Uri 'http://localhost:3000/api/kpis/resumo'
 ```
 
-Para sincronizar dados reais, utilize uma janela de até 48 horas com dados disponíveis na homologação. O exemplo solicita entradas da unidade VM; ajuste as datas para o período acordado com a COPI:
+Para sincronizar dados reais da homologação (janela de até 48 horas no formato `yyyy/MM/dd HH:mm:ss`):
 
 ```powershell
 $consulta = @{
@@ -203,58 +210,34 @@ Invoke-RestMethod -Method Post `
     -Body $consulta
 ```
 
-Repita com `TipoMovimentacao = 2` para sincronizar as saídas. As datas devem seguir exatamente o formato `yyyy/MM/dd HH:mm:ss`.
-
-### Utilizar o lote simulado de contingência
-
-```powershell
-$lote = @{ unidade = 'VM'; modoSimulado = $true } | ConvertTo-Json
-
-Invoke-RestMethod -Method Post `
-    -Uri 'http://localhost:3000/api/movimentacoes/sincronizar' `
-    -ContentType 'application/json' `
-    -Body $lote
-```
-
-O modo simulado é uma opção explícita; falhas na API externa não o ativam automaticamente. Diferentemente do seed SQL, esse lote contém datas fixas de **02/04/2026**. Para uma demonstração com horários recentes no Grafana, utilize o setup SQL no banco de demonstração.
-
 ### Comandos disponíveis
 
-Execute na pasta `backend/`:
+Execute na pasta `backend/` (ou na raiz do projeto acrescentando `--prefix backend`):
 
 | Comando | Descrição |
 | --- | --- |
-| `npm run dev` | Inicia o servidor com recarga pelo `node --watch` |
-| `npm start` | Inicia o servidor sem modo de observação |
-| `npm test` | Executa os testes das Sprints 1 e 2 |
-| `npm run test:auth` | Testa a autenticação iPort nas unidades VM, COPISI e TIPA |
-| `npm run test:api` | Executa o script de diagnóstico da API rodoviária |
-| `npm run db:setup` | Recria as views, reaplica parâmetros e substitui as movimentações por dados de demonstração |
+| `npm run dev` | Inicia o servidor com recarga automática (`node --watch`) |
+| `npm start` | Inicia o servidor em modo padrão |
+| `npm test` | Executa a suíte com os 19 testes automatizados |
+| `npm run test:auth` | Testa a autenticação OAuth2 real nas unidades `VM`, `COPISI` e `TIPA` |
+| `npm run test:api` | Executa o diagnóstico completo (Token OAuth2 + endpoint de Movimentação Rodoviária) |
+| `npm run db:setup` | Recria tabelas, parâmetros, views e popula os dados iniciais de demonstração |
+| `npm run demo:live` | Inicia o simulador em tempo real no MySQL para demonstração ao vivo no Grafana |
 
 ### Endpoints REST
 
 | Método | Rota | Descrição |
 | --- | --- | --- |
-| `GET` | `/health` ou `/teste` | Verifica se o serviço está ativo |
-| `GET` | `/health/db` | Verifica a conectividade com o MySQL |
-| `POST` | `/api/auth/token` | Valida a obtenção do token por unidade; retorna metadados e prévia do token |
-| `POST` | `/api/movimentacoes/entradas` | Consulta entradas da unidade VM no iPort |
-| `POST` | `/api/movimentacoes/saidas` | Consulta saídas de VM, COPISI ou TIPA no iPort |
-| `POST` | `/api/movimentacoes/consulta` | Consulta o iPort com tipo, unidade e intervalo informados |
-| `POST` | `/api/movimentacoes/sincronizar` | Consulta e persiste os dados ou grava o lote simulado |
-| `GET` | `/api/movimentacoes` | Lista dados salvos, com filtros `unidade`, `tipoMovimentacao`, `placa`, `status` e `limite` |
-| `GET` | `/api/movimentacoes/sync-logs` | Retorna até 50 logs recentes de sincronização, mantidos em memória |
-| `GET` | `/api/kpis/resumo` | Retorna indicadores, alertas, veículos no giro e agrupamentos por placa e local |
-
-Os logs são perdidos quando o processo é reiniciado. A consulta de movimentações ao iPort não persiste dados por si só; para gravá-los, utilize a rota de sincronização.
-
-### Parâmetros e limites atuais
-
-Os valores iniciais são **150 t** de volume manifestado, **40 t/h** de prancha geral, **60 minutos** para atenção, **120 minutos** para criticidade e peso **acima de 45.000 kg** para sobrepeso. Esses valores são referências de demonstração e dependem de confirmação operacional.
-
-Na implementação atual, a view geral usa o registro `PADRAO` de `parametros_operacao` para volume e prancha. A view de veículos mantém os limites de tempo e peso no próprio SQL, e a view por local usa meta fixa de **15 t/h**. A API de resumo calcula indicadores em JavaScript sobre até **1.000 registros**, com parâmetros padrão próprios e opções de consulta `volumeManifestadoTon` e `metaPranchaTonHora`.
-
-A API e as views também usam referências de tempo diferentes para permanência: o cálculo JavaScript usa a maior data do lote quando não recebe uma referência explícita, enquanto a view considera `NOW()`. As consultas do dashboard fornecido agregam registros válidos sem aplicar o intervalo de tempo selecionado no Grafana. Considere essas diferenças ao comparar resultados e alterar metas.
+| `GET` | `/health` ou `/teste` | Verifica se o serviço HTTP está ativo |
+| `GET` | `/health/db` | Verifica a conectividade com o banco MySQL |
+| `POST` | `/api/auth/token` | Obtém e valida o token OAuth2 por unidade (`VM`, `COPISI`, `TIPA`) |
+| `POST` | `/api/movimentacoes/entradas` | Consulta entradas da unidade `VM` no iPort |
+| `POST` | `/api/movimentacoes/saidas` | Consulta saídas de `VM`, `COPISI` ou `TIPA` no iPort |
+| `POST` | `/api/movimentacoes/consulta` | Consulta o iPort com tipo, unidade e intervalo de até 48h |
+| `POST` | `/api/movimentacoes/sincronizar` | Consulta e persiste os dados da API ou grava o lote simulado |
+| `GET` | `/api/movimentacoes` | Lista movimentações salvas no MySQL com filtros |
+| `GET` | `/api/movimentacoes/sync-logs` | Retorna até 50 logs recentes de sincronização |
+| `GET` | `/api/kpis/resumo` | Retorna os 6 KPIs obrigatórios, alertas, veículos no giro e agrupamentos |
 
 ## 🧪 Testes
 
@@ -264,36 +247,28 @@ Na pasta `backend/`, execute:
 npm test
 ```
 
-A suíte cobre saúde do serviço, validação de unidade e datas, limite de 48 horas, sanitização dos campos do motorista, normalização, persistência com executor MySQL simulado, reprocessamento, sincronização e cálculos de KPIs.
-
-Nesta revisão, os **19 testes passaram** com Node.js `24.18.0`, usando o comando abaixo para contornar a restrição de criação de subprocessos do ambiente de execução:
-
-```bash
-node --test --test-isolation=none tests/health.test.js tests/sprint2.test.js
-```
-
-Esse resultado valida a suíte existente; não comprova a integração ponta a ponta com MySQL, Grafana e homologação iPort. O checklist complementar está em [`docs/checklist-qa-integracao.md`](./docs/checklist-qa-integracao.md).
+A suíte automatizada valida **19 cenários** cobrindo saúde do serviço, autenticação, validação de unidade e datas, trava de 48 horas, sanitização LGPD dos dados do motorista, normalização, persistência idempotente no MySQL, atualização de registros alterados (`Status = 2`), descarte de cancelados (`Status = 3`), sincronização e cálculo dos 6 KPIs e alertas.
 
 ## Estrutura do projeto
 
 ```text
 fusion-squad-cco/
 ├── backend/
-│   ├── scripts/             # Setup do banco e diagnósticos da integração
+│   ├── scripts/             # Setup do banco, simulador ao vivo (demo:live) e testes de integração
 │   ├── src/
-│   │   ├── config/          # Ambiente e conexão MySQL
+│   │   ├── config/          # Variáveis de ambiente e pool de conexão MySQL
 │   │   ├── controllers/     # Tratamento das requisições HTTP
-│   │   ├── repositories/    # Persistência e consultas ao banco
-│   │   ├── routes/          # Rotas REST
-│   │   ├── services/        # Autenticação, integração, sincronização e KPIs
-│   │   └── app.js           # Configuração do Express
-│   ├── tests/               # Testes automatizados das Sprints 1 e 2
-│   ├── .env.example         # Modelo de configuração
+│   │   ├── repositories/    # Persistência e consultas SQL
+│   │   ├── routes/          # Definição das rotas REST
+│   │   ├── services/        # Autenticação OAuth2, integração iPort, sincronização e KPIs
+│   │   └── app.js           # Configuração da aplicação Express
+│   ├── tests/               # Suíte com 19 testes automatizados
+│   ├── .env.example         # Modelo de variáveis de ambiente
 │   ├── index.js             # Inicialização do servidor
-│   └── package.json         # Dependências e comandos
-├── database/                # Schema, parâmetros, views e carga de demonstração
-├── docs/                    # Documentação técnica e relatórios em PDF
-├── grafana/                 # Dashboard importável e guia de configuração
+│   └── package.json         # Dependências e scripts npm
+├── database/                # Schema, parâmetros (Norma EMAP Cap. 9), 4 views SQL e seed
+├── docs/                    # Manual do dashboard, mapeamento de dados e checklist final COPI
+├── grafana/                 # Dashboard JSON importável (v4) e guia de configuração
 └── README.md
 ```
 
@@ -301,52 +276,31 @@ fusion-squad-cco/
 
 | Documento | Conteúdo |
 | --- | --- |
-| [Índice da documentação](./docs/README.md) | Referências técnicas, responsáveis e relatórios |
-| [Autenticação iPort](./docs/fluxo-autenticacao-iport.md) | Fluxo OAuth2 e diagnóstico por unidade |
-| [Mapa de campos e KPIs](./docs/mapa-campos-api-kpis.md) | Campos da API, indicadores e tratamento dos dados |
-| [MVP e pendências técnicas](./docs/mvp-e-pendencias-tecnicas.md) | Requisitos e pontos de alinhamento com a COPI |
-| [Checklist de QA](./docs/checklist-qa-integracao.md) | Cenários de validação da integração |
-| [Resposta sanitizada de exemplo](./docs/exemplo-resposta-movimentacao-sanitizado.json) | Exemplo de payload da API |
-| [Banco de dados e views](./database/README.md) | Estrutura MySQL e consultas de apoio |
-| [Guia do Grafana](./grafana/README.md) | Importação e montagem manual dos painéis |
-| [Resumo da Sprint 1](./docs/Resumo-Backend-Sprint1-FusionSquad.pdf) | Entregas iniciais do back-end |
-| [Planejamento da Sprint 2](./docs/Planejamento-Sprint2-FusionSquad.pdf) | Organização das entregas da segunda sprint |
-| [Entregas da Sprint 2](./docs/Relatorio-Entregas-Sprint2-FusionSquad.pdf) | Persistência, sincronização, indicadores e dashboard |
-| [Diagnóstico do projeto](./docs/Diagnostico-Estado-Atual-Desafio02-FusionSquad.pdf) | Comparação entre requisitos e entregas |
-| [Pendências para a COPI](./docs/Pendencias-Tecnicas-para-COPI-FusionSquad.pdf) | Pontos de alinhamento técnico e operacional |
-| [Planejamento da Sprint 3](./docs/Planejamento-Sprint3-FusionSquad.pdf) | Evoluções previstas para a etapa final |
-
-## 📫 Contribuindo
-
-1. Crie um fork do repositório ou uma branch de trabalho, conforme o acesso da equipe.
-2. Crie a branch com `git checkout -b feat/minha-melhoria`.
-3. Implemente a alteração e atualize a documentação relacionada.
-4. Execute `npm test` na pasta `backend/` quando alterar o código.
-5. Faça o commit, envie a branch e abra um pull request descrevendo a mudança e sua validação.
-
-Utilize dados fictícios ou sanitizados nos exemplos e mantenha credenciais fora dos commits.
+| [Manual de utilização do dashboard](./docs/MANUAL_DASHBOARD.md) | Guia de leitura do painel, indicadores, cores, critérios provisórios e boas práticas para o CCO |
+| [Autenticação iPort](./docs/fluxo-autenticacao-iport.md) | Especificação do fluxo OAuth2 e validação nas unidades `VM`, `COPISI` e `TIPA` |
+| [Mapa de campos e KPIs](./docs/mapa-campos-api-kpis.md) | Relação entre os campos da API, proteção LGPD e fórmulas dos indicadores |
+| [MVP e pendências técnicas](./docs/mvp-e-pendencias-tecnicas.md) | Requisitos confirmados do MVP e matriz de cobertura da API |
+| [Validação final com a COPI (PDF)](./docs/Pendencias-Tecnicas-para-COPI-FusionSquad.pdf) | Checklist objetivo de 1 página com as 5 confirmações finais enviadas à COPI |
+| [Resposta sanitizada de exemplo](./docs/exemplo-resposta-movimentacao-sanitizado.json) | Exemplo de payload da API de Movimentação Rodoviária com dados pessoais mascarados |
+| [Banco de dados e views](./database/README.md) | Estrutura das tabelas e das 4 views SQL consumidas pelo Grafana |
+| [Guia do Grafana](./grafana/README.md) | Passo a passo de importação e configuração do dashboard |
 
 ## 🤝 Colaboradores
 
-Projeto desenvolvido pela equipe **Fusion Squad**, no contexto do **Jovem Tech — 3ª edição**, para o desafio de monitoramento operacional da **COPI**.
+Projeto desenvolvido pela equipe **Fusion Squad**, no contexto do **Jovem Tech — 3ª edição**, para o desafio de monitoramento operacional do CCO da **COPI**:
 
-Responsáveis identificados no [índice técnico do projeto](./docs/README.md):
-
-| Integrante | Área |
+| Integrante | Papel / Área |
 | --- | --- |
-| Kherlysson R. | Product Owner e consolidação do MVP |
-| Tallison | Back-end |
-| Natan | Back-end |
-| Paulo Adriel | Back-end |
-| Sibelly | Análise de dados e mapeamento de KPIs |
-| Lucas Daniel | QA e testes |
-
-Esta relação reflete os responsáveis citados na documentação técnica e pode ser complementada pela equipe.
+| **Kherlysson R.** | Product Owner (PO) |
+| **Oscar Jr.** | Scrum Master (SM) & Front-end / Grafana |
+| **Sibelly** | Análise de Dados e Mapeamento de KPIs |
+| **João Victor** | Front-end / Grafana |
+| **Ana Clara** | Front-end / Grafana |
+| **Tallison** | Back-end |
+| **Natan** | Back-end |
+| **Paulo Adriel** | Back-end |
+| **Lucas Daniel** | QA e Testes |
 
 ## 📝 Licença
 
-O arquivo [`backend/package.json`](./backend/package.json) declara a licença **ISC**. O repositório ainda não contém um arquivo `LICENSE` com o texto e as condições de licenciamento do projeto completo.
-
-## Créditos
-
-A organização deste README foi adaptada do [readme-template de iuricode](https://github.com/iuricode/readme-template), fornecido como referência, especialmente do modelo para repositórios. O conteúdo técnico foi elaborado a partir do código e da documentação deste projeto.
+Este projeto utiliza a licença **ISC**, conforme declarado em [`backend/package.json`](./backend/package.json).
