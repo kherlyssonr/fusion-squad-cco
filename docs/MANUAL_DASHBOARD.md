@@ -1,74 +1,153 @@
-# Manual de Utilização — Dashboard do CCO
+<div align="center">
 
-> **Documento para revisão.** Os critérios e limites descritos abaixo devem ser confirmados com a liderança e com a operação antes de serem tratados como regras oficiais.
+<img src="./img/logos-transparent.png" alt="Logotipos Jovem Tech, COPI e Fusion Squad" width="580" />
 
-## 1. Objetivo
+# Manual de Utilização e Interpretação — Dashboard do CCO
 
-O dashboard do Fusion Squad CCO reúne indicadores e informações de movimentação de veículos para apoiar o acompanhamento da operação, facilitar a identificação de alertas e oferecer uma visão consolidada do cenário.
+**Painel Integrado de Monitoramento Operacional em Tempo Real: Cais (Berços) & Armazém AZ (Boxes)**  
+**Unidades Monitoradas:** `VM` · `COPISI` · `TIPA` | **Fonte de Dados:** `iPort Solutions → MySQL 8.0 → Grafana`
 
-## 2. Atualização dos dados
+</div>
 
-O painel está configurado para atualizar automaticamente a cada **10 segundos**. A atualização depende da disponibilidade da fonte de dados e da conexão com o banco.
+---
 
-## 3. Indicadores principais
+> [!IMPORTANT]
+> **Nota de Validação Operacional:** As fórmulas de Produtividade (`t/h`), Desempenho de Prancha (`%`), referências da **Norma EMAP (Cap. 9)** e o gatilho de **Volume Manifestado x Realizado** seguem a documentação oficial do **Desafio 02 (v1.2)** da COPI. Os limites numéricos de tempo de permanência (`60 min` / `120 min`), tolerância de sobrepeso (`45 t`) e escala de demonstração (`150 t` / `40 t/h`) estão identificados neste manual como **Critérios Provisórios do MVP**, configuráveis na tabela `parametros_operacao` e sujeitos à validação final da liderança do CCO.
 
-- **Veículos no giro:** quantidade de veículos que aparecem em acompanhamento na operação.
-- **Veículos com alerta:** quantidade de veículos classificados em situação de atenção ou criticidade.
-- **Veículos com sobrepeso:** quantidade de registros que ultrapassam o limite de peso configurado.
-- **Volume realizado:** volume movimentado contabilizado pelo painel.
-- **Volume manifestado:** referência de volume utilizada na comparação com o realizado.
-- **Produtividade:** relação entre o volume movimentado e o período considerado pelo indicador.
-- **Viagens por veículo:** visão da movimentação agrupada por placa.
+---
 
-## 4. Cores e alertas
+## 1. Apresentação do Painel e Finalidade
 
-- **Verde — Normal:** situação dentro dos parâmetros configurados.
-- **Amarelo — Atenção:** situação que merece acompanhamento.
-- **Vermelho — Crítico:** situação que exige avaliação prioritária.
-- **Vermelho escuro — Sobrepeso:** indicação de ocorrência relacionada ao limite de peso.
+O **Dashboard Integrado do CCO (Fusion Squad)** foi desenvolvido para resolver a fragmentação de informações no acompanhamento do giro de caminhões entre o **Cais do Porto do Itaqui (Berços)** e os **Armazéns / Terminais da COPI (`VM`, `COPISI` e `TIPA`)**.
 
-As cores representam a classificação configurada no dashboard. A interpretação operacional final deve seguir os critérios aprovados pela liderança.
+Antes do painel, o cruzamento entre entradas/saídas de veículos (sistema *iPort*), metas de prancha (planilhas Excel) e alertas de gargalos ou sobrepeso (mensagens de WhatsApp e rádio) exigia acompanhamento manual em múltiplas telas. O dashboard centraliza toda a operação em uma **única tela atualizada em tempo real**, permitindo ao operador do CCO:
 
-## 5. Limites exibidos no painel
+1. Visualizar instantaneamente **quantos veículos estão no giro** e em qual **Terminal**, **Ambiente** (`Cais` ou `Armazém AZ`), **Berço/Box** e **Operação/Navio** cada caminhão está operando.
+2. Identificar gargalos de fila e retenções na balança por meio de **indicadores circulares coloridos (`●`)**.
+3. Comparar a **Produtividade Real (`t/h`)** com a **Meta de Prancha (`t/h`)** geral e por local.
+4. Monitorar o **Volume Realizado (`t`) versus o Volume Manifestado (`t`)**, acionando um alerta visual imediato ao se aproximar (`>= 90%`) ou atingir (`>= 100%`) o limite autorizado do lote/navio.
 
-O painel apresenta referências de tempo de giro, peso, produtividade e volume manifestado. Entre os parâmetros atualmente identificados na configuração estão:
+![Visão Geral do Dashboard Integrado do CCO no Grafana](./img/dashboard.gif)
+*Figura 1 — Visão geral do painel do CCO em funcionamento no Grafana, exibindo filtros superiores, cartões de KPIs, velocímetros, tabelas com indicadores circulares (`●`), gráfico por local e legenda operacional no rodapé.*
 
-- Tempo de giro: referências de atenção em **60 minutos** e criticidade em **120 minutos**.
-- Peso: referência de sobrepeso em **45.000 kg**.
-- Produtividade: meta configurada de **40 t/h**.
-- Volume manifestado: referência de **150 toneladas**, com atenção a partir de 90% da referência.
+---
 
-**Importante:** esses valores são referências da configuração atual e precisam ser validados com a operação. Não devem ser considerados metas ou limites oficiais sem essa confirmação.
+## 2. Filtros Dinâmicos de Escopo (Topo do Painel)
 
-## 6. Tabela de monitoramento de veículos
+No topo do dashboard existem **4 filtros interativos** que atualizam todos os cartões, velocímetros, gráficos e tabelas simultaneamente:
 
-A tabela permite acompanhar os veículos individualmente. Para interpretar uma linha, observe principalmente:
+| Filtro no Topo | Opções Disponíveis | Como Utilizar no CCO |
+| :--- | :--- | :--- |
+| **1. Terminal / Unidade** | `Todos`, `VM`, `COPISI`, `TIPA` | Permite visualizar a operação consolidada da COPI (`Todos`) ou isolar um terminal específico. |
+| **2. Ambiente (Cais / Armazém AZ)** | `Todos`, `Cais (Berços)`, `Armazém / AZ (Boxes)` | Separa a descarga/embarque de navios no **Cais** das operações internas de expedição/recebimento nos **Boxes do Armazém (AZ)**. |
+| **3. Berço / Box** | `Todos`, `Cais - Berço 99`, `Cais - Berço 101`, `Cais - Berço 102`, `AZ - Box 01`, `AZ - Box 02` | Isola um único ponto físico de operação para investigar gargalos de fila ou produtividade daquele berço/box. |
+| **4. Operação / Navio** | `Todos`, `NAVIO-99-FERT`, `NAVIO-101-CARVAO`, `NAVIO-102-GRAOS`, `EXP-AZ-PORTO` | Filtra os indicadores pelo código de referência da operação, navio ou lote (`DI` / `BL`). |
 
-- placa do veículo;
-- tipo e status da movimentação;
-- local/operação;
-- horários registrados;
-- peso movimentado;
-- classificação ou alerta, quando disponível.
+---
 
-Use os filtros disponíveis no próprio dashboard para localizar veículos ou recortar a análise, quando aplicável.
+## 3. Indicadores Principais (KPIs) e Fórmulas de Cálculo
 
-## 7. Gráficos
+A faixa superior do painel reúne **6 indicadores executivos** (3 cartões numéricos, 2 velocímetros e 1 cartão de status de manifesto):
 
-- **Movimentação por local:** permite comparar o volume ou a movimentação entre locais.
-- **Viagens por veículo:** ajuda a observar a distribuição das viagens entre as placas.
-- **Produtividade e volume:** permitem comparar os resultados apresentados com as referências configuradas.
+| # | Painel / KPI | O que Representa | Fórmula de Cálculo no Sistema | Origem da Regra |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | **Veículos no Giro Agora** | Total de caminhões que deram **Entrada** válida e ainda **não registraram Saída** para o mesmo `Ticket`. | `COUNT(Tickets com Entrada status 1 ou 2 sem Saída correspondente)` | **Regra Oficial** *(API iPort / Desafio 02)* |
+| **2** | **Veículos em Alerta** | Quantidade de caminhões atualmente no giro que ultrapassaram o tempo normal (`>= 60 min`) ou estão com sobrepeso (`> 45 t`). | `COUNT(Veículos no giro onde Status = Atenção ou Crítico)` | **Critério Provisório** *(SLA de tempo e peso)* |
+| **3** | **Veículos com Sobrepeso** | Caminhões retidos na balança com peso registrado acima do limite operacional configurado (`45.000 kg`). | `COUNT(Veículos no giro onde Peso > 45.000 kg)` | **Regra Oficial (Figura A6)** com limite provisório (`45 t`) |
+| **4** | **Produtividade Real (`t/h`) vs. Prancha** | Ritmo real de movimentação em toneladas por hora comparado à meta de prancha configurada. | `Volume Total de Saídas (t) ÷ Horas Decorridas da Operação (mín. 1h)` | **Fórmula Oficial** *(Seções 4 e 8.4 do Desafio 02)* |
+| **5** | **Volume Realizado (`t`) vs. Manifestado** | Soma acumulada do peso movimentado nas saídas concluídas (convertido de `kg` para `t`) frente ao volume autorizado no manifesto. | `SUM(PesoMovimentado nas Saídas válidas) ÷ 1000` | **Fórmula Oficial** *(Q&A #15 da COPI)* |
+| **6** | **Controle de Volume (Realizado x Manifestado)** | Alerta preventivo e trava visual que avisa o CCO quando o volume movimentado atinge 90% ou 100% do volume manifestado. | `(Volume Realizado ÷ Volume Manifestado) × 100` | **Regra Oficial** *(Q&A #15 / Seção 4)* |
 
-Confira o título, a unidade e o período de cada gráfico antes de interpretar os valores.
+---
 
-## 8. Boas práticas
+## 4. Critérios de Criticidade (Oficiais vs. Provisórios)
 
-1. Verifique o horário da última atualização antes de utilizar os dados.
-2. Observe os filtros ativos para entender qual recorte está sendo exibido.
-3. Priorize a análise dos alertas críticos e de sobrepeso.
-4. Em caso de divergência, confirme os registros na fonte de dados e comunique a equipe responsável.
-5. Não tome decisões operacionais apenas com base em um indicador isolado.
+A tabela abaixo detalha a partir de quais valores cada indicador muda de status no painel:
 
-## 9. Observação sobre validação
+| Indicador Monitorado | Faixa Normal (Verde) | Faixa de Atenção (Amarelo / Laranja) | Faixa Crítica (Vermelho / Vermelho Escuro) | Classificação do Critério |
+| :--- | :--- | :--- | :--- | :--- |
+| **Tempo de Permanência no Giro** | **`< 60 min`** *(0 a 59 min)* | **`60 a 119 min`** | **`>= 120 min`** *(2 horas ou mais)* | **Critério Provisório** *(Configurável em `parametros_operacao`)* |
+| **Peso na Balança (Sobrepeso)** | **`<= 45.000 kg`** *(até 45 t)* | — | **`> 45.000 kg`** *(Acima de 45 t → `Crítico Sobrepeso`)* | **Critério Provisório** *(Configurável em `parametros_operacao`)* |
+| **Veículos em Alerta (Card 2)** | **`0 veículos`** em alerta | **`1 veículo`** em alerta | **`>= 2 veículos`** em alerta | **Critério Provisório** |
+| **Produtividade Geral vs. Prancha (`40 t/h`)** | **`>= 100% da meta`** *(`>= 40 t/h`)* | **`70% a 99% da meta`** *(`28 a 39,9 t/h`)* | **`< 70% da meta`** *(`< 28 t/h`)* | **Meta de Escala Provisória (`40 t/h`)** / **Referências Oficiais EMAP Cap. 9 cadastradas no banco** |
+| **Controle de Volume (`Manifesto 150 t`)** | **`< 90% do Manifesto`** *(`< 135 t` → `NORMAL`)* | **`90% a 99% do Manifesto`** *(`135 a 149,9 t` → `ATENÇÃO`)* | **`>= 100% do Manifesto`** *(`>= 150 t` → `CRÍTICO: MANIFESTO ATINGIDO!`)* | **Regra Oficial Q&A #15** *(Volume de `150 t` provisório para demonstração)* |
 
-Este manual descreve a utilização das informações apresentadas no dashboard. Fórmulas, metas, faixas de cores e critérios de criticidade devem ser revisados e aprovados pela liderança e pela operação. Ajustes nesses critérios podem exigir atualização deste documento.
+> [!NOTE]
+> **Referências Oficiais da Norma EMAP (Capítulo 9) já cadastradas na tabela `parametros_operacao`:**
+> - **Berço 99 (Fertilizantes - 2 ternos):** Meta de Prancha = `310 t/h` | Manifesto de Referência = `4.500 t`
+> - **Berço 101 (Carvão mineral - mecanizado):** Meta de Prancha = `458 t/h` | Manifesto de Referência = `6.500 t`
+> - **Berço 102 (Trigo e arroz - 2 ternos):** Meta de Prancha = `280 t/h` | Manifesto de Referência = `3.000 t`
+> - **Expedição Rodoviária (Armazém AZ Porto):** Meta de Prancha = `300 t/h` | Manifesto de Referência = `4.200 t`
+
+---
+
+## 5. Legenda das Cores e Indicadores Visuais
+
+O painel utiliza um padrão visual sem emojis, baseado em códigos de cores de sistemas supervisórios e **indicadores circulares sólidos (`●`)**:
+
+### 5.1. Cores de Criticidade Operacional
+* **Verde (`● Normal` / `NORMAL` / `Na meta`):** Operação fluindo dentro dos parâmetros esperados de tempo, peso, produtividade e limite de manifesto.
+* **Amarelo / Laranja (`● Atenção` / `ATENÇÃO` / `Abaixo da meta`):** Alerta preventivo. Indica que um veículo ultrapassou 60 minutos no giro, que a produtividade caiu abaixo de 100% da prancha ou que o volume realizado atingiu 90% do manifesto.
+* **Vermelho (`● Crítico` / `CRÍTICO: MANIFESTO ATINGIDO!`):** Ação imediata requerida pelo CCO. Indica veículo retido há 120 minutos ou mais, produtividade abaixo de 70% da meta ou volume manifestado atingido/ultrapassado (necessidade de bloquear novas expedições do lote).
+* **Vermelho Escuro (`● Crítico (Sobrepeso)`):** Veículo com excesso de peso detectado na balança (`> 45.000 kg`), exigindo retenção e retorno para alívio/ajuste de carga antes da saída.
+* **Azul (Card `Veículos no Giro Agora` e barras de volume):** Cor neutra informativa para contagem total de veículos em operação.
+
+### 5.2. Selos de Identificação de Terminal na Tabela
+* **Azul (`VM`):** Movimentação vinculada à unidade **VLI / VM**.
+* **Roxo (`COPISI`):** Movimentação vinculada à unidade **COPISI**.
+* **Azul Escuro (`TIPA`):** Movimentação vinculada à unidade **TIPA**.
+
+---
+
+## 6. Como Interpretar a Tabela de Monitoramento de Veículos no Giro
+
+Localizada no centro-esquerdo do painel (**Painel 7 — Monitoramento em Tempo Real: Veículos no Giro**), esta tabela lista individualmente cada caminhão que está dentro do circuito operacional (ordenado do maior tempo de permanência para o menor):
+
+| Coluna da Tabela | Como Interpretar |
+| :--- | :--- |
+| **Terminal** | Exibe o selo colorido da unidade responsável pelo registro (`VM`, `COPISI` ou `TIPA`). |
+| **Ambiente** | Indica se o caminhão está operando no **`Cais (Berços)`** (azul claro) ou no **`Armazém AZ (Boxes)`** (laranja). |
+| **Berço / Box** | Ponto físico exato da operação (ex.: `Cais - Berço 101`, `Cais - Berço 99`, `AZ - Box 01`, `AZ - Box 02`). |
+| **Operação / Navio** | Código da operação ou navio ao qual a viagem pertence (ex.: `NAVIO-101-CARVAO`, `EXP-AZ-PORTO`). |
+| **Placa** e **Ticket** | Identificação única do caminhão (`PlacaVeiculo`) e número do `Ticket` da viagem no sistema iPort *(dados pessoais do motorista são omitidos em conformidade com a LGPD)*. |
+| **Tempo no Giro (min)** | Barra de progresso gradual que cresce e muda de cor automaticamente (**Verde** até 59 min, **Laranja** de 60 a 119 min, **Vermelho** a partir de 120 min). |
+| **Peso Balança (kg)** | Peso registrado na pesagem do veículo em quilogramas. Valores acima de `45000` indicam excesso de peso. |
+| **Status (`●`)** | Indicador circular colorido: **`● Normal`** (Verde), **`● Atenção`** (Amarelo), **`● Crítico`** (Vermelho) ou **`● Crítico (Sobrepeso)`** (Vermelho Escuro). |
+| **Observação Operacional** | Exibe o campo `Observacao` vindo da API do iPort enriquecido com o diagnóstico automático do motivo do alerta (ex.: fila de carregamento, atraso no berço ou retenção para alívio de sobrepeso). |
+
+> [!TIP]
+> **Quando um caminhão sai dessa tabela?** Assim que o sistema recebe o registro de **`Saída` (`TipoMovimentacao = 2`)** para o mesmo `Ticket`, o veículo conclui o giro, deixa automaticamente esta tabela e seu peso passa a somar nos indicadores de **Volume Realizado (`t`)**, **Produtividade (`t/h`)** e **Viagens Concluídas**.
+
+---
+
+## 7. Interpretação dos Gráficos e Tabelas Analíticas
+
+### 7.1. Velocímetros (Gauges — Painéis 4 e 5)
+* **Produtividade Real (`t/h`) vs. Prancha (`40 t/h`):** O marcador externo mostra onde está a meta (`40 t/h`). Se o arco interno estiver **verde**, o ritmo de expedição/descarga está batendo ou superando a prancha. Se estiver **laranja** ou **vermelho**, há perda de ritmo operacional.
+* **Volume Realizado (`t`) vs. Manifestado (`150 t`):** Ao contrário do velocímetro de produtividade, aqui o arco permanece **verde** enquanto há saldo disponível no manifesto (`< 135 t`), fica **laranja** ao entrar na reta final do lote (`135 t a 149,9 t`) e fica **vermelho** quando atinge o limite de `150 t`.
+
+### 7.2. Gráfico de Barras — Movimentação e Volume por Berço e Box (Painel 8)
+* Compara lado a lado cada local ativo (`Cais - Berço 99 [TIPA]`, `Cais - Berço 101 [VM]`, `Cais - Berço 102 [COPISI]`, `AZ - Box 01 [VM]`, `AZ - Box 02 [COPISI]`).
+* Permite visualizar onde estão concentrados os **Veículos no Giro**, as **Viagens Concluídas** e o **Volume acumulado (`t`)**, facilitando o balanceamento de frota entre berços e boxes.
+
+### 7.3. Tabela — Quantidade de Viagens (Giros) e Volume por Placa (Painel 9)
+* Agrupa o histórico por `Placa` e `Transportadora`, mostrando quantas **Entradas** e quantos **Giros Concluídos** cada caminhão já realizou no turno, além de uma barra gradual com o **Volume Total (`t`)** transportado por aquela placa.
+
+### 7.4. Tabela — Desempenho de Prancha por Berço e Box (Painel 10)
+* Detalha a produtividade individual (`t/h`) de cada **Berço do Cais** e **Box do Armazém AZ** comparada à sua meta local (`Meta Prancha t/h`).
+* Exibe a barra percentual (`% Desempenho`) e o selo **`Na meta (>= 100%)`** em verde ou **`Abaixo (< 100%)`** em laranja.
+
+### 7.5. Quadro de Legenda Operacional Embutida (Painel 11 — Rodapé)
+* Fixado na parte inferior do dashboard para consulta imediata do operador do CCO, resumindo todas as faixas de cores, regras da Norma EMAP e instruções de uso dos filtros sem precisar sair da tela do Grafana.
+
+---
+
+## 8. Origem e Frequência de Atualização dos Dados
+
+1. **Origem das Informações:**
+   * Os dados são originados nos checkpoints operacionais do sistema **iPort Solutions (COPI)** — leitura de entrada/portaria, coletores nos berços e balanças de pesagem (tara e peso final) — consumidos via endpoint `/IntegracaoMovimentacaoRodoviaria` com autenticação OAuth2 para as unidades **`VM`**, **`COPISI`** e **`TIPA`**.
+   * O back-end Node.js valida os dados, aplica a sanitização da **LGPD** (removendo CPF e nome do motorista) e grava os registros na tabela `movimentacoes_rodoviarias` do banco **MySQL 8.0 (`fusion_cco`)**.
+   * Registros enviados pela API com **`Status = 2 (Alterado)`** atualizam automaticamente o registro existente; registros com **`Status = 3 (Cancelado)`** são ignorados pelas Views SQL para não distorcer os KPIs.
+2. **Frequência de Atualização:**
+   * O dashboard do Grafana está configurado com **auto-refresh de 5 segundos (`"refresh": "5s"`)**, consultando diretamente as 4 Views SQL do banco MySQL (`vw_kpis_operacionais`, `vw_veiculos_no_giro`, `vw_movimentacao_por_local` e `vw_viagens_por_veiculo`).
+   * Durante demonstrações sem conexão com a rede de homologação da COPI, o comando `npm run demo:live` (na pasta `backend/`) alimenta o MySQL em tempo real a cada 5 ou 10 segundos, reproduzindo fielmente o comportamento vivo do painel.
