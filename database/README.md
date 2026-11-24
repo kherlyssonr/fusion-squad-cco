@@ -30,10 +30,14 @@ Armazena os parâmetros de referência e metas da **Norma EMAP (Capítulo 9)**:
 | `referencia` | `descricao` | `volume_manifestado_ton` | `meta_prancha_ton_hora` | `limite_atencao_min` | `limite_critico_min` | `limite_sobrepeso_kg` |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | `PADRAO` | Parâmetros Consolidados — CCO COPI (Escala Demo) | `150.00 t` | `40.00 t/h` | `60 min` | `120 min` | `45000.00 kg` |
-| `EMAP-BERCO-99` | Norma EMAP Cap. 9 — Berço 99 (Fertilizantes - 2 ternos) | `4500.00 t` | `310.00 t/h` | `60 min` | `120 min` | `45000.00 kg` |
-| `EMAP-BERCO-101` | Norma EMAP Cap. 9 — Berço 101 (Carvão mineral - mecanizado) | `6500.00 t` | `458.00 t/h` | `60 min` | `120 min` | `45000.00 kg` |
-| `EMAP-BERCO-102` | Norma EMAP Cap. 9 — Berço 102 (Trigo e arroz - 2 ternos) | `3000.00 t` | `280.00 t/h` | `60 min` | `120 min` | `45000.00 kg` |
-| `EMAP-EXPEDICAO` | Norma EMAP Cap. 9 — Expedição Rodoviária (Armazém AZ Porto) | `4200.00 t` | `300.00 t/h` | `60 min` | `120 min` | `45000.00 kg` |
+| `EMAP-BERCO-99` | Norma EMAP Cap. 9 / Slide 4 — Berço 99 (Fertilizantes Direta 2T) | `4500.00 t` | `310.00 t/h` | `60 min` | `120 min` | `45000.00 kg` |
+| `EMAP-BERCO-101` | Norma EMAP Cap. 9 / Slide 4 — Berço 101 (Carvão Esteira Mecanizada) | `6500.00 t` | `458.00 t/h` | `60 min` | `120 min` | `45000.00 kg` |
+| `EMAP-BERCO-101-FERT` | Norma EMAP Cap. 9 / Slide 4 — Berço 101 (Fertilizantes Esteira Mecanizada) | `5000.00 t` | `390.00 t/h` | `60 min` | `120 min` | `45000.00 kg` |
+| `EMAP-BERCO-101-UREIA` | Norma EMAP Cap. 9 / Slide 4 — Berço 101 (Ureia Esteira Mecanizada) | `4000.00 t` | `320.00 t/h` | `60 min` | `120 min` | `45000.00 kg` |
+| `EMAP-BERCO-102` | Norma EMAP Cap. 9 / Slide 4 — Berço 102 (Trigo e Arroz Direta 2T) | `3000.00 t` | `280.00 t/h` | `60 min` | `120 min` | `45000.00 kg` |
+| `EMAP-UREIA-DIRETA` | Norma EMAP Cap. 9 / Slides 4 e 6 — Descarga Direta Ureia/Nitrogenados (2T) | `3500.00 t` | `250.00 t/h` | `60 min` | `120 min` | `45000.00 kg` |
+| `EMAP-EXPEDICAO` | Slide 5 COPI — Expedição Rodoviária Armazém Porto (Gate-in ao Gate-out ~30m) | `4200.00 t` | `250.00 t/h` | `30 min` | `60 min` | `45000.00 kg` |
+| `EMAP-EXPEDICAO-UREIA` | Slides 5 e 6 COPI — Expedição Rodoviária Ureia (Reduzida por Higroscopicidade) | `3200.00 t` | `200.00 t/h` | `30 min` | `60 min` | `45000.00 kg` |
 
 ---
 

@@ -12,7 +12,7 @@
 ---
 
 > [!IMPORTANT]
-> **Nota de Validação Operacional:** As fórmulas de Produtividade (`t/h`), Desempenho de Prancha (`%`), referências da **Norma EMAP (Cap. 9)** e o gatilho de **Volume Manifestado x Realizado** seguem a documentação oficial do **Desafio 02 (v1.2)** da COPI. Os limites numéricos de tempo de permanência (`60 min` / `120 min`), tolerância de sobrepeso (`45 t`) e escala de demonstração (`150 t` / `40 t/h`) estão identificados neste manual como **Critérios Provisórios do MVP**, configuráveis na tabela `parametros_operacao` e sujeitos à validação final da liderança do CCO.
+> **Nota de Validação Operacional (Atualizada com Documentos Oficiais COPI & Norma EMAP 2026):** As fórmulas de Produtividade (`t/h`), a garantia mínima de `70%` da Prancha (**Art. 7.4 da Norma EMAP 2026**), as tabelas completas de Prancha de Descarga (**Cap. 9 da Norma EMAP e Slides 4 a 6 da COPI**), os tempos médios de ciclo no **Cais (`~1h carregamento / ~2h retorno` — Slide 2)** e na **Expedição Rodoviária do Armazém Porto (`~13 min carregamento / ~30 min Gate-in ao Gate-out` — Slide 5)** e a proibição de carga não manifestada (**Art. 10.8 da Norma EMAP**) são **Regras Oficiais Confirmadas**. Apenas o limite exato de sobrepeso rodoviário (`45 t`) e a escala reduzida de demonstração (`150 t` / `40 t/h`) permanecem como parâmetros ajustáveis na tabela `parametros_operacao`.
 
 ---
 
@@ -60,24 +60,24 @@ A faixa superior do painel reúne **6 indicadores executivos** (3 cartões numé
 
 ---
 
-## 4. Critérios de Criticidade (Oficiais vs. Provisórios)
+## 4. Critérios de Criticidade (Validados pela Apresentação COPI & Norma EMAP 2026)
 
 A tabela abaixo detalha a partir de quais valores cada indicador muda de status no painel:
 
-| Indicador Monitorado | Faixa Normal (Verde) | Faixa de Atenção (Amarelo / Laranja) | Faixa Crítica (Vermelho / Vermelho Escuro) | Classificação do Critério |
+| Indicador Monitorado | Faixa Normal (Verde) | Faixa de Atenção (Amarelo / Laranja) | Faixa Crítica (Vermelho / Vermelho Escuro) | Fonte Oficial / Classificação |
 | :--- | :--- | :--- | :--- | :--- |
-| **Tempo de Permanência no Giro** | **`< 60 min`** *(0 a 59 min)* | **`60 a 119 min`** | **`>= 120 min`** *(2 horas ou mais)* | **Critério Provisório** *(Configurável em `parametros_operacao`)* |
+| **Tempo no Giro — Cais (`Descarga Direta`)** | **`< 60 min`** *(Carregamento médio `≈ 1h`)* | **`60 a 119 min`** | **`>= 120 min`** *(Ciclo de retorno `≈ 2h`)* | **Confirmado — Slide 2 COPI (Fluxo 1)** |
+| **Tempo no Giro — Armazém AZ (`Expedição iPort`)** | **`< 30 min`** *(Carregamento `≈ 13 min` / Gate-in ao Gate-out `≈ 30 min`)* | **`30 a 59 min`** | **`>= 60 min`** | **Confirmado — Slide 5 COPI (Fluxo 3)** |
 | **Peso na Balança (Sobrepeso)** | **`<= 45.000 kg`** *(até 45 t)* | — | **`> 45.000 kg`** *(Acima de 45 t → `Crítico Sobrepeso`)* | **Critério Provisório** *(Configurável em `parametros_operacao`)* |
-| **Veículos em Alerta (Card 2)** | **`0 veículos`** em alerta | **`1 veículo`** em alerta | **`>= 2 veículos`** em alerta | **Critério Provisório** |
-| **Produtividade Geral vs. Prancha (`40 t/h`)** | **`>= 100% da meta`** *(`>= 40 t/h`)* | **`70% a 99% da meta`** *(`28 a 39,9 t/h`)* | **`< 70% da meta`** *(`< 28 t/h`)* | **Meta de Escala Provisória (`40 t/h`)** / **Referências Oficiais EMAP Cap. 9 cadastradas no banco** |
-| **Controle de Volume (`Manifesto 150 t`)** | **`< 90% do Manifesto`** *(`< 135 t` → `NORMAL`)* | **`90% a 99% do Manifesto`** *(`135 a 149,9 t` → `ATENÇÃO`)* | **`>= 100% do Manifesto`** *(`>= 150 t` → `CRÍTICO: MANIFESTO ATINGIDO!`)* | **Regra Oficial Q&A #15** *(Volume de `150 t` provisório para demonstração)* |
+| **Produtividade vs. Prancha (`t/h`)** | **`>= 100% da meta`** *(Ritmo Normal)* | **`70% a 99% da meta`** *(Alerta de perda de ritmo)* | **`< 70% da meta`** *(Abaixo da garantia mínima exigida pela EMAP)* | **Confirmado — Art. 7.4 e Cap. 9 da Norma EMAP 2026** |
+| **Controle de Volume (`Realizado x Manifestado`)** | **`< 90% do Manifesto`** *(`NORMAL`)* | **`90% a 99% do Manifesto`** *(`ATENÇÃO`)* | **`>= 100% do Manifesto`** *(`CRÍTICO: MANIFESTO ATINGIDO!`)* | **Confirmado — Q&A #15 COPI & Art. 10.8, I da Norma EMAP** |
 
 > [!NOTE]
-> **Referências Oficiais da Norma EMAP (Capítulo 9) já cadastradas na tabela `parametros_operacao`:**
-> - **Berço 99 (Fertilizantes - 2 ternos):** Meta de Prancha = `310 t/h` | Manifesto de Referência = `4.500 t`
-> - **Berço 101 (Carvão mineral - mecanizado):** Meta de Prancha = `458 t/h` | Manifesto de Referência = `6.500 t`
-> - **Berço 102 (Trigo e arroz - 2 ternos):** Meta de Prancha = `280 t/h` | Manifesto de Referência = `3.000 t`
-> - **Expedição Rodoviária (Armazém AZ Porto):** Meta de Prancha = `300 t/h` | Manifesto de Referência = `4.200 t`
+> **Tabelas Completas de Prancha Oficial (Slides 4, 5 e 6 da COPI & Cap. 9 da Norma EMAP 2026) cadastradas em `parametros_operacao`:**
+> - **Descarga por Esteira Mecanizada (Berço 101):** Carvão Mineral = **`458 t/h`** | Fertilizantes = **`390 t/h`** | Ureia e Nitrogenados = **`320 t/h`** *(medido pela balança de fluxo `BF1`, correias `TC01 a TC05` controladas pelo Elipse)*.
+> - **Descarga Direta Convencional sem Esteira (Berços 99 a 103 — 2 Ternos / 1 Terno):** Fertilizantes e Demais Granéis = **`310 t/h` (2T) / `210 t/h` (1T)** | Carvão Mineral = **`375 t/h` (2T) / `262 t/h` (1T)** | Clínquer, Calcário e Antracita = **`300 t/h` (2T) / `200 t/h` (1T)** | Trigo e Arroz = **`280 t/h` (2T) / `200 t/h` (1T)** | Ureia, Bentonita, Escória, Pó de Rocha e Nitrogenados = **`250 t/h` (2T) / `150 t/h` (1T)**.
+> - **Expedição Rodoviária — Armazém Porto (Sistema iPort — Slides 5 e 6):** Prancha Padrão = **`250 t/h`** | **Ureia = `200 t/h`** *(reduzida por segurança operacional devido à elevada higroscopicidade da ureia, que absorve umidade, forma torrões e cria camada escorregadia semelhante a sabão nas pistas)*.
+> - **Impacto Financeiro de Baixa Performance (Anexo I da Norma EMAP, pág. 39):** O descumprimento das pranchas sujeita a operação à perda de preferência (Art. 7.3 §3º), desatracação (Art. 10.7) e compensação financeira de **`R$ 2.316,32 / hora`** (Granel Sólido Importação) a **`R$ 5.860,85 / hora`** (Granel Sólido Exportação).
 
 ---
 
@@ -108,7 +108,8 @@ Localizada no centro-esquerdo do painel (**Painel 7 — Monitoramento em Tempo R
 | **Terminal** | Exibe o selo colorido da unidade responsável pelo registro (`VM`, `COPISI` ou `TIPA`). |
 | **Ambiente** | Indica se o caminhão está operando no **`Cais (Berços)`** (azul claro) ou no **`Armazém AZ (Boxes)`** (laranja). |
 | **Berço / Box** | Ponto físico exato da operação (ex.: `Cais - Berço 101`, `Cais - Berço 99`, `AZ - Box 01`, `AZ - Box 02`). |
-| **Operação / Navio** | Código da operação ou navio ao qual a viagem pertence (ex.: `NAVIO-101-CARVAO`, `EXP-AZ-PORTO`). |
+| **Etapa do Fluxo** | Etapa oficial do ciclo do caminhão conforme **Slide 2 COPI (Cais):** `1. PRC → 2. PAN → 3. Berço (Fila) → 4. Registro (TOS/SICOPI) → 5. Funil (Carregamento ~1h) → 6. Balança (2ª Pesagem ~2h) → 7. PAN` ou **Slide 5 COPI (Armazém AZ):** `1. PAN → 2. Gate-in → 3. Balança (1ª Pesagem) → 4. Carregamento (~13m) → 5. Balança (2ª Pesagem) → 6. Gate-out (~30m)`. |
+| **Operação / Navio** | Código da operação ou navio ao qual a viagem pertence (ex.: `NAVIO-101-CARVAO`, `EXP-AZ-PORTO`, `EXP-AZ-UREIA`). |
 | **Placa** e **Ticket** | Identificação única do caminhão (`PlacaVeiculo`) e número do `Ticket` da viagem no sistema iPort *(dados pessoais do motorista são omitidos em conformidade com a LGPD)*. |
 | **Tempo no Giro (min)** | Barra de progresso gradual que cresce e muda de cor automaticamente (**Verde** até 59 min, **Laranja** de 60 a 119 min, **Vermelho** a partir de 120 min). |
 | **Peso Balança (kg)** | Peso registrado na pesagem do veículo em quilogramas. Valores acima de `45000` indicam excesso de peso. |

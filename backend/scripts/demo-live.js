@@ -28,7 +28,7 @@ const mostrarResumoKpis = async (connection, tituloEtapa) => {
             unidade AS "Terminal",
             ambiente_operacao AS "Ambiente",
             local_operacao AS "Berço / Box",
-            referencia AS "Operação / Navio",
+            etapa_fluxo AS "Etapa Oficial COPI",
             placa_veiculo AS "Placa",
             CONCAT(tempo_permanencia_min, ' min') AS "Tempo Giro",
             CONCAT(peso_entrada_kg, ' kg') AS "Peso Balança",
@@ -129,21 +129,21 @@ const executarDemoLive = async () => {
             );
             await aguardar(INTERVALO_PADRAO_SEGUNDOS);
 
-            // ETAPA 3/5: Evolução de Tempo no Cais e no Armazém (Verde -> Amarelo e Amarelo -> Vermelho)
+            // ETAPA 3/5: Evolução de Tempo no Cais (SLA ~60 min) e no Armazém AZ (SLA ~30 min, Crítico >= 60 min)
             await connection.query(`
                 UPDATE movimentacoes_rodoviarias
                 SET data_movimentacao = DATE_SUB(NOW(), INTERVAL 68 MINUTE),
-                    observacao = 'Atraso na operação de Cais - Berço 101 (Mudou para ● Atenção > 60 min)'
+                    observacao = 'Atraso no Funil do Cais - Berço 101 (Mudou para ● Atenção > 60 min - Slide 2 COPI)'
                 WHERE ticket = 'MOV-2026-00109' AND tipo_movimentacao = 'Entrada';
 
                 UPDATE movimentacoes_rodoviarias
-                SET data_movimentacao = DATE_SUB(NOW(), INTERVAL 128 MINUTE),
-                    observacao = 'Tempo de giro estourado no Armazém AZ - Box 02 (Mudou para ● Crítico > 120 min)'
+                SET data_movimentacao = DATE_SUB(NOW(), INTERVAL 65 MINUTE),
+                    observacao = 'Retenção por limpeza de pista (Ureia - Slide 6) no AZ Box 02 (● Crítico >= 60 min)'
                 WHERE ticket = 'MOV-2026-00110' AND tipo_movimentacao = 'Entrada';
             `);
             await mostrarResumoKpis(
                 connection,
-                'ETAPA 3/5 — Gargalo de SLA: CCO3A11 (Cais Berço 101) mudou para ● Atenção e CCO4B22 (AZ Box 02) mudou para ● Crítico!'
+                'ETAPA 3/5 — Gargalo de SLA: CCO3A11 (Cais > 60m) mudou para ● Atenção e CCO4B22 (AZ Ureia > 60m) mudou para ● Crítico!'
             );
             await aguardar(INTERVALO_PADRAO_SEGUNDOS);
 

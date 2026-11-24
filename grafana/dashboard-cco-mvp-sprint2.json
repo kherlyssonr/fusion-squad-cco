@@ -461,7 +461,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  unidade AS \"Terminal\",\n  ambiente_operacao AS \"Ambiente\",\n  local_operacao AS \"Berço / Box\",\n  referencia AS \"Operação / Navio\",\n  placa_veiculo AS \"Placa\",\n  ticket AS \"Ticket\",\n  tempo_permanencia_min AS \"Tempo no Giro (min)\",\n  peso_entrada_kg AS \"Peso Balança (kg)\",\n  nivel_alerta AS \"Status\",\n  observacao AS \"Observação Operacional\"\nFROM vw_veiculos_no_giro\nWHERE ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}')\n  AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}')\n  AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}')\n  AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}')\nORDER BY tempo_permanencia_min DESC;",
+          "rawSql": "SELECT\n  unidade AS \"Terminal\",\n  ambiente_operacao AS \"Ambiente\",\n  local_operacao AS \"Berço / Box\",\n  etapa_fluxo AS \"Etapa do Fluxo\",\n  referencia AS \"Operação / Navio\",\n  placa_veiculo AS \"Placa\",\n  ticket AS \"Ticket\",\n  tempo_permanencia_min AS \"Tempo no Giro (min)\",\n  peso_entrada_kg AS \"Peso Balança (kg)\",\n  nivel_alerta AS \"Status\",\n  observacao AS \"Observação Operacional\"\nFROM vw_veiculos_no_giro\nWHERE ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}')\n  AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}')\n  AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}')\n  AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}')\nORDER BY tempo_permanencia_min DESC;",
           "refId": "A"
         }
       ],
@@ -787,7 +787,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  unidade AS \"Terminal\",\n  ambiente_operacao AS \"Ambiente\",\n  local_operacao AS \"Berço / Box\",\n  referencia AS \"Operação / Navio\",\n  volume_realizado_ton AS \"Volume (t)\",\n  produtividade_ton_hora AS \"Produtividade (t/h)\",\n  meta_prancha_ton_hora AS \"Meta Prancha (t/h)\",\n  percentual_prancha AS \"% Desempenho\",\n  status_prancha AS \"Status da Prancha\"\nFROM vw_movimentacao_por_local\nWHERE ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}')\n  AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}')\n  AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}')\n  AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
+          "rawSql": "SELECT\n  unidade AS \"Terminal\",\n  ambiente_operacao AS \"Ambiente\",\n  local_operacao AS \"Berço / Box\",\n  referencia AS \"Operação / Navio\",\n  volume_realizado_ton AS \"Volume (t)\",\n  produtividade_ton_hora AS \"Produtividade (t/h)\",\n  prancha_oficial_emap_th AS \"Prancha Oficial (t/h)\",\n  meta_prancha_ton_hora AS \"Meta Escala (t/h)\",\n  percentual_prancha AS \"% Desempenho\",\n  status_prancha AS \"Status da Prancha\"\nFROM vw_movimentacao_por_local\nWHERE ('${unidade:raw}' IN ('Todos', 'ALL', '$__all', '') OR unidade = '${unidade:raw}')\n  AND ('${ambiente:raw}' IN ('Todos', 'ALL', '$__all', '') OR ambiente_operacao = '${ambiente:raw}')\n  AND ('${local:raw}' IN ('Todos', 'ALL', '$__all', '') OR local_operacao = '${local:raw}')\n  AND ('${operacao:raw}' IN ('Todos', 'ALL', '$__all', '') OR referencia = '${operacao:raw}');",
           "refId": "A"
         }
       ],
@@ -894,7 +894,7 @@
       },
       "options": {
         "mode": "markdown",
-        "content": "| Escopo / Indicador | Status Normal (Verde) | Status Atenção (Amarelo / Laranja) | Status Crítico (Vermelho) | Regra Operacional COPI / EMAP |\n| :--- | :--- | :--- | :--- | :--- |\n| **Ambientes e Terminais (`Filtros no Topo`)** | **Cais (`Berços 99, 101, 102`)** e **Armazém (`AZ Boxes 01, 02`)** | Filtro isolado por **Terminal (`VM`, `COPISI`, `TIPA`)** | Filtro por **Operação / Navio (`Referencia`)** | Separa múltiplas operações de cais e de armazém em tempo real |\n| **Status do Veículo no Giro (`●`)** | `● Normal`: Tempo `< 60 min` e Peso `<= 45 t` | `● Atenção`: Tempo entre `60 e 119 min` | `● Crítico`: Tempo `>= 120 min` ou `Sobrepeso > 45 t` | **Configurável** na tabela `parametros_operacao` |\n| **Produtividade vs. Prancha (`t/h`)** | **Na meta:** `>= 100%` da Prancha | **Atenção:** `70% a 99%` da Prancha | **Abaixo da meta:** `< 70%` da Prancha | **Norma EMAP Cap. 9** *(Berço 99: 310 t/h \\| Berço 101: 458 t/h \\| Berço 102: 280 t/h \\| Expedição AZ: 300 t/h)* |\n| **Controle de Volume (Manifesto `150 t`)** | **NORMAL:** Volume `< 90%` do Manifesto (`< 135 t`) | **ATENÇÃO:** Volume entre `90% e 99%` (`135 a 149,9 t`) | **CRÍTICO:** Volume `>= 100%` atingido/ultrapassado (`>= 150 t`) | **Regra Oficial Q&A #15** *(Trava visual imediata para o CCO)* |\n\n**Como usar os Filtros Superiores:** Selecione no topo **`Terminal / Unidade`** (`Todos`, `VM`, `COPISI`, `TIPA`), **`Ambiente`** (`Todos`, `Cais (Berços)` ou `Armazém / AZ (Boxes)`), **`Berço / Box`** ou **`Operação / Navio`** para isolar qualquer berço ou armazém específico. Registros com `Status = 3 (Cancelado)` são descartados automaticamente."
+        "content": "| Escopo / Indicador | Status Normal (Verde) | Status Atenção (Amarelo / Laranja) | Status Crítico (Vermelho) | Regra Oficial COPI / Norma EMAP 2026 |\n| :--- | :--- | :--- | :--- | :--- |\n| **SLA de Giro no Cais (`Descarga Direta`)** | `● Normal`: Tempo `< 60 min` (Carregamento médio `~1h`) | `● Atenção`: Tempo entre `60 e 119 min` | `● Crítico`: Tempo `>= 120 min` (Retorno médio `~2h`) | **Slide 2 COPI (Fluxo 1):** `PRC → PAN → Berço → Registro TOS/SICOPI → Funil → Balança → PAN` |\n| **SLA de Giro no Armazém AZ (`Expedição iPort`)** | `● Normal`: Tempo `< 30 min` (Carregamento `~13 min`) | `● Atenção`: Tempo entre `30 e 59 min` | `● Crítico`: Tempo `>= 60 min` ou `Sobrepeso > 45 t` | **Slide 5 COPI (Fluxo 3):** `PAN → Gate-in → Balança 1ª → Carregamento → Balança 2ª → Gate-out (~30 min)` |\n| **Produtividade vs. Prancha (`t/h`)** | **Na meta:** `>= 100%` da Prancha | **Atenção:** `70% a 99%` da Prancha | **Crítico:** `< 70%` da Prancha *(Art. 7.4 EMAP)* | **Cap. 9 EMAP & Slides 4-6 COPI:** Berço 101 Mecanizado (`458/390/320 t/h`) \\| Direta 2T (`310/280/250 t/h`) \\| Armazém AZ (`250 t/h` e **Ureia `200 t/h`** por higroscopicidade) |\n| **Controle de Volume & Turno de 6h** | **NORMAL:** Volume `< 90%` do Manifesto (`< 135 t`) | **ATENÇÃO:** Volume entre `90% e 99%` (`135 a 149,9 t`) | **CRÍTICO:** Volume `>= 100%` atingido (`>= 150 t`) | **Art. 10.6, 10.8 e Anexo I EMAP:** Reporte a cada 6h, trava de volume não manifestado e compensação de `R$ 2.316,32/h` a `R$ 5.860,85/h` por baixa performance |"
       }
     }
   ],
@@ -1061,9 +1061,14 @@
             "selected": false,
             "text": "EXP-AZ-PORTO",
             "value": "EXP-AZ-PORTO"
+          },
+          {
+            "selected": false,
+            "text": "EXP-AZ-UREIA",
+            "value": "EXP-AZ-UREIA"
           }
         ],
-        "query": "Todos, NAVIO-99-FERT, NAVIO-101-CARVAO, NAVIO-102-GRAOS, EXP-AZ-PORTO",
+        "query": "Todos, NAVIO-99-FERT, NAVIO-101-CARVAO, NAVIO-102-GRAOS, EXP-AZ-PORTO, EXP-AZ-UREIA",
         "skipUrlSync": false,
         "type": "custom"
       }

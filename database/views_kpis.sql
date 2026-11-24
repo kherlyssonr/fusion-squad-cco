@@ -1,15 +1,12 @@
 -- ============================================================================
 -- FUSION SQUAD — VIEWS E PARÂMETROS DE KPIS DO MVP (SPRINT 2 & SPRINT 3)
--- Contempla todos os 6 Indicadores Obrigatórios confirmados pela COPI (Q&A #15),
--- indicadores de Prancha (Norma EMAP Cap. 9), Sobrepeso (Figuras A4 e A6)
--- e separação operacional por Terminal (VM, COPISI, TIPA), Ambiente (Cais vs. Armazém AZ),
--- Berço/Box e Operação/Navio (Feedback COPI):
--- 1. Quantidade de veículos no giro
--- 2. Produtividade (t/h)
--- 3. Comparação da produtividade real versus prancha/meta (% e Status)
--- 4. Volume realizado em tempo real
--- 5. Volume manifestado x volume realizado (com alerta automático ao atingir/ultrapassar)
--- 6. Alertas operacionais (Tempo de giro, Sobrepeso, Prancha e Volume) + Viagens por Placa
+-- Atualizado com os dados oficiais da Apresentação COPI ("Da Operação à Inovação")
+-- e da Norma de Atracação EMAP 2026 (Cap. 7, Cap. 9, Cap. 10 e Anexo I):
+--   • Fluxo 1 (Cais - Descarga Direta): Carregamento ~1h (60 min) | Retorno ~2h (120 min)
+--   • Fluxo 2 (Cais - Descarga por Esteira Mecanizada Berço 101): 458 / 390 / 320 t/h
+--   • Fluxo 3 (Armazém Porto - Expedição Rodoviária iPort): Carregamento ~13 min |
+--     Permanência Gate-in ao Gate-out ~30 min | Prancha 250 t/h (Ureia: 200 t/h por segurança)
+--   • Art. 7.4 Norma EMAP: Garantia mínima de desempenho >= 70% da prancha
 -- ============================================================================
 
 USE fusion_cco;
@@ -29,7 +26,7 @@ CREATE TABLE IF NOT EXISTS parametros_operacao (
     atualizado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Insere parâmetros padrão e referências da Norma EMAP Cap. 9 (Figura A4 do Desafio 02)
+-- Insere parâmetros oficiais da Apresentação COPI (Slides 2 a 6) e Norma EMAP Cap. 9 (pág. 29)
 INSERT INTO parametros_operacao (
     referencia,
     descricao,
@@ -39,11 +36,15 @@ INSERT INTO parametros_operacao (
     limite_critico_min,
     limite_sobrepeso_kg
 ) VALUES
-    ('PADRAO', 'Parâmetros Operacionais Consolidados — CCO COPI', 150.00, 40.00, 60, 120, 45000.00),
-    ('EMAP-BERCO-99', 'Norma EMAP Cap. 9 — Berço 99 (Fertilizantes - 2 ternos)', 4500.00, 310.00, 60, 120, 45000.00),
-    ('EMAP-BERCO-101', 'Norma EMAP Cap. 9 — Berço 101 (Carvão mineral - mecanizado)', 6500.00, 458.00, 60, 120, 45000.00),
-    ('EMAP-BERCO-102', 'Norma EMAP Cap. 9 — Berço 102 (Trigo e arroz - 2 ternos)', 3000.00, 280.00, 60, 120, 45000.00),
-    ('EMAP-EXPEDICAO', 'Norma EMAP Cap. 9 — Expedição Rodoviária (Armazém AZ Porto)', 4200.00, 300.00, 60, 120, 45000.00)
+    ('PADRAO', 'Parâmetros Consolidados — CCO COPI (Escala de Demonstração)', 150.00, 40.00, 60, 120, 45000.00),
+    ('EMAP-BERCO-99', 'Norma EMAP Cap. 9 / Slide 4 — Berço 99 (Fertilizantes Descarga Direta - 2 ternos)', 4500.00, 310.00, 60, 120, 45000.00),
+    ('EMAP-BERCO-101', 'Norma EMAP Cap. 9 / Slide 4 — Berço 101 (Carvão Mineral - Esteira Mecanizada)', 6500.00, 458.00, 60, 120, 45000.00),
+    ('EMAP-BERCO-101-FERT', 'Norma EMAP Cap. 9 / Slide 4 — Berço 101 (Fertilizantes - Esteira Mecanizada)', 5000.00, 390.00, 60, 120, 45000.00),
+    ('EMAP-BERCO-101-UREIA', 'Norma EMAP Cap. 9 / Slide 4 — Berço 101 (Ureia e Nitrogenados - Esteira Mecanizada)', 4000.00, 320.00, 60, 120, 45000.00),
+    ('EMAP-BERCO-102', 'Norma EMAP Cap. 9 / Slide 4 — Berço 102 (Trigo e Arroz Descarga Direta - 2 ternos)', 3000.00, 280.00, 60, 120, 45000.00),
+    ('EMAP-UREIA-DIRETA', 'Norma EMAP Cap. 9 / Slides 4 e 6 — Descarga Direta Ureia/Nitrogenados (2 ternos)', 3500.00, 250.00, 60, 120, 45000.00),
+    ('EMAP-EXPEDICAO', 'Slide 5 COPI — Expedição Rodoviária Armazém Porto (Gate-in ao Gate-out ~30 min)', 4200.00, 250.00, 30, 60, 45000.00),
+    ('EMAP-EXPEDICAO-UREIA', 'Slides 5 e 6 COPI — Expedição Rodoviária Ureia (Reduzida por Segurança / Higroscopicidade)', 3200.00, 200.00, 30, 60, 45000.00)
 ON DUPLICATE KEY UPDATE
     descricao = VALUES(descricao),
     volume_manifestado_ton = VALUES(volume_manifestado_ton),
@@ -56,7 +57,10 @@ ON DUPLICATE KEY UPDATE
 -- 2. View: vw_veiculos_no_giro
 -- Lista veículos com Entrada válida (status 1 ou 2) que ainda NÃO possuem Saída
 -- válida para o mesmo Ticket. Ignora registros Cancelados (status = 3).
--- Inclui coluna aditiva `ambiente_operacao` ('Cais (Berços)' vs. 'Armazém / AZ (Boxes)').
+-- Aplica o SLA oficial da COPI por ambiente:
+--   • Cais (Descarga Direta - Slide 2): Carregamento ~60 min | Ciclo ~120 min
+--   • Armazém AZ (Expedição Rodoviária - Slide 5): Carregamento ~13 min | Permanência ~30 min
+-- E classifica a etapa oficial do caminhão (`etapa_fluxo`) conforme os Slides 2 e 5.
 -- ----------------------------------------------------------------------------
 CREATE OR REPLACE VIEW vw_veiculos_no_giro AS
 SELECT
@@ -84,11 +88,44 @@ SELECT
     ) AS tempo_permanencia_min,
     CASE
         WHEN e.peso_movimentado > 45000 THEN 'Crítico (Sobrepeso)'
-        WHEN TIMESTAMPDIFF(MINUTE, e.data_movimentacao, GREATEST(NOW(), e.data_movimentacao)) >= 120 THEN 'Crítico'
-        WHEN TIMESTAMPDIFF(MINUTE, e.data_movimentacao, GREATEST(NOW(), e.data_movimentacao)) >= 60 THEN 'Atenção'
-        ELSE 'Normal'
+        WHEN (
+            COALESCE(e.local_operacao, '') LIKE '%Berço%'
+            OR COALESCE(e.local_operacao, '') LIKE '%Berco%'
+            OR COALESCE(e.local_operacao, '') LIKE '%Cais%'
+        ) THEN
+            CASE
+                WHEN TIMESTAMPDIFF(MINUTE, e.data_movimentacao, GREATEST(NOW(), e.data_movimentacao)) >= 120 THEN 'Crítico'
+                WHEN TIMESTAMPDIFF(MINUTE, e.data_movimentacao, GREATEST(NOW(), e.data_movimentacao)) >= 60 THEN 'Atenção'
+                ELSE 'Normal'
+            END
+        ELSE
+            CASE
+                WHEN TIMESTAMPDIFF(MINUTE, e.data_movimentacao, GREATEST(NOW(), e.data_movimentacao)) >= 60 THEN 'Crítico'
+                WHEN TIMESTAMPDIFF(MINUTE, e.data_movimentacao, GREATEST(NOW(), e.data_movimentacao)) >= 30 THEN 'Atenção'
+                ELSE 'Normal'
+            END
     END AS nivel_alerta,
-    e.observacao
+    e.observacao,
+    CASE
+        WHEN (
+            COALESCE(e.local_operacao, '') LIKE '%Berço%'
+            OR COALESCE(e.local_operacao, '') LIKE '%Berco%'
+            OR COALESCE(e.local_operacao, '') LIKE '%Cais%'
+        ) THEN
+            CASE
+                WHEN e.peso_movimentado > 45000 THEN '6. Balança Cais (Retido Sobrepeso)'
+                WHEN TIMESTAMPDIFF(MINUTE, e.data_movimentacao, GREATEST(NOW(), e.data_movimentacao)) < 20 THEN '3. Berço (Fila) / 4. Registro TOS-SICOPI'
+                WHEN TIMESTAMPDIFF(MINUTE, e.data_movimentacao, GREATEST(NOW(), e.data_movimentacao)) < 60 THEN '5. Funil (Carregamento da Carreta ~1h)'
+                ELSE '6. Balança (2ª Pesagem e Ticket ~2h)'
+            END
+        ELSE
+            CASE
+                WHEN e.peso_movimentado > 45000 THEN '5. Balança AZ (Retido Sobrepeso)'
+                WHEN TIMESTAMPDIFF(MINUTE, e.data_movimentacao, GREATEST(NOW(), e.data_movimentacao)) <= 13 THEN '3. Balança (1ª Pesagem) / 4. Carregamento (~13m)'
+                WHEN TIMESTAMPDIFF(MINUTE, e.data_movimentacao, GREATEST(NOW(), e.data_movimentacao)) < 30 THEN '4. Carregamento / 5. Balança (2ª Pesagem)'
+                ELSE '5. Balança / 6. Gate out (Enlonamento >30m)'
+            END
+    END AS etapa_fluxo
 FROM movimentacoes_rodoviarias e
 LEFT JOIN movimentacoes_rodoviarias s
     ON s.ticket = e.ticket
@@ -101,7 +138,6 @@ WHERE e.tipo_movimentacao = 'Entrada'
 -- ----------------------------------------------------------------------------
 -- 3. View: vw_viagens_por_veiculo (Q&A Pergunta 15 — Contagem de Giros por Placa)
 -- Contabiliza quantas viagens (giros) cada placa realizou e o volume transportado.
--- Inclui colunas aditivas de unidade, ambiente, último local e referência.
 -- ----------------------------------------------------------------------------
 CREATE OR REPLACE VIEW vw_viagens_por_veiculo AS
 SELECT
@@ -132,8 +168,8 @@ ORDER BY viagens_concluidas DESC, volume_realizado_ton DESC;
 -- ----------------------------------------------------------------------------
 -- 4. View: vw_movimentacao_por_local
 -- Agrupa veículos no giro, viagens concluídas, volume e desempenho de prancha
--- tanto para Berços do Cais quanto para Boxes do Armazém (AZ), mantendo todas
--- as colunas originais e adicionando unidade, ambiente_operacao e referencia.
+-- tanto para Berços do Cais quanto para Boxes do Armazém (AZ), incluindo a coluna
+-- aditiva `prancha_oficial_emap_th` com os valores oficiais dos Slides 4, 5 e 6 da COPI.
 -- ----------------------------------------------------------------------------
 CREATE OR REPLACE VIEW vw_movimentacao_por_local AS
 SELECT
@@ -190,7 +226,14 @@ SELECT
         THEN 'Cais (Berços)'
         ELSE 'Armazém / AZ (Boxes)'
     END AS ambiente_operacao,
-    MAX(COALESCE(m.referencia, 'NAVIO-2026-01')) AS referencia
+    MAX(COALESCE(m.referencia, 'NAVIO-2026-01')) AS referencia,
+    CASE
+        WHEN MAX(COALESCE(m.local_operacao, '')) LIKE '%101%' THEN 458.00
+        WHEN MAX(COALESCE(m.local_operacao, '')) LIKE '%99%' THEN 310.00
+        WHEN MAX(COALESCE(m.local_operacao, '')) LIKE '%102%' THEN 280.00
+        WHEN MAX(COALESCE(m.referencia, '')) LIKE '%UREIA%' THEN 200.00
+        ELSE 250.00
+    END AS prancha_oficial_emap_th
 FROM movimentacoes_rodoviarias m
 WHERE m.status IN (1, 2)
 GROUP BY COALESCE(m.local_operacao, 'Não informado')
