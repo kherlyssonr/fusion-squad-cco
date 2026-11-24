@@ -1,36 +1,40 @@
-# Fluxo de Autenticação — Ambiente de Homologação iPort (COPI)
+# Fluxo de Autenticação OAuth2 — Integração iPort Solutions (COPI)
 
-Documento referente ao card **`[Back-end] Validar autenticação no ambiente de homologação iPort`**, atualizado conforme o **Manual de Solicitação de Token oficial da iPort Solutions**.
+Especificação técnica do fluxo de autenticação OAuth2 implementado em [`backend/src/services/iportAuthService.js`](../backend/src/services/iportAuthService.js), conforme o **Manual de Solicitação de Token oficial da iPort Solutions**.
 
 ---
 
-## 1. Visão Geral do Protocolo (Conforme Manual Oficial iPort)
-A API de Integração da COPI/iPort utiliza autenticação baseada em **Bearer Token (OAuth2 / IdentityServer)**.
-- **URL de Homologação (Token):** `https://hml-autenticacao.copiporto.com.br/identity/connect/token`
+## 1. Visão Geral do Protocolo
+
+A API de Integração da COPI/iPort utiliza autenticação baseada em **Bearer Token (OAuth2 / IdentityServer)** com credenciais independentes por unidade operacional (`VM`, `COPISI` e `TIPA`).
+
+- **URL de Autenticação (Homologação):** `https://hml-autenticacao.copiporto.com.br/identity/connect/token`
 - **Método HTTP:** `POST`
 - **Headers Obrigatórios:**
   - `Authorization`: `Basic aVBvcnRTb2x1dGlvbnNfQXBpX1BhZHJhbzpzZWNyZXQ=`
   - `Content-Type`: `application/x-www-form-urlencoded`
 - **Request Body (`x-www-form-urlencoded`):**
   - `grant_type`: `password`
-  - `username`: `<Identificador do usuário da empresa>`
-  - `password`: `<Senha do usuário da empresa>`
+  - `username`: `<Identificador do usuário da unidade>`
+  - `password`: `<Senha do usuário da unidade>`
   - `scope`: `offline_access`
 
-### Escopo de Acesso por Empresa (Regra Crítica)
-Conforme a página 4 da documentação oficial (*COPI - API Integração de Movimentação Rodoviária - v1.0*):
-- Cada token gerado é vinculado **exclusivamente a uma única empresa/unidade** (`COPISI`, `VM` ou `TIPA`).
-- Um token gerado para a `COPISI` **não tem permissão** para consultar dados da `VM`.
-- **Entrada Rodoviária (`TipoMovimentacao = 1`):** Disponível **somente** para a unidade **VM**.
-- **Saída/Expedição Rodoviária (`TipoMovimentacao = 2`):** Disponível para as unidades **COPISI, VM e TIPA**.
+### Escopo de Acesso por Unidade (Regra da Documentação da API)
+
+Conforme a especificação oficial (*COPI - API Integração de Movimentação Rodoviária - v1.0*, pág. 3 e 4):
+
+- Cada token gerado é vinculado **exclusivamente a uma única unidade** (`VM`, `COPISI` ou `TIPA`).
+- **Entrada Rodoviária (`TipoMovimentacao = 1`):** Disponível para consulta na unidade **`VM`**.
+- **Saída / Expedição Rodoviária (`TipoMovimentacao = 2`):** Disponível para consulta nas unidades **`VM`**, **`COPISI`** e **`TIPA`**.
 
 ---
 
-## 2. Armazenamento Seguro de Credenciais (`.env`)
-Nenhuma credencial ou token é salvo no código-fonte ou enviado ao GitHub.
-As variáveis ficam no arquivo local `backend/.env` (ignorado pelo `.gitignore`), baseadas no template `backend/.env.example`.
+## 2. Configuração de Credenciais (`.env`)
 
-> **Atenção:** Sempre envolva as senhas entre **aspas duplas (`"..."`)** no arquivo `.env`, pois senhas que contêm o caractere `#` (como a da unidade `VM`) são interpretadas como comentário pelo `dotenv` se estiverem sem aspas.
+Nenhuma credencial real ou token é versionado no repositório. As variáveis são carregadas a partir de `backend/.env` (ignorado pelo `.gitignore`), seguindo o modelo de [`backend/.env.example`](../backend/.env.example).
+
+> [!IMPORTANT]
+> **Senhas com caractere `#`:** Sempre envolva as senhas entre **aspas duplas (`"..."`)** no arquivo `backend/.env`. Senhas que contêm `#` (como a credencial de homologação da unidade `VM`) são interpretadas como início de comentário pelo `dotenv` caso não estejam entre aspas.
 
 ```env
 IPORT_AUTH_URL=https://hml-autenticacao.copiporto.com.br/identity/connect/token
@@ -51,7 +55,7 @@ IPORT_TIPA_PASSWORD="sua_senha_tipa"
 
 ---
 
-## 3. Fluxo de Funcionamento no Back-end (`iportAuthService.js`)
+## 3. Arquitetura de Cache e Renovação (`iportAuthService.js`)
 
 ```mermaid
 sequenceDiagram
@@ -67,42 +71,45 @@ sequenceDiagram
         A->>I: POST /identity/connect/token (Header Basic + grant_type=password + scope=offline_access)
         alt Credenciais válidas (HTTP 200)
             I-->>A: { access_token, expires_in: 3600, token_type: "Bearer", refresh_token }
-            A->>A: Salva token em cache por unidade até expirar
+            A->>A: Armazena token em cache isolado por unidade
             A-->>C: Retorna accessToken
         else Erro de autenticação (HTTP 400 / 401)
             I-->>A: { error, error_description }
-            A-->>C: Lança erro detalhando unidade e motivo HTTP
+            A-->>C: Lança erro detalhando unidade e status HTTP
         end
     end
 ```
 
 ---
 
-## 4. Como Executar o Teste de Autenticação
+## 4. Como Testar a Autenticação e a Integração
 
-### Opção 1: Via Script de Terminal (Recomendado)
-1. Preencha as credenciais no arquivo `backend/.env` (com as senhas entre aspas duplas).
-2. Execute no terminal:
-   ```bash
-   npm run test:auth --prefix backend
-   ```
-3. O script testará cada unidade configurada e exibirá o resultado sem expor a senha ou o token completo no terminal.
+### 4.1. Testar a geração de Token OAuth2 nas 3 unidades (`VM`, `COPISI`, `TIPA`)
 
-### Opção 2: Via Endpoint da API Local
-Com o servidor rodando (`npm run dev`), faça uma requisição `POST` para `http://localhost:3000/api/auth/token`:
+```bash
+npm run test:auth --prefix backend
+```
+
+Valida o login das três unidades no servidor `hml-autenticacao.copiporto.com.br` e exibe o status HTTP, tempo de expiração (`3600s`) e prévia mascarada do token gerado.
+
+### 4.2. Testar Token + Chamada ao Endpoint de Movimentação Rodoviária
+
+```bash
+npm run test:api --prefix backend
+```
+
+Executa o diagnóstico completo em duas etapas:
+
+1. Obtém o `Bearer Token` real de cada unidade (`VM`, `COPISI` e `TIPA`).
+2. Realiza a chamada `POST` autenticada para `https://hml-api.copiporto.com.br/IntegracaoMovimentacaoRodoviaria`.
+
+### 4.3. Via Endpoint REST Local
+
+Com o servidor iniciado (`npm run dev --prefix backend`), envie um `POST` para `http://localhost:3000/api/auth/token`:
+
 ```json
 {
   "unidade": "VM",
   "forceRefresh": true
 }
 ```
-
----
-
-## 5. Registro de Testes no Ambiente de Homologação
-
-| Data | Unidade Testada | Resultado | Detalhes / Observações Técnicas |
-| :--- | :--- | :--- | :--- |
-| 02/11/2026 | Estrutura / Validação Local | ✅ Sucesso | Serviço `iportAuthService.js` e script `npm run test:auth` validados. |
-| 02/11/2026 | `VM`, `COPISI`, `TIPA` | ⚠️ Bloqueio (`HTTP 400: invalid_client`) | Faltava o cabeçalho `Authorization: Basic` do Manual de Solicitação de Token. |
-| 11/11/2026 | `VM`, `COPISI` e `TIPA` | ✅ **SUCESSO (`HTTP 200 OK` nas 3 unidades)** | Após aplicar o cabeçalho `Basic aVBvcnRTb2x1dGlvbnNfQXBpX1BhZHJhbzpzZWNyZXQ=`, `scope=offline_access` e envolver a senha com `#` entre aspas no `.env`, todas as 3 unidades (`VM`, `COPISI` e `TIPA`) autenticaram e retornaram `Bearer Token` válido (`expires_in: 3600`). |

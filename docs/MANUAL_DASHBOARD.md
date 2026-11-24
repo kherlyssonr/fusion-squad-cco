@@ -27,8 +27,8 @@ Antes do painel, o cruzamento entre entradas/saídas de veículos (sistema *iPor
 3. Comparar a **Produtividade Real (`t/h`)** com a **Meta de Prancha (`t/h`)** geral e por local.
 4. Monitorar o **Volume Realizado (`t`) versus o Volume Manifestado (`t`)**, acionando um alerta visual imediato ao se aproximar (`>= 90%`) ou atingir (`>= 100%`) o limite autorizado do lote/navio.
 
-![Visão Geral do Dashboard Integrado do CCO no Grafana](./img/dashboard.gif)
-*Figura 1 — Visão geral do painel do CCO em funcionamento no Grafana, exibindo filtros superiores, cartões de KPIs, velocímetros, tabelas com indicadores circulares (`●`), gráfico por local e legenda operacional no rodapé.*
+![Visão Geral do Dashboard Integrado do CCO no Grafana](./img/DASHBOARD%20GRAFANA.jpeg)
+*Figura 1 — Visão geral do painel do CCO no Grafana, exibindo filtros superiores, cartões de KPIs, velocímetros, tabelas com indicadores circulares (`●`), gráfico por local e legenda operacional no rodapé.*
 
 ---
 
