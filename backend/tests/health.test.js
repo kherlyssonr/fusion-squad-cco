@@ -1,6 +1,7 @@
-const { describe, it } = require('node:test');
+const { describe, it, after } = require('node:test');
 const assert = require('node:assert/strict');
 const healthController = require('../src/controllers/healthController');
+const { pool } = require('../src/config/database');
 const { getCredenciaisUnidade } = require('../src/services/iportAuthService');
 const {
     validarParametrosConsulta,
@@ -25,6 +26,10 @@ const createMockRes = () => {
 };
 
 describe('Testes do Back-end e Cenários de QA — Sprint 1', () => {
+    after(async () => {
+        await pool.end().catch(() => {});
+    });
+
     it('Health Check: GET /health e /teste devem retornar status 200 e mensagem ok', () => {
         const res = createMockRes();
         healthController.healthCheck({}, res);

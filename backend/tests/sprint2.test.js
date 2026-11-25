@@ -1,5 +1,7 @@
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
 const {
     converterDataParaMySQL,
     normalizarTipoMovimentacao,
@@ -11,7 +13,12 @@ const {
     sincronizarMovimentacoes,
     obterHistoricoSync,
 } = require('../src/services/syncService');
-const { calcularKpisOperacionais } = require('../src/services/kpiService');
+const {
+    classificarAmbienteOperacao,
+    classificarEtapaFluxo,
+    obterPranchaOficialEmap,
+    calcularKpisOperacionais,
+} = require('../src/services/kpiService');
 
 // Simula uma tabela MySQL em memória para validar idempotência, Status 2 (Alterado) e Status 3 (Cancelado)
 const criarBancoMySQLSimulado = () => {
@@ -261,5 +268,127 @@ describe('Sprint 2 — Etapa 3 e QA: Cálculos dos 6 KPIs do MVP, Viagens por Pl
         const painel = calcularKpisOperacionais(lote, {}, '2026-04-02 11:05:00');
         assert.equal(painel.kpis.quantidadeVeiculosNoGiro, 2); // Caiu de 3 para 2!
         assert.equal(painel.kpis.viagensConcluidas, 4); // Subiu de 3 para 4!
+    });
+});
+
+describe('MVP Final — Regras Oficiais COPI ("Da Operação à Inovação"), Norma EMAP 2026 e Painel Grafana v4', () => {
+    it('Deve classificar corretamente o ambiente entre Cais (Berços) e Armazém / AZ (Boxes)', () => {
+        assert.equal(classificarAmbienteOperacao('Cais - Berço 101'), 'Cais (Berços)');
+        assert.equal(classificarAmbienteOperacao('Cais - Berço 99'), 'Cais (Berços)');
+        assert.equal(classificarAmbienteOperacao('AZ - Box 01'), 'Armazém / AZ (Boxes)');
+        assert.equal(classificarAmbienteOperacao('AZ - Box 02'), 'Armazém / AZ (Boxes)');
+    });
+
+    it('Deve aplicar SLA oficial diferenciado: Cais (60/120 min - Slide 2) vs. Armazém AZ (30/60 min - Slide 5)', () => {
+        const loteMisto = [
+            {
+                Ticket: 'T-CAIS-NORMAL',
+                TipoMovimentacao: 'Entrada',
+                PlacaVeiculo: 'CAI1A11',
+                Local: 'Cais - Berço 101',
+                DataMovimentacao: '2026/11/24 10:15:00', // 45 min no Cais -> Normal (< 60m)
+                PesoMovimentado: 14800,
+                Status: 1,
+            },
+            {
+                Ticket: 'T-AZ-ATENCAO',
+                TipoMovimentacao: 'Entrada',
+                PlacaVeiculo: 'ARM2B22',
+                Local: 'AZ - Box 02',
+                Referencia: 'EXP-AZ-UREIA',
+                DataMovimentacao: '2026/11/24 10:18:00', // 42 min no Armazém AZ -> Atenção (>= 30m)
+                PesoMovimentado: 15200,
+                Status: 1,
+            },
+            {
+                Ticket: 'T-AZ-CRITICO',
+                TipoMovimentacao: 'Entrada',
+                PlacaVeiculo: 'ARM3C33',
+                Local: 'AZ - Box 01',
+                Referencia: 'EXP-AZ-PORTO',
+                DataMovimentacao: '2026/11/24 09:55:00', // 65 min no Armazém AZ -> Crítico (>= 60m)
+                PesoMovimentado: 15000,
+                Status: 1,
+            },
+        ];
+
+        const painel = calcularKpisOperacionais(loteMisto, {}, '2026-11-24 11:00:00');
+        const cais = painel.veiculosNoGiro.find((v) => v.placa === 'CAI1A11');
+        const azAtencao = painel.veiculosNoGiro.find((v) => v.placa === 'ARM2B22');
+        const azCritico = painel.veiculosNoGiro.find((v) => v.placa === 'ARM3C33');
+
+        assert.equal(cais.nivelAlerta, 'Normal');
+        assert.equal(cais.etapaFluxo, '5. Funil (Carregamento da Carreta ~1h)');
+        assert.equal(azAtencao.nivelAlerta, 'Atenção');
+        assert.equal(azAtencao.etapaFluxo, '5. Balança / 6. Gate out (Enlonamento >30m)');
+        assert.equal(azCritico.nivelAlerta, 'Crítico');
+    });
+
+    it('Deve classificar todas as etapas oficiais do caminhão no Cais (Slide 2) e no Armazém AZ (Slide 5)', () => {
+        // Cais (Slide 2 COPI)
+        assert.equal(
+            classificarEtapaFluxo('Cais - Berço 102', 10, 14500),
+            '3. Berço (Fila) / 4. Registro TOS-SICOPI'
+        );
+        assert.equal(
+            classificarEtapaFluxo('Cais - Berço 101', 35, 14800),
+            '5. Funil (Carregamento da Carreta ~1h)'
+        );
+        assert.equal(
+            classificarEtapaFluxo('Cais - Berço 101', 75, 14800),
+            '6. Balança (2ª Pesagem e Ticket ~2h)'
+        );
+        assert.equal(
+            classificarEtapaFluxo('Cais - Berço 99', 145, 46800),
+            '6. Balança Cais (Retido Sobrepeso)'
+        );
+
+        // Armazém AZ (Slide 5 COPI)
+        assert.equal(
+            classificarEtapaFluxo('AZ - Box 01', 12, 14600),
+            '3. Balança (1ª Pesagem) / 4. Carregamento (~13m)'
+        );
+        assert.equal(
+            classificarEtapaFluxo('AZ - Box 01', 24, 14600),
+            '4. Carregamento / 5. Balança (2ª Pesagem)'
+        );
+        assert.equal(
+            classificarEtapaFluxo('AZ - Box 02', 42, 15200),
+            '5. Balança / 6. Gate out (Enlonamento >30m)'
+        );
+    });
+
+    it('Deve retornar as Pranchas Oficiais (t/h) conforme Cap. 9 da Norma EMAP 2026 e Slides 4 a 6 da COPI (incluindo Ureia 200 t/h)', () => {
+        assert.equal(obterPranchaOficialEmap('Cais - Berço 101', 'NAVIO-101-CARVAO'), 458.0);
+        assert.equal(obterPranchaOficialEmap('Cais - Berço 101', 'NAVIO-101-FERT'), 390.0);
+        assert.equal(obterPranchaOficialEmap('Cais - Berço 101', 'NAVIO-101-UREIA'), 320.0);
+        assert.equal(obterPranchaOficialEmap('Cais - Berço 99', 'NAVIO-99-FERT'), 310.0);
+        assert.equal(obterPranchaOficialEmap('Cais - Berço 102', 'NAVIO-102-GRAOS'), 280.0);
+        assert.equal(obterPranchaOficialEmap('AZ - Box 01', 'EXP-AZ-PORTO'), 250.0);
+        assert.equal(obterPranchaOficialEmap('AZ - Box 02', 'EXP-AZ-UREIA'), 200.0);
+    });
+
+    it('Deve validar a estrutura do dashboard Grafana (dashboard-cco-mvp.json) sem emojis, com 11 painéis, 4 filtros e bolinhas de status', () => {
+        const dashPath = path.resolve(__dirname, '../../grafana/dashboard-cco-mvp.json');
+        assert.ok(fs.existsSync(dashPath), 'Arquivo grafana/dashboard-cco-mvp.json deve existir');
+
+        const rawJson = fs.readFileSync(dashPath, 'utf8');
+        const dashboard = JSON.parse(rawJson);
+
+        assert.equal(dashboard.panels.length, 11);
+        assert.equal(dashboard.templating.list.length, 4);
+
+        // Verifica se a operação de Ureia está presente no filtro de Operação/Navio
+        const filtroOperacao = dashboard.templating.list.find((v) => v.name === 'operacao');
+        assert.ok(filtroOperacao.query.includes('EXP-AZ-UREIA'));
+
+        // Verifica os indicadores circulares (●) na tabela de veículos (Painel 7)
+        const painelTabela = dashboard.panels.find((p) => p.id === 7);
+        assert.ok(painelTabela.targets[0].rawSql.includes('etapa_fluxo AS "Etapa do Fluxo"'));
+        const textoPainel7 = JSON.stringify(painelTabela.fieldConfig.overrides);
+        assert.ok(textoPainel7.includes('● Normal'));
+        assert.ok(textoPainel7.includes('● Atenção'));
+        assert.ok(textoPainel7.includes('● Crítico'));
+        assert.ok(textoPainel7.includes('● Crítico (Sobrepeso)'));
     });
 });

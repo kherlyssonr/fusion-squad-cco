@@ -68,7 +68,7 @@ flowchart LR
 | Persistência | MySQL 8.0 e driver MySQL2 (`movimentacoes_rodoviarias` e `parametros_operacao`) |
 | Indicadores | Cálculos em JavaScript e quatro views SQL (`vw_kpis_operacionais`, `vw_veiculos_no_giro`, `vw_movimentacao_por_local`, `vw_viagens_por_veiculo`) |
 | Visualização | Dashboard Grafana com 11 painéis (incluindo legenda operacional), 4 filtros de escopo e auto-refresh de 5 segundos |
-| Testes | Test Runner nativo do Node.js e `node:assert/strict` (`19 testes automatizados`) |
+| Testes | Test Runner nativo do Node.js e `node:assert/strict` (`24 testes automatizados`) |
 
 ## Ajustes e melhorias
 
@@ -79,7 +79,7 @@ flowchart LR
 - [x] Implementar sincronização, lote simulado de contingência e simulador em tempo real (`demo:live`).
 - [x] Disponibilizar os seis indicadores do MVP, referências da Norma EMAP (Cap. 9), viagens por placa e quatro views SQL com separação entre Cais (Berços) e Armazém AZ (Boxes).
 - [x] Disponibilizar dashboard Grafana sem emojis, com filtros por Terminal/Ambiente/Local/Operação, indicadores circulares (`●`) na tabela, legenda operacional no rodapé e [Manual de Utilização](./docs/MANUAL_DASHBOARD.md).
-- [x] Implementar 19 testes automatizados para regras e serviços.
+- [x] Implementar 24 testes automatizados cobrindo regras de negócio, serviços, SLAs oficiais COPI/EMAP e estrutura do dashboard Grafana.
 - [ ] Concluir a validação ponta a ponta com o endpoint de movimentação assim que o DNS `hml-api.copiporto.com.br` for liberado pela COPI.
 - [ ] Confirmar com a COPI os critérios provisórios de tempo de giro (`60/120 min`) e sobrepeso (`45 t`), conforme o [checklist final de validação](./docs/Pendencias-Tecnicas-para-COPI-FusionSquad.pdf).
 
@@ -218,7 +218,7 @@ Execute na pasta `backend/` (ou na raiz do projeto acrescentando `--prefix backe
 | --- | --- |
 | `npm run dev` | Inicia o servidor com recarga automática (`node --watch`) |
 | `npm start` | Inicia o servidor em modo padrão |
-| `npm test` | Executa a suíte com os 19 testes automatizados |
+| `npm test` | Executa a suíte com os 24 testes automatizados |
 | `npm run test:auth` | Testa a autenticação OAuth2 real nas unidades `VM`, `COPISI` e `TIPA` |
 | `npm run test:api` | Executa o diagnóstico completo (Token OAuth2 + endpoint de Movimentação Rodoviária) |
 | `npm run db:setup` | Recria tabelas, parâmetros, views e popula os dados iniciais de demonstração |
@@ -247,7 +247,7 @@ Na pasta `backend/`, execute:
 npm test
 ```
 
-A suíte automatizada valida **19 cenários** cobrindo saúde do serviço, autenticação, validação de unidade e datas, trava de 48 horas, sanitização LGPD dos dados do motorista, normalização, persistência idempotente no MySQL, atualização de registros alterados (`Status = 2`), descarte de cancelados (`Status = 3`), sincronização e cálculo dos 6 KPIs e alertas.
+A suíte automatizada valida **24 cenários** cobrindo saúde do serviço, autenticação, validação de unidade e datas, trava de 48 horas, sanitização LGPD dos dados do motorista, normalização, persistência idempotente no MySQL, atualização de registros alterados (`Status = 2`), descarte de cancelados (`Status = 3`), sincronização, cálculo dos 6 KPIs, separação Cais vs. Armazém AZ, SLAs oficiais (`60/120 min` no Cais e `30/60 min` no Armazém AZ), etapas do caminhão, pranchas da Norma EMAP (incluindo Ureia `200 t/h`) e validação estrutural do dashboard Grafana (`dashboard-cco-mvp.json`).
 
 ## Estrutura do projeto
 
@@ -262,7 +262,7 @@ fusion-squad-cco/
 │   │   ├── routes/          # Definição das rotas REST
 │   │   ├── services/        # Autenticação OAuth2, integração iPort, sincronização e KPIs
 │   │   └── app.js           # Configuração da aplicação Express
-│   ├── tests/               # Suíte com 19 testes automatizados
+│   ├── tests/               # Suíte com 24 testes automatizados
 │   ├── .env.example         # Modelo de variáveis de ambiente
 │   ├── index.js             # Inicialização do servidor
 │   └── package.json         # Dependências e scripts npm

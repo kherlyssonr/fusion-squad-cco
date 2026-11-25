@@ -6,7 +6,63 @@ const PARAMETROS_PADRAO = {
     metaPranchaTonHora: 40.0,
     limiteAtencaoMin: 60,
     limiteCriticoMin: 120,
+    limiteAtencaoArmazemMin: 30,
+    limiteCriticoArmazemMin: 60,
     limiteSobrepesoKg: 45000.0,
+};
+
+/**
+ * Classifica o ambiente operacional com base no local físico (Cais vs. Armazém AZ).
+ */
+const classificarAmbienteOperacao = (local = '') => {
+    const loc = String(local || '');
+    if (/ber[cç]o|cais/i.test(loc)) {
+        return 'Cais (Berços)';
+    }
+    return 'Armazém / AZ (Boxes)';
+};
+
+/**
+ * Classifica a etapa oficial do ciclo do caminhão conforme os Slides 2 e 5 da COPI.
+ */
+const classificarEtapaFluxo = (local = '', tempoMinutos = 0, pesoKg = 0, limiteSobrepesoKg = 45000) => {
+    const ambiente = classificarAmbienteOperacao(local);
+    if (ambiente === 'Cais (Berços)') {
+        if (pesoKg > limiteSobrepesoKg) return '6. Balança Cais (Retido Sobrepeso)';
+        if (tempoMinutos < 20) return '3. Berço (Fila) / 4. Registro TOS-SICOPI';
+        if (tempoMinutos < 60) return '5. Funil (Carregamento da Carreta ~1h)';
+        return '6. Balança (2ª Pesagem e Ticket ~2h)';
+    }
+
+    if (pesoKg > limiteSobrepesoKg) return '5. Balança AZ (Retido Sobrepeso)';
+    if (tempoMinutos <= 13) return '3. Balança (1ª Pesagem) / 4. Carregamento (~13m)';
+    if (tempoMinutos < 30) return '4. Carregamento / 5. Balança (2ª Pesagem)';
+    return '5. Balança / 6. Gate out (Enlonamento >30m)';
+};
+
+/**
+ * Retorna a Prancha Oficial (t/h) conforme Cap. 9 da Norma EMAP 2026 e Slides 4, 5 e 6 da COPI.
+ */
+const obterPranchaOficialEmap = (local = '', referencia = '') => {
+    const loc = String(local || '');
+    const ref = String(referencia || '').toUpperCase();
+
+    if (loc.includes('101')) {
+        if (ref.includes('FERT')) return 390.0;
+        if (ref.includes('UREIA')) return 320.0;
+        return 458.0;
+    }
+    if (loc.includes('99')) {
+        if (ref.includes('UREIA')) return 250.0;
+        return 310.0;
+    }
+    if (loc.includes('102')) {
+        return 280.0;
+    }
+    if (ref.includes('UREIA')) {
+        return 200.0; // Expedição Rodoviária de Ureia reduzida por segurança (Slide 5 e 6 COPI)
+    }
+    return 250.0; // Expedição Rodoviária Padrão no Armazém Porto (Slide 5 COPI)
 };
 
 /**
@@ -78,24 +134,41 @@ const calcularKpisOperacionais = (
         if (!saidasPorTicket.has(ticket)) {
             const placa = String(entrada.placa_veiculo ?? entrada.PlacaVeiculo ?? '').toUpperCase();
             const local = entrada.local_operacao ?? entrada.Local ?? 'Não informado';
+            const unidade = entrada.unidade ?? entrada.Unidade ?? 'VM';
+            const referencia = entrada.referencia ?? entrada.Referencia ?? '';
+            const ambiente = classificarAmbienteOperacao(local);
             const pesoKg = Number(entrada.peso_movimentado ?? entrada.PesoMovimentado ?? 0);
             const dataEntrada = entrada.data_movimentacao ?? entrada.DataMovimentacao;
             const entradaMs = toTimestampMs(dataEntrada) || refMs;
             const tempoMinutos = Math.max(0, Math.round((refMs - entradaMs) / 60000));
 
+            // No Armazém AZ (identificado pelo prefixo "AZ"), aplica o SLA oficial do Slide 5 COPI (30 min / 60 min)
+            const usarSlaArmazem =
+                /^az\b/i.test(String(local).trim()) &&
+                parametros.limiteAtencaoMin === undefined &&
+                parametros.limiteCriticoMin === undefined;
+            const limAtencao = usarSlaArmazem ? config.limiteAtencaoArmazemMin : config.limiteAtencaoMin;
+            const limCritico = usarSlaArmazem ? config.limiteCriticoArmazemMin : config.limiteCriticoMin;
+
             let nivelAlerta = 'Normal';
             if (pesoKg > config.limiteSobrepesoKg) {
                 nivelAlerta = 'Crítico (Sobrepeso)';
-            } else if (tempoMinutos >= config.limiteCriticoMin) {
+            } else if (tempoMinutos >= limCritico) {
                 nivelAlerta = 'Crítico';
-            } else if (tempoMinutos >= config.limiteAtencaoMin) {
+            } else if (tempoMinutos >= limAtencao) {
                 nivelAlerta = 'Atenção';
             }
 
+            const etapaFluxo = classificarEtapaFluxo(local, tempoMinutos, pesoKg, config.limiteSobrepesoKg);
+
             veiculosNoGiro.push({
                 ticket,
+                unidade,
                 placa,
                 local,
+                ambiente,
+                etapaFluxo,
+                referencia,
                 dataEntrada,
                 tempoMinutos,
                 pesoKg,
@@ -263,6 +336,9 @@ const obterResumoKpisBanco = async (parametrosCustomizados = {}, dbExecutor = po
 
 module.exports = {
     PARAMETROS_PADRAO,
+    classificarAmbienteOperacao,
+    classificarEtapaFluxo,
+    obterPranchaOficialEmap,
     calcularKpisOperacionais,
     obterResumoKpisBanco,
 };
