@@ -6,7 +6,7 @@ Guia rápido para importar, configurar e demonstrar o painel **`Fusion Squad —
 
 ## 1. Como Importar o Dashboard Pronto (Em 30 Segundos)
 
-O arquivo **[`grafana/dashboard-cco-mvp-sprint2.json`](./dashboard-cco-mvp-sprint2.json)** já contém todos os **11 painéis** e os **4 filtros dinâmicos de topo** configurados (sem emojis, com indicadores circulares `●` na tabela de veículos e legenda operacional no rodapé).
+O arquivo **[`grafana/dashboard-cco-mvp.json`](./dashboard-cco-mvp.json)** já contém todos os **11 painéis** e os **4 filtros dinâmicos de topo** configurados (sem emojis, com indicadores circulares `●` na tabela de veículos e legenda operacional no rodapé).
 
 ### Passo a passo:
 
@@ -21,7 +21,7 @@ O arquivo **[`grafana/dashboard-cco-mvp-sprint2.json`](./dashboard-cco-mvp-sprin
 3. **Importe o arquivo JSON do painel:**
    - No menu lateral do Grafana, acesse **Dashboards → New → Import**.
    - Clique em **Upload dashboard JSON file** e selecione:
-     [`grafana/dashboard-cco-mvp-sprint2.json`](./dashboard-cco-mvp-sprint2.json)
+     [`grafana/dashboard-cco-mvp.json`](./dashboard-cco-mvp.json)
    - Selecione o seu Data Source MySQL no campo **MySQL - Fusion CCO** e clique em **Import** (caso já exista uma versão anterior, marque **Overwrite**).
 
 ---

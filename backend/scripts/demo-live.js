@@ -129,21 +129,31 @@ const executarDemoLive = async () => {
             );
             await aguardar(INTERVALO_PADRAO_SEGUNDOS);
 
-            // ETAPA 3/5: Evolução de Tempo no Cais (SLA ~60 min) e no Armazém AZ (SLA ~30 min, Crítico >= 60 min)
+            // ETAPA 3/5: Evolução de Etapas e Tempo no Cais (SLA ~60 min) e no Armazém AZ (SLA ~30 min, Crítico >= 60 min)
             await connection.query(`
                 UPDATE movimentacoes_rodoviarias
                 SET data_movimentacao = DATE_SUB(NOW(), INTERVAL 68 MINUTE),
-                    observacao = 'Atraso no Funil do Cais - Berço 101 (Mudou para ● Atenção > 60 min - Slide 2 COPI)'
+                    observacao = 'Atraso na fila da 2ª pesagem do Cais - Berço 101 (Mudou para ● Atenção > 60 min - Slide 2 COPI)'
                 WHERE ticket = 'MOV-2026-00109' AND tipo_movimentacao = 'Entrada';
 
                 UPDATE movimentacoes_rodoviarias
                 SET data_movimentacao = DATE_SUB(NOW(), INTERVAL 65 MINUTE),
                     observacao = 'Retenção por limpeza de pista (Ureia - Slide 6) no AZ Box 02 (● Crítico >= 60 min)'
                 WHERE ticket = 'MOV-2026-00110' AND tipo_movimentacao = 'Entrada';
+
+                UPDATE movimentacoes_rodoviarias
+                SET data_movimentacao = DATE_SUB(NOW(), INTERVAL 24 MINUTE),
+                    observacao = 'Carregamento concluído (~13m) — Avançou para 2ª Pesagem na Balança do AZ Box 01 (● Normal)'
+                WHERE ticket = 'MOV-2026-00201' AND tipo_movimentacao = 'Entrada';
+
+                UPDATE movimentacoes_rodoviarias
+                SET data_movimentacao = DATE_SUB(NOW(), INTERVAL 35 MINUTE),
+                    observacao = 'Placa puxada no TOS/SICOPI — Avançou para carregamento no Funil do Cais Berço 102 (● Normal)'
+                WHERE ticket = 'MOV-2026-00202' AND tipo_movimentacao = 'Entrada';
             `);
             await mostrarResumoKpis(
                 connection,
-                'ETAPA 3/5 — Gargalo de SLA: CCO3A11 (Cais > 60m) mudou para ● Atenção e CCO4B22 (AZ Ureia > 60m) mudou para ● Crítico!'
+                'ETAPA 3/5 — Avanço de Etapas e SLA: ITA7D88 e MRN8E44 avançaram de etapa; CCO3A11 (● Atenção) e CCO4B22 (● Crítico)!'
             );
             await aguardar(INTERVALO_PADRAO_SEGUNDOS);
 

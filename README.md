@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 <img src="./docs/img/logos-transparent.png" alt="Logotipos da 3ª edição do Jovem Tech, COPI Operações Integradas e Fusion Squad" width="660" />
 
@@ -41,8 +41,8 @@ O repositório inclui dados de demonstração e um **simulador em tempo real (`n
 | Produtividade versus prancha | Comparação com a meta (**Norma EMAP, Cap. 9**) e percentual de desempenho |
 | Volume por berço / box | Distribuição de veículos, viagens e toneladas por etapa operacional |
 | Manifestado versus realizado | Atenção a partir de 90% e criticidade ao atingir ou ultrapassar 100% do volume autorizado |
-| Alertas operacionais | Tempo de permanência (`< 60 min`, `60–119 min`, `>= 120 min`), sobrepeso (`> 45 t`) e produtividade abaixo da meta |
-| Simulador em tempo real | Script `npm run demo:live` que executa um ciclo de 5 etapas operacionais ao vivo no MySQL |
+| Alertas operacionais | SLAs oficiais por ambiente (**Cais:** `< 60 min` / `60–119 min` / `>= 120 min`; **Armazém AZ:** `< 30 min` / `30–59 min` / `>= 60 min`), sobrepeso (`> 45 t`) e produtividade abaixo da garantia mínima de `70%` da prancha (**Art. 7.4 da Norma EMAP 2026**) |
+| Simulador em tempo real | Script `npm run demo:live` que executa um ciclo de 5 etapas operacionais ao vivo no MySQL, demonstrando a transição automática das etapas do caminhão (`Fila/TOS → Funil → Balança → Gate-out`) |
 
 A chave **ticket + tipo de movimentação** permite reprocessar registros sem duplicação. Os status `1` (Ativo) e `2` (Alterado) participam dos indicadores; o status `3` (Cancelado) é desconsiderado automaticamente.
 
@@ -160,7 +160,7 @@ O endereço padrão é **http://localhost:3000**. Verifique o serviço em **http
 
 1. No Grafana, configure um Data Source **MySQL** apontando para o banco `fusion_cco`.
 2. Abra **Dashboards → New → Import**.
-3. Importe [`grafana/dashboard-cco-mvp-sprint2.json`](./grafana/dashboard-cco-mvp-sprint2.json).
+3. Importe [`grafana/dashboard-cco-mvp.json`](./grafana/dashboard-cco-mvp.json).
 4. Selecione o Data Source MySQL configurado e conclua a importação.
 
 O dashboard reúne **11 painéis** e **4 filtros dinâmicos no topo** (`Terminal / Unidade`, `Ambiente (Cais / Armazém AZ)`, `Berço / Box` e `Operação / Navio`), com atualização automática configurada para **5 segundos**. Para instruções detalhadas de leitura e interpretação dos indicadores, consulte o **[Manual de Utilização do Dashboard](./docs/MANUAL_DASHBOARD.md)** e o **[Guia do Grafana](./grafana/README.md)**.
